@@ -1,0 +1,37 @@
+---
+// News: BlackBerry Access Secure Browser for Windows (November 20, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Introducing BlackBerry Access Secure Browser for Windows – BlackBerry blog", href: "https://www.blackberry.com/us/en/secure-communications/insights/blog/introducing-blackberry-access-secure-browser-windows" },
+  { name: "What's new in BlackBerry Access Secure Enterprise Browser – BlackBerry docs", href: "https://docs.blackberry.com/en/blackberry-uem/12.25/overview-and-whats-new/whats-new/whats-new-in-blackberry-access-secure-enterprise-browser" },
+  { name: "BlackBerry Access Secure Browser for Windows launches with BYOD controls – WindowsForum", href: "https://windowsforum.com/news/blackberry-access-secure-browser-for-windows-launches-with-byod-controls-and-on-premises-management.453706/" },
+  { name: "BlackBerry's new Windows browser aims to make work on your personal PC safer – Neowin", href: "https://www.neowin.net/news/blackberrys-new-windows-browser-aims-to-make-work-on-your-personal-pc-safer" },
+];
+---
+<NewsArticle slug="blackberry-access-secure-browser" titles={["BlackBerry launches Access Secure Browser for Windows", "BlackBerry launches a Windows browser"]} sources={sources}>
+  <p class="lede">BlackBerry stopped making phones years ago, but it still makes software for companies and governments. On November 20, 2026 it released BlackBerry Access Secure Browser for Windows: a Chromium-based browser that lets an organisation control the work you do on your own laptop without managing the laptop itself.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it is</h2>
+    <p class="prose">It's an enterprise browser, not one you'd download for yourself. Your employer or client sets it up through BlackBerry UEM, its device-management system, and you activate it with your work email and an access key. Everything you do for work happens inside it, in an encrypted container. Everything outside it – your photos, files and personal browser – stays out of reach.</p>
+    <ul class="prose">
+      <li><b>Built on Chromium</b> (version 150 at launch), so sites work as they do in Chrome and Google's security fixes arrive quickly. It replaces BlackBerry's older Access desktop client.</li>
+      <li><b>Microsoft 365 as web apps:</b> Outlook, Teams and OneDrive run as installable web apps, with native Windows notifications for Teams.</li>
+      <li><b>No VPN client:</b> internal company sites are reached through BlackBerry's own connection infrastructure.</li>
+      <li><b>Files stay inside:</b> downloads can go into protected storage instead of your Downloads folder, with a built-in LibreOffice component for editing documents offline.</li>
+      <li><b>Admin controls</b> for copy and paste, screenshots, printing (off by default), camera access and which extensions are allowed. A wipe command erases only the browser's work data, not your PC.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who it's for</h2>
+    <p class="prose">Contractors, partner staff and employees who work from a personal Windows PC, at organisations that would rather not ship them a company laptop. BlackBerry's main pitch is to governments and regulated industries: because the browser can be managed from an on-premises console, even an air-gapped one, browser policy never has to pass through a vendor's cloud. BlackBerry argues that matters under EU data-transfer rules; that's its reading, not a ruling.</p>
+    <p class="prose">It isn't a fix for an unsafe PC. BlackBerry's own documentation notes that it can't detect keyloggers, screen-scraping malware or a compromised Windows installation underneath it. And so far, all the detail comes from BlackBerry – no independent security review has been published.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">We're not adding it to the wall: it only works with a BlackBerry UEM account from an organisation, so you can't choose it as your own browser. The closest product we track is <a href="/browsers/island">Island</a>, another Chromium-based enterprise browser. If you're picking a browser for yourself, start with <a href="/best/browsers-for-windows">the best browsers for Windows</a> or <a href="/quiz">take the quiz</a>.</p>
+  </section>
+</NewsArticle>

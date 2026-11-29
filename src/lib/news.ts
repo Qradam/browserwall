@@ -18,6 +18,14 @@ export interface NewsPost {
 export const NEWS_KINDS: Record<NewsKind, string> = { release: "Release", industry: "Industry", site: "Site update" };
 
 export const NEWS: NewsPost[] = [
+  { slug: "apple-emudhra-certificates-november-30", kind: "industry", date: "2026-11-29", browsers: ["safari", "orion", "duckduckgo"],
+    title: "Some websites may stop opening in Safari on November 30: Apple drops trust in eMudhra certificates",
+    short: "Safari drops eMudhra certificates Nov 30",
+    description: "From November 30, 2026, Apple stops trusting eMudhra's emSign certificates after a key compromise. Sites that haven't replaced them will show certificate errors in Safari on Mac and iPhone. What's affected and what to do." },
+  { slug: "blackberry-access-secure-browser", kind: "release", date: "2026-11-29", browsers: ["island"],
+    title: "BlackBerry is back with a browser: Access Secure Browser for Windows",
+    short: "BlackBerry launches a Windows browser",
+    description: "BlackBerry released Access Secure Browser for Windows on November 20, 2026: a Chromium-based work browser managed through BlackBerry UEM, aimed at contractors and personal laptops. What it does and who it's for." },
   { slug: "firefox-161-nova", kind: "release", date: "2026-11-26", browsers: ["firefox", "waterfox", "librewolf", "zen-browser", "floorp"],
     title: "Firefox 161: the Nova redesign is here to stay, Proton comes back as a colour theme",
     short: "Firefox 161: Nova can't be turned off",

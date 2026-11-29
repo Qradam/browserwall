@@ -1,0 +1,40 @@
+---
+// News: Apple stops trusting eMudhra's emSign certificates on November 30, 2026.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "About the compromised eMudhra intermediate CAs – Apple Support", href: "https://support.apple.com/en-us/149555" },
+  { name: "Apple certificate change could block some iPhone websites on Monday – Technobezz", href: "https://www.technobezz.com/news/apple-certificate-change-block-iphone-websites" },
+  { name: "If a website you rely on suddenly stops working on Monday, this might be why – Gizmodo", href: "https://gizmodo.com/if-a-website-you-rely-on-suddenly-stops-working-on-monday-this-might-be-why-2000846431" },
+  { name: "Why some websites will stop working on your iPhone in 48 hours – Forbes", href: "https://www.forbes.com/sites/zakdoffman/2026/11/28/why-some-websites-will-stop-working-on-your-iphone-in-48-hours/" },
+];
+---
+<NewsArticle slug="apple-emudhra-certificates-november-30" titles={["Safari drops eMudhra certificates on November 30", "Safari drops eMudhra certificates Nov 30"]} sources={sources}>
+  <p class="lede">On Monday, November 30, 2026, Apple stops trusting TLS certificates from eMudhra's emSign root. Any website still using one will show a certificate error instead of loading – in Safari on Mac and iPhone, and in apps that use Apple's networking frameworks. Universities in the US are the most exposed.</p>
+
+  <section aria-labelledby="why">
+    <h2 id="why">What happened</h2>
+    <p class="prose">In October a security researcher found that the private keys of eight intermediate certificate authorities run by eMudhra, an Indian certificate company, were weak enough to be compromised. Someone holding them could have issued certificates that look valid for any website. Apple began blocking the compromised intermediates on October 19, and eMudhra and Sectigo revoked them. eMudhra has since left the website-certificate business.</p>
+    <p class="prose">The November 30 date is when Apple stops trusting eMudhra's emSign G1 root as well, which covers certificates that weren't themselves compromised. Many US universities use InCommon, a shared certificate service that had switched to an eMudhra-backed platform this year. InCommon has moved to SSL.com, but every site still has to swap its certificate – and tracking by CertKit found more than 8,000 at large universities not yet replaced in mid-November.</p>
+  </section>
+
+  <section aria-labelledby="browsers">
+    <h2 id="browsers">Which browsers are affected</h2>
+    <ul class="prose">
+      <li><b>Safari</b> on macOS and iOS, plus other apps that rely on Apple's certificate checks. On Mac, the WebKit browsers built on Apple's frameworks, such as <a href="/browsers/orion">Orion</a>, are likely to behave the same way. On iPhone, every browser uses Apple's engine.</li>
+      <li><b>Chrome and Firefox</b> set their own cut-off on November 16, but only for newly issued emSign G1 certificates. Older ones are still trusted, so a site that fails in Safari may keep working in Chrome or Firefox for now.</li>
+      <li><b>Edge and Windows:</b> Microsoft began removing eMudhra roots on November 16.</li>
+    </ul>
+    <p class="prose">Some command-line tools on macOS (curl, git, Python) check a separate certificate file. Apple's fix for those ships in macOS 27.2.1, 26.7.3 and 15.8.3.</p>
+  </section>
+
+  <section aria-labelledby="do">
+    <h2 id="do">What to do</h2>
+    <ul class="prose">
+      <li><b>If a site suddenly shows "This connection is not private",</b> don't click through and don't type passwords or card details. A new warning from Monday most likely means the site hasn't replaced its certificate, not that it was hacked – but you can't tell from your side.</li>
+      <li><b>Nothing on your device fixes it.</b> Only the website can, by installing a new certificate. Tell the site's IT team; university help desks already know about it.</li>
+      <li><b>If you run a website,</b> check your certificate's issuer. If it says emSign or eMudhra, replace it today.</li>
+    </ul>
+    <p class="prose">Using another browser temporarily may get you in, but it only works because that browser hasn't reached its own cut-off yet. The certificate is still from a company that lost control of some of its keys, so treat that as a stopgap for sites you trust, not a fix.</p>
+  </section>
+</NewsArticle>
