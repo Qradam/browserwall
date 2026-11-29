@@ -15,8 +15,10 @@ const results = categoryResults(c).slice(0, 10);
 const h1 = fillYear(c.title);
 const items: Item[] = results.map((r) => ({
   b: r.browser,
+  desc: c.picks?.[r.browser.id]?.why,
   badges: r.browser.scores.lowConfidence ? ["estimate"] : [],
   lines: [
+    ...(c.picks?.[r.browser.id] ? [{ label: "Best for:", text: c.picks[r.browser.id].who }] : []),
     ...(r.reasons.length ? [{ label: "Strengths:", text: r.reasons.join(" · "), tone: "good" as const }] : []),
     ...(r.browser.ai && r.wanted.some((w) => w.label.startsWith("AI")) ? [{ label: "AI:", text: `${r.browser.ai.models} – quality ${r.browser.ai.quality ?? "?"}/5${r.browser.ai.agentPaid ? ", agent needs a paid plan" : ""}` }] : []),
     ...(r.browser.scores.privacy <= 2 ? [{ label: "Watch out:", text: `privacy ${r.browser.scores.privacy}/5`, tone: "warn" as const }] : []),
@@ -31,7 +33,8 @@ const crumbs = [{ name: "Guides", href: "/best" }, { name: h1, href: `/best/${c.
 const short = h1.replace(/^The /, "").replace(/^./, (c) => c.toUpperCase());
 const title = seoTitle(`${short} (ranked)`, short);
 const intro = fillYear(c.intro);
-const description = `${intro} Top picks: ${results.slice(0, 3).map((r) => r.browser.name).join(", ")}. Personalise the list with the 2-minute browser quiz.`.slice(0, 300);
+const answer = c.answer?.(results);
+const description = `${answer ? answer.split(/(?<=\.)\s/)[0] : intro} Top picks: ${results.slice(0, 3).map((r) => r.browser.name).join(", ")}. Personalise the list with the 2-minute browser quiz.`.slice(0, 300);
 const jsonLd = [itemListLd(Astro.site, h1, results.map((r) => r.browser)), breadcrumbLd(Astro.site, crumbs), faqLd(faq)];
 const related = CATEGORIES.filter((x) => x.slug !== c.slug);
 ---
@@ -40,7 +43,8 @@ const related = CATEGORIES.filter((x) => x.slug !== c.slug);
     <Crumbs items={crumbs} />
     <p class="kicker">Guide</p>
     <h1>{h1}</h1>
-    <p class="lede">{intro}</p>
+    <p class="lede">{answer ?? intro}</p>
+    {answer && <p class="prose">{intro}</p>}
     <p class="updated">Updated {UPDATED} · {results.length} picks · ranked by the quiz engine</p>
 
     <QuizCta href={quizLink(c.state)} title="Make this list yours" text="This ranking uses fixed answers. Open it in the quiz to set your own OS, extensions, priorities and must-haves." label="Personalise in the quiz" />

@@ -41,6 +41,10 @@ export interface Category {
   /** Browser ids shown first, in this order, regardless of score (e.g. the one browser built for the category). */
   pin?: string[];
   faq?: { q: string; a: (top: Result[]) => string }[];
+  /** Answer-first lede shown above the list (the intro then follows as context). */
+  answer?: (top: Result[]) => string;
+  /** Per-browser copy for this topic: why it's on the list and who it's for. Replaces the generic description. */
+  picks?: Record<string, { why: string; who: string }>;
 }
 
 const names = (rs: Result[], n = 3) => rs.slice(0, n).map((r) => r.browser.name).join(", ").replace(/, ([^,]*)$/, " and $1");
@@ -67,7 +71,25 @@ export const CATEGORIES: Category[] = [
     faq: [{ q: "What is the best browser for Linux?", a: (t) => `Our top picks for Linux are ${names(t)}. Most are packaged for major distributions or available as Flatpak.` }] },
   { slug: "lightweight-browsers", short: "Lightweight browsers", title: "The best lightweight browsers in {year}",
     intro: "Browsers that are easy on RAM and CPU. Mainstream browsers are within benchmark noise of each other on speed, so this is about footprint, not raw speed.",
-    how: "Light on resources at \"Top priority\", minimal at \"Somewhat\".", state: state({ sliders: { light: 4, minimal: 2 } }) },
+    how: "Light on resources at \"Top priority\", minimal at \"Somewhat\".", state: state({ sliders: { light: 4, minimal: 2 } }),
+    answer: (t) => `${t[0]?.browser.name} is the lightest full browser in our data: it's built into macOS and the most power-efficient option on a MacBook. On Linux, GNOME Web and Falkon use the least memory of the browsers that still handle modern sites; on Windows, DuckDuckGo and Falkon are the lightest everyday picks.`,
+    picks: {
+      safari: { why: "Already on every Mac and the most power-efficient browser there in tests, with Apple's tracker blocking built in.", who: "MacBook users who care about battery life." },
+      epiphany: { why: "GNOME's own WebKitGTK browser: a small interface, built-in tracker blocking and no extension layer running in the background.", who: "GNOME desktops and older Linux laptops." },
+      orion: { why: "WebKit's low footprint like Safari, plus support for many Chrome and Firefox extensions. Mac only since Kagi ended the Linux beta.", who: "Mac users who want Safari's efficiency but need their extensions." },
+      qutebrowser: { why: "No toolbars and nothing running you didn't turn on: a status bar, tabs and keyboard commands.", who: "Linux users on tiling window managers or modest hardware." },
+      duckduckgo: { why: "Uses the system's web engine (WebKit on Mac, WebView2 on Windows) and blocks trackers by default, which keeps heavy scripts off pages.", who: "Windows and Mac users who want a light, private browser with no setup." },
+      falkon: { why: "KDE's small Qt browser with a built-in ad blocker and few moving parts. Some heavy modern sites can freeze it.", who: "KDE Plasma users and older PCs." },
+      surf: { why: "Hardly any interface at all: one page per window, no tabs or toolbars, configured in C.", who: "dwm and suckless users who want a thin window around a page." },
+      librewolf: { why: "Firefox's footprint with telemetry and sponsored features stripped, and uBlock Origin cutting page weight.", who: "People who want lighter page loads without giving up Firefox add-ons." },
+      waterfox: { why: "Firefox's engine without Mozilla's telemetry or sponsored content, with a built-in ad blocker that trims heavy pages.", who: "Firefox users who want fewer background services." },
+      yab: { why: "An Arc-style browser built on WebKit, so it's lighter than the Chromium Arc clones. Its AI agent is optional and uses your own account.", who: "Former Arc users on a Mac who care about battery life." },
+    },
+    faq: [
+      { q: "What is the lightest browser for an old laptop?", a: () => "On Linux: GNOME Web, Falkon or qutebrowser. On Windows: DuckDuckGo or Falkon. On an old Mac: Safari. Text-mode browsers like Lynx and ELinks use almost nothing but can't run most modern sites. Open tabs and extensions cost far more memory than the choice of browser, so close what you don't need." },
+      { q: "Is a lightweight browser faster?", a: () => "Not really. Mainstream browsers are within benchmark noise of each other on page speed. A lighter browser leaves more RAM and battery for everything else, which matters most on machines with 8 GB of RAM or less." },
+      { q: "Which uses less RAM, Chrome or Firefox?", a: () => `In 2026 tests Firefox uses slightly less than Chrome for the same tabs (lightness ${byId.get("firefox")?.scores.lightness}/5 vs ${byId.get("google-chrome")?.scores.lightness}/5 in our scores). Neither is on this list because WebKit and Qt browsers go lower still.` },
+    ] },
   { slug: "ai-browsers", short: "Best AI browsers", title: "The best AI browsers in {year}",
     intro: "Browsers with a built-in AI assistant, ranked by how capable the AI is (models, page context, agents) and how good the browser is around it.",
     how: "AI assistant as a must-have (graded by AI quality), balanced priorities otherwise.", state: state({ features: { ai: 2 } }),
@@ -78,9 +100,44 @@ export const CATEGORIES: Category[] = [
   { slug: "browsers-with-vertical-tabs", short: "Browsers with vertical tabs", title: "The best browsers with vertical tabs in {year}",
     intro: "Browsers with built-in vertical tabs in a sidebar – no extension needed.", how: "Vertical tabs as a must-have, balanced priorities.", state: state({ features: { "vertical-tabs": 2 } }) },
   { slug: "customizable-browsers", short: "Most customisable browsers", title: "The most customisable browsers in {year}",
-    intro: "Browsers you can reshape: layouts, themes, deep settings and add-ons.", how: "Customisation at \"Top priority\".", state: state({ sliders: { custom: 4 } }) },
+    intro: "Browsers you can reshape: layouts, themes, deep settings and add-ons. Ranked with customisation as the top priority, so privacy and polish only break ties.", how: "Customisation at \"Top priority\".", state: state({ sliders: { custom: 4 } }),
+    answer: (t) => `${t[0]?.browser.name} is the most customisable browser overall: it keeps everything Firefox lets you change – userChrome.css, about:config and the full add-on catalogue – with hardened privacy on top. For the most options built into the settings, Floorp (on Firefox) and Vivaldi (on Chromium) go furthest. To script your browser like an editor, try Glide or qutebrowser.`,
+    picks: {
+      librewolf: { why: "Everything Firefox lets you change – userChrome.css, about:config, the full add-on catalogue – with telemetry removed and uBlock Origin preinstalled.", who: "Tinkerers who want Firefox-level control and strict privacy defaults." },
+      waterfox: { why: "Firefox's full add-on and CSS customisation, plus a choice of Nova, Proton or the classic Photon look and twelve colour palettes right in Settings.", who: "People who want to change the look without writing CSS." },
+      firefox: { why: "The base every fork builds on: userChrome.css, the largest add-on catalogue, a toolbar editor, vertical tabs and compact mode.", who: "Anyone who wants deep customisation from a mainstream, well-supported browser." },
+      "glide-browser": { why: "Configured in TypeScript: remap keys, define Vim-style modes and script things no extension can reach. macOS and Linux only.", who: "Developers who'd rather code their config than click through settings." },
+      floorp: { why: "More built-in UI options than any other Firefox fork: its own Lepton design, vertical tabs, workspaces, split view, web panels and a command palette.", who: "People who want Vivaldi-style settings on Firefox's engine." },
+      vivaldi: { why: "Move, hide or restyle almost every part of the interface, with tab stacks, tiling, custom shortcuts and mouse gestures built in.", who: "Chrome-extension users who want the deepest settings, and don't mind built-in mail and VPN." },
+      "zen-browser": { why: "Arc-style vertical tabs, workspaces and split view, with themes and Firefox add-ons on top.", who: "People who want a customisable layout that stays calm by default." },
+      vieb: { why: "Every action is a Vim command you can rebind in a plain config file.", who: "Vim users who want their browser to work like their editor." },
+      qutebrowser: { why: "Configured in Python: every key binding, colour and setting is scriptable and easy to keep in version control.", who: "Keyboard-first Linux users with dotfiles." },
+      firedragon: { why: "LibreWolf's base with Garuda Linux's theming and tweaks already applied, plus full Firefox add-on support. Linux only.", who: "Linux users, especially on Garuda, who want a themed, hardened Firefox out of the box." },
+    },
+    faq: [
+      { q: "Is Vivaldi or Firefox more customisable?", a: () => "Both score 5/5, in different ways. Vivaldi has more built into its settings: you can move toolbars, stack and tile tabs and set mouse gestures without any add-ons. Firefox goes deeper if you're willing to edit files: userChrome.css can restyle any part of the interface, and its add-ons include the full uBlock Origin. Vivaldi ranks lower here because of its privacy score and bundled extras." },
+      { q: "Can I use userChrome.css in Firefox forks?", a: () => "Yes. LibreWolf, Waterfox, Floorp, Zen and FireDragon are all based on Firefox and read userChrome.css from the chrome folder in your profile. In Firefox you first set toolkit.legacyUserProfileCustomizations.stylesheets to true in about:config. Big interface changes, like Firefox's Nova redesign, can break custom styles, so keep a copy of yours." },
+      { q: "What is the most customisable Chromium browser?", a: () => `Vivaldi, by a wide margin (customisation ${byId.get("vivaldi")?.scores.customisation}/5). Most other Chromium browsers, including Chrome, Edge and Brave, let you change themes and toolbar buttons but not the layout itself.` },
+    ] },
   { slug: "minimal-browsers", short: "Minimal browsers", title: "The best minimal browsers in {year}",
-    intro: "Clean browsers without a wallet, VPN upsell, news feed or AI sidebar you didn't ask for.", how: "Minimal at \"Top priority\".", state: state({ sliders: { minimal: 4 } }) },
+    intro: "Clean browsers without a wallet, VPN upsell, news feed or AI sidebar you didn't ask for. Minimal is about what's built in and on screen, not memory use – for that, see the lightweight list.", how: "Minimal at \"Top priority\".", state: state({ sliders: { minimal: 4 } }),
+    answer: (t) => `${t[0]?.browser.name} is the cleanest everyday browser right now: ungoogled Chromium with uBlock Origin built in and no account, sync, AI or news feed. On Linux, GNOME Web is the minimal default. If you want Firefox add-ons, Mullvad Browser and LibreWolf strip Firefox down the furthest.`,
+    picks: {
+      helium: { why: "No account, sync, AI, news feed or telemetry – just tabs, uBlock Origin and Chrome extensions. Still in beta, and without Widevine some DRM video won't play.", who: "Chrome users who want Chrome without the extras." },
+      epiphany: { why: "One clean GNOME interface with no extension store to manage and nothing to rearrange.", who: "GNOME users who want the browser to stay out of the way." },
+      "mullvad-browser": { why: "Nothing to set up and nothing remembered: always in private mode, no sync, Tor Browser's anti-fingerprinting.", who: "People who want a clean, forgetful browser for searching and research." },
+      min: { why: "A sparse interface built around search, with ad blocking and tasks instead of piles of windows.", who: "People who want something simpler than Chrome on Windows, Mac or Linux." },
+      vieb: { why: "No visible interface beyond the page and a command line.", who: "Vim users." },
+      qutebrowser: { why: "Tabs and a status bar, nothing else – every other feature is a command.", who: "Keyboard-driven Linux users." },
+      surf: { why: "Not even tabs: one page per window, controlled by keys and dmenu.", who: "dwm and suckless users." },
+      "brave-origin": { why: "Brave's Shields ad blocking without the crypto wallet, Leo AI, VPN and news feed. $59.99 once on Windows and macOS, free on Linux.", who: "Brave fans tired of the extras." },
+      librewolf: { why: "Firefox with telemetry, sponsored content and its extras stripped out, and uBlock Origin preinstalled.", who: "Firefox users who want a quieter Firefox." },
+      waterfox: { why: "Firefox without Mozilla's telemetry and sponsored content, and a public commitment not to add AI features.", who: "Firefox users who want fewer prompts and promotions." },
+    },
+    faq: [
+      { q: "What's the difference between a minimal and a lightweight browser?", a: () => `Minimal is about what's built in and on screen: no wallet, VPN upsell, AI sidebar or news feed. Lightweight is about RAM and CPU. They often overlap, but not always: Helium is very minimal yet uses a typical amount of memory for Chromium (lightness ${byId.get("helium")?.scores.lightness}/5), while DuckDuckGo is light but bundles a VPN and an AI chat.` },
+      { q: "Which minimal browsers have no AI or crypto built in?", a: () => "Every browser on this list ships without a crypto wallet, and Helium, Mullvad Browser, LibreWolf, Waterfox, Brave Origin and GNOME Web ship without an AI assistant. See the best browsers without AI for the full ranking." },
+    ] },
   { slug: "open-source-browsers", short: "Open-source browsers", title: "The best open-source browsers in {year}",
     intro: "Browsers whose source code is public, so anyone can check what they do.", how: "Open source as a must-have, balanced priorities.", state: state({ features: { "open-source": 2 } }) },
   { slug: "chromium-browsers-without-google", short: "De-Googled Chromium browsers", title: "The best Chromium browsers without Google in {year}",
@@ -90,11 +147,25 @@ export const CATEGORIES: Category[] = [
     intro: "Firefox and its forks – everything that runs Firefox add-ons.", how: "Firefox add-ons required, balanced priorities.", state: state({ ext: "firefox" }) },
   { slug: "gaming-browsers", short: "Gaming browsers", title: "The best gaming browsers in {year}",
     intro: "Opera GX is the only browser built for gamers, with RAM, CPU and network limiters and Twitch and Discord in the sidebar. After it, these are the Windows browsers that stay out of your game's way: light on RAM and CPU, without bundled extras.",
-    how: "Opera GX first as the only gaming-branded browser, then Windows browsers ranked with light on resources at \"Top priority\" and minimal at \"Somewhat\".",
-    state: state({ os: "windows", sliders: { light: 4, minimal: 2 } }), pin: ["opera-gx"],
+    how: "Opera GX first as the only gaming-branded browser, then Windows browsers ranked with light on resources at \"Top priority\", polish at \"A lot\" and minimal at \"Somewhat\". Keyboard-only and always-private browsers are left out, since you'll want to stay signed in to Discord, Twitch and Steam.",
+    state: state({ os: "windows", sliders: { light: 4, polish: 3, minimal: 2 } }), pin: ["opera-gx"],
+    filter: (b) => !b.tags.includes("keyboard-driven") && !["mullvad-browser", "tor-browser"].includes(b.id),
+    picks: {
+      "opera-gx": { why: "GX Control caps the browser's RAM, CPU and network use, with Twitch, Discord and game deals in the sidebar. Forum reports say the RAM limit doesn't always hold.", who: "Gamers who want the browser to give resources back while a game runs, and like the RGB look." },
+      duckduckgo: { why: "Light on RAM, with ads and trackers blocked by default so background tabs stay quiet.", who: "Gamers who want a simple second browser that needs no setup." },
+      falkon: { why: "A small Qt browser with a built-in ad blocker; its plain interface leaves memory for your game.", who: "Older or lower-RAM gaming PCs." },
+      waterfox: { why: "Firefox's engine without Mozilla's telemetry or sponsored content, with a built-in ad blocker and full add-on support.", who: "Gamers who keep a guide or stream open and want a clean, low-fuss browser." },
+      "zen-browser": { why: "Vertical tabs and workspaces keep Discord, wikis and streams in separate spaces, without bundled extras.", who: "Players juggling guides, Discord and Twitch in one window." },
+      firefox: { why: "Uses slightly less RAM than Chromium browsers in tests, and runs the full uBlock Origin, which strips heavy ads from wiki and streaming sites.", who: "Anyone who wants a mainstream browser with a strong ad blocker." },
+      librewolf: { why: "uBlock Origin built in and no telemetry. Its fingerprinting protection can break some sites and video players.", who: "Privacy-minded gamers who don't mind adjusting settings." },
+      floorp: { why: "Workspaces, split view and web panels let you dock Discord or a stream next to a guide.", who: "Multitaskers on a single monitor." },
+      helium: { why: "Ungoogled Chromium with uBlock Origin built in and no account, sync or AI. Without Widevine, DRM video such as Netflix won't play.", who: "Gamers who need Chrome extensions but not Chrome." },
+      "brave-origin": { why: "Brave's ad blocking without the crypto wallet, AI, VPN and news feed. Costs $59.99 once on Windows.", who: "People who want Brave minus its extras and are happy to pay once." },
+    },
     faq: [
       { q: "What is the best gaming browser?", a: (t) => `Opera GX is the only browser made for gaming: it can cap its own RAM, CPU and network use while you play, and has Twitch, Discord and game-deal integrations. It's heavy and ad-funded though (lightness ${byId.get("opera-gx")?.scores.lightness}/5, privacy ${byId.get("opera-gx")?.scores.privacy}/5 in our scores). If you just want a browser that leaves resources for your game, ${names(t.slice(1))} use less RAM out of the box.` },
       { q: "Does a browser affect gaming performance?", a: () => "Only through RAM and CPU. A browser with many tabs open in the background can take memory and CPU time from a game, which matters most on PCs with 16 GB of RAM or less. Closing tabs, turning off hardware acceleration for the browser, or using a lighter browser helps more than any \"gaming mode\"." },
+      { q: "Does Opera GX's RAM limiter actually work?", a: () => "It can cap Opera GX's own memory use, but forum reports describe the limit not holding, memory growing on YouTube, and the hard limit being unavailable on PCs with less than 4 GB of RAM. Measured idle RAM is close to regular Opera, so expect a typical-to-heavy Chromium footprint either way." },
       { q: "Is Opera GX safe?", a: () => `Opera GX is a legitimate, regularly updated Chromium browser. It is not malware, but it's made by Opera, which earns money from search deals, ads and partner content, so it scores low on privacy (${byId.get("opera-gx")?.scores.privacy}/5). See our Opera GX alternatives page for options with the same features and better privacy.` },
     ] },
   { slug: "browsers-without-ai", short: "Browsers without AI", title: "The best browsers without AI in {year}",
