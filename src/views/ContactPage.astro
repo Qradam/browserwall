@@ -27,6 +27,8 @@ const copyI18n = JSON.stringify({ copy: t.copy, copied: t.copied, copyFailed: t.
 
     <div class="more">
       {t.sections.map((s) => <><h2>{s.h}</h2><p>{s.p}</p></>)}
+      <h2>Other projects</h2>
+      <p>Also built by the same maker: <a href="https://setupp.me" rel="noopener">Setupp</a>, a job and gig board for the games industry.</p>
     </div>
   </section>
   <script type="application/json" id="contact-i18n" set:html={copyI18n} />
@@ -61,5 +63,7 @@ const copyI18n = JSON.stringify({ copy: t.copy, copied: t.copied, copyFailed: t.
   .more { margin-top: 44px; text-align: left; }
   .more h2 { margin: 26px 0 6px; font-size: 16px; font-weight: 620; }
   .more p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .more a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+  .more a:hover { color: var(--accent); }
   @media (max-width: 640px) { .topics { grid-template-columns: 1fr; } .mail { flex-direction: column; align-items: stretch; } .copy { justify-content: center; } }
 </style>
