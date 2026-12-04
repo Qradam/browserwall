@@ -1,0 +1,47 @@
+---
+// News: Thundermail, Thunderbird's paid hosted email service, priced at $6 a month and slipping to 2027.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Thundermail – plans, protocols and hosting – thundermail.com", href: "https://thundermail.com/" },
+  { name: "Mozilla Thunderbird email service edges closer to launch with early access – The Register", href: "https://www.theregister.com/software/2026/11/10/mozilla-thunderbird-email-service-edges-closer-to-launch-with-early-access/5308826" },
+  { name: "Thunderbird's Thundermail is still invite-only at $6 a month, with full launch now expected in 2027 – Digital Escape Tools", href: "https://digitalescapetools.com/2026/12/thundermail-early-access-6-dollars-launch-2027.html" },
+  { name: "Thunderbird takes aim at Gmail with paid Thundermail service – Fudzilla", href: "https://fudzilla.com/thunderbird-takes-aim-at-gmail-with-paid-thundermail-service/" },
+];
+---
+<NewsArticle slug="thundermail-paid-email" titles={["Thunderbird's $6 email service slips to 2027", "Thundermail: $6 a month, invite-only until 2027"]} sources={sources}>
+  <p class="lede">Thunderbird now sells mailboxes. Thundermail – the hosted email service long known as Thunderbird Pro – has its price: $6 a month, billed annually, with full launch now expected in 2027 rather than this year. It reaches people in waves from the waitlist, and the app itself stays free.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">A mailbox, not a new app</h2>
+    <p class="prose">This is the part that caused the confusion. Thunderbird for desktop and Android is unchanged and still free, and it still works with any provider you like. Thundermail is hosting: an address, storage and a webmail, run by the Thunderbird project and paid for by you instead of by ads. The rename from Thunderbird Pro happened in late November, partly because people kept assuming the application was moving behind a paywall.</p>
+    <p class="prose">It is still invite-only. Thunderbird says it is letting people in from the waitlist in waves, and its own site now says full launch is expected in 2027.</p>
+  </section>
+
+  <section aria-labelledby="what-you-get">
+    <h2 id="what-you-get">What $6 a month buys</h2>
+    <ul class="prose">
+      <li><b>30 GB of mail storage</b> and 60 GB for Send, its encrypted file-transfer service.</li>
+      <li><b>One inbox with 15 addresses</b> and three custom domains, on @thundermail.com, @tb.pro or a domain you own.</li>
+      <li><b>Open protocols:</b> JMAP alongside IMAP and SMTP, on Stalwart's mail server, so it works in other mail apps. Data is hosted in Germany.</li>
+      <li><b>No ads and no data selling</b> – the two promises the project leads with.</li>
+      <li><b>Appointment</b>, which gives people a link to book time on your calendar, is bundled with Send in the same subscription.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="missing">
+    <h2 id="missing">What it doesn't do yet</h2>
+    <ul class="prose">
+      <li><b>No end-to-end encrypted inbox.</b> Send encrypts the files you share; Thundermail's own pages don't claim encrypted mailboxes, which is the feature Proton Mail and Tuta lead with.</li>
+      <li><b>The webmail is behind the apps.</b> A visual editor for server-side filters was targeted for December, and a calendar inside webmail for early 2027 – both things people leaving Gmail ask for first.</li>
+      <li><b>$6 is $72 a year</b> against free Gmail, which is the objection early testers made most. Reaction to the price has been mostly critical, though from a small, self-selected group.</li>
+      <li><b>Thunderbird's trust problem.</b> Some commenters said they'd rather not trust Mozilla with their mail at all. That's a reputation question no feature list answers.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">Why it's here</h2>
+    <p class="prose">Thunderbird is Mozilla's other Gecko application, the one that shares an engine lineage with <a href="/browsers/firefox">Firefox</a>, so a paid product carrying the Mozilla name is worth tracking even though it isn't a browser. It's also the opposite shape to the browsers that put mail inside the app: <a href="/browsers/vivaldi">Vivaldi</a> ships a mail client, feed reader and calendar in the browser itself. One keeps everything in a window you already have open; the other keeps mail in an app that updates on its own schedule.</p>
+    <p class="prose">Thunderbird isn't on the wall and nothing changes there, because it isn't a browser. If you want a browser that handles mail itself, Vivaldi is the one to look at; if you want the mail app, Thunderbird is still the free download.</p>
+  </section>
+</NewsArticle>

@@ -1,0 +1,52 @@
+---
+// News: Anthropic's lattice papers (Nov 30) and the NSA/CISA post-quantum push (Dec 2) – what it means for browsers.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Joint statement on recent advances in cryptographic and cybersecurity capabilities – CISA", href: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" },
+  { name: "NSA advises immediate transition to post-quantum cryptography – NSA", href: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" },
+  { name: "Accelerating our post-quantum transition – Mozilla blog", href: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/" },
+  { name: "Anthropic's lattice cryptography papers: what they mean for post-quantum security – Tenable", href: "https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security" },
+  { name: "NSA advises immediate transition to quantum-safe crypto: what you should know – Ars Technica", href: "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" },
+  { name: "Joint statement on transition to post-quantum cryptography – Anthropic", href: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" },
+];
+---
+<NewsArticle slug="nsa-encryption-warning-browsers" titles={["NSA urges faster encryption upgrades: what it means for browsers", "The NSA wants faster encryption upgrades"]} sources={sources}>
+  <p class="lede">On November 30, 2026, Anthropic published four papers on lattice cryptography – the maths behind the newest encryption standards – found with models it hasn't released. Two days later the NSA, CISA and the Office of the National Cyber Director urged organisations to accelerate their move to post-quantum cryptography, and Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed the call. The research doesn't threaten anything you use today. The reaction to it is the story.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What actually happened</h2>
+    <ul class="prose">
+      <li><b>The papers are theoretical, and say so.</b> The main one, "Galactic quasi-polynomial quantum algorithms for integral and module lattices", describes algorithms its own authors call "galactic": the speed-up only appears at key sizes far beyond anything in use. One worked example, on a lattice of rank 1,024, prepares around 2^840 copies of a quantum state; the observable universe has roughly 2^266 atoms.</li>
+      <li><b>Nothing is broken.</b> For ML-KEM and ML-DSA as deployed, the new attack is slower than existing ones, which are already out of reach. Three companion papers prove new connections between lattice problems, and Anthropic reads those as a reason for more confidence in simpler schemes such as FrodoKEM, not less.</li>
+      <li><b>The agencies didn't say what they were reacting to.</b> The joint statement says the advances "do not present an immediate and widespread threat" but do "impact the security of some cryptography currently in use". The NSA separately told national-security system operators to "immediately accelerate" their move to post-quantum cryptography. Which discoveries are meant has not been disclosed, and they may not be the lattice papers. The UK's NCSC and eight large technology companies backed the same call.</li>
+      <li><b>RSA was not broken.</b> That rumour circulated widely in the days before publication and is false.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="browsers">
+    <h2 id="browsers">Why browsers are in the middle of it</h2>
+    <p class="prose">Every HTTPS page starts with a TLS handshake, and the browser is where that happens. If a key-exchange or signature algorithm gets weaker, the browser is where the fix ships first and where the damage shows up as a padlock warning – as it did on <a href="/news/apple-emudhra-certificates-november-30">November 30, when Apple stopped trusting eMudhra certificates</a>.</p>
+    <ul class="prose">
+      <li><b>Key exchange is already post-quantum, mostly.</b> Firefox has supported post-quantum key exchange in TLS since October 2024 and Mozilla says 52% of all Firefox-initiated handshakes are now protected. Chrome sends a hybrid ML-KEM and X25519 key share by default. Apple turned post-quantum TLS on system-wide in iOS 26 and macOS 26, which covers Safari and every browser on iPhone.</li>
+      <li><b>Certificates and signatures are not.</b> Those still use classical algorithms – RSA, ECDSA, and the intermediates your browser trusts. That is the gap the agencies are pointing at, and it is why Mozilla is weighing stronger interim options such as P-384 or RSA-4096 rather than waiting for post-quantum certificates to spread.</li>
+      <li><b>Revocation is the practical lever.</b> Mozilla says Certificate Transparency, CRLite and OneCRL let it protect Firefox users within three hours of last month's eMudhra disclosure. A browser that can withdraw trust quickly is worth more than one that promises to.</li>
+    </ul>
+    <p class="prose">Mozilla published its response on December 3: it is moving its post-quantum deployment timeline forward and taking interim measures, while saying the nature of the discovery hadn't been disclosed to it. That response is easier to understand than the chronology. Post-quantum algorithms are what you switch to when quantum computers threaten the maths you use now – but here the trigger was a classical research result about a different family of maths, and the agencies have not said which result they mean.</p>
+  </section>
+
+  <section aria-labelledby="do">
+    <h2 id="do">What to do about it</h2>
+    <ul class="prose">
+      <li><b>Update your browser.</b> The TLS stack and the certificate store ship inside it, and this is the one action that matters for you.</li>
+      <li><b>There is nothing to switch on.</b> No setting, no extension and no VPN makes you "quantum-proof"; treat anything that claims it as marketing.</li>
+      <li><b>If you run a site or an API,</b> the agencies' advice is about agility: know where RSA and ECDSA are used, plan for hybrid key exchange now and post-quantum certificates later, and keep the ability to swap an algorithm without rebuilding everything.</li>
+      <li><b>Don't change your passwords over this.</b> Nothing deployed is broken today. The concern is data captured now and decrypted later, which is a problem for organisations holding long-lived secrets, not for your shopping account.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">No scores change. This is a story about TLS and certificate trust, not about how good a browser is, and all three major engines are already ahead of most of the software that talks to them. The browsers we track that terminate TLS themselves – <a href="/browsers/firefox">Firefox</a>, <a href="/browsers/google-chrome">Chrome</a>, <a href="/browsers/safari">Safari</a> and everything built on them – inherit the fix and the risk from whoever maintains their crypto library.</p>
+  </section>
+</NewsArticle>

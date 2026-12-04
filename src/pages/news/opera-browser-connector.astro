@@ -1,0 +1,43 @@
+---
+// News: Opera Browser Connector links ChatGPT and Claude to Opera One and GX (December 2, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Connecting ChatGPT and Claude to Opera: 7 ways to help your everyday browsing – Opera blog", href: "https://blogs.opera.com/news/2026/12/connecting-chatgpt-and-claude-to-opera-7-ways-to-help-your-everyday-browsing/" },
+  { name: "Opera now lets ChatGPT and Claude work directly with your open tabs – PiunikaWeb", href: "https://piunikaweb.com/2026/12/02/opera-now-lets-chatgpt-claude-work-directly-with-open-tabs/" },
+  { name: "Opera One lets you connect ChatGPT and Claude in case you can't close tabs by yourself anymore – MakeUseOf", href: "https://www.makeuseof.com/opera-one-lets-you-connect-chatgpt-and-claude-in-case-you-cant-close-tabs-by-yourself-anymore/" },
+];
+---
+<NewsArticle slug="opera-browser-connector" titles={["Opera lets ChatGPT and Claude use your tabs", "Opera: ChatGPT and Claude can drive your tabs"]} sources={sources}>
+  <p class="lede">Opera One and Opera GX can now hand your browsing session to ChatGPT or Claude. Browser Connector, announced on December 2, 2026, connects an AI account directly to the browser with no extension in between: the assistant sees your open tabs, reads the page you're on, takes screenshots, and can open or close tabs.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it can do</h2>
+    <ul class="prose">
+      <li><b>On from the start:</b> list your open tabs, read what's on a page, screenshot a tab to look at images and charts, navigate a tab to another page, open a new one.</li>
+      <li><b>Off until you switch them on:</b> search your browsing history, close tabs.</li>
+      <li><b>Where the switches are:</b> Settings → Opera AI → Browser Connector, per capability. You can change any of them at any time.</li>
+      <li><b>Whose account:</b> yours. You connect a ChatGPT or Claude login, so the model runs on your subscription, not Opera's. Opera says it works on every plan, free ones included.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why this is more than another sidebar</h2>
+    <p class="prose">Every Chromium browser has had an AI text box bolted onto it for two years. What changes here is that the assistant gets the session, not just a prompt: it can act on the tabs you already have open instead of asking you to paste links. Opera builds it on MCP, the connection standard Claude uses to reach other software, and supports ChatGPT alongside Claude.</p>
+    <p class="prose">It lands between two other approaches. The AI-native browsers – <a href="/browsers/chatgpt-atlas">ChatGPT Atlas</a>, <a href="/browsers/comet">Comet</a>, <a href="/browsers/dia">Dia</a> – build the agent in and ask you to move browser. Extensions add it afterwards and hit permission and free-plan limits, which is Opera's argument for doing it natively. Opera's version keeps your browser and your subscriptions, and gives the assistant a narrower handle than a full agent.</p>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The part to think about</h2>
+    <ul class="prose">
+      <li><b>A tab is a logged-in session.</b> "Read what's on a page" covers your webmail, your bank and your admin console equally. The switches are per capability and not per site, so allowing page-reading allows it for whatever you have open.</li>
+      <li><b>Your pages leave the browser.</b> Tab titles and page text go to whichever provider you connected, under your account and its terms. That's normal for any assistant, and worth remembering before you point it at a work intranet.</li>
+      <li><b>The defaults are the sensible half.</b> History search and closing tabs stay off; leave them off unless tidying tab piles is the reason you want this.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Opera already carries our AI tag, and a feature like this doesn't move its scores: it's optional, off by default where it matters, and it doesn't change privacy, speed or weight for anyone who ignores it. <a href="/browsers/opera">Opera</a> and <a href="/browsers/opera-gx">Opera GX</a> both get it; if you're weighing it against the AI-native browsers, start with <a href="/best/agentic-ai-browsers">the best agentic AI browsers</a> or <a href="/guides/ai-browsers">our explainer on AI browsers</a>. Comparing the base browsers first? <a href="/compare/opera-vs-google-chrome">Opera vs Chrome</a> is the honest starting point.</p>
+  </section>
+</NewsArticle>

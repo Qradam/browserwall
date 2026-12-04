@@ -18,6 +18,18 @@ export interface NewsPost {
 export const NEWS_KINDS: Record<NewsKind, string> = { release: "Release", industry: "Industry", site: "Site update" };
 
 export const NEWS: NewsPost[] = [
+  { slug: "nsa-encryption-warning-browsers", kind: "industry", date: "2026-12-04", browsers: ["firefox", "google-chrome", "safari"],
+    title: "The NSA wants faster encryption upgrades, and AI research is why",
+    short: "NSA urges faster encryption upgrades",
+    description: "Anthropic's lattice papers on November 30, then an NSA and CISA call to accelerate post-quantum cryptography two days later. The research doesn't break anything in use. What it means for Chrome, Firefox and Safari." },
+  { slug: "opera-browser-connector", kind: "release", date: "2026-12-04", browsers: ["opera", "opera-gx"],
+    title: "Opera lets ChatGPT and Claude drive your tabs, with no extension in between",
+    short: "Opera: ChatGPT and Claude can use your tabs",
+    description: "Browser Connector links a ChatGPT or Claude account to Opera One and GX on December 2, 2026: the assistant lists and reads your tabs, takes screenshots and opens pages. History search and closing tabs stay off until you allow them." },
+  { slug: "thundermail-paid-email", kind: "release", date: "2026-12-04", browsers: [],
+    title: "Thunderbird is selling email now: Thundermail is $6 a month and invite-only until 2027",
+    short: "Thundermail: $6 a month, 2027 launch",
+    description: "Thundermail, formerly Thunderbird Pro, has its price: $6 a month billed annually for 30 GB of mail, 15 addresses and three domains. Full launch has slipped to 2027, and there's no end-to-end encrypted inbox." },
   { slug: "apple-emudhra-certificates-november-30", kind: "industry", date: "2026-11-29", browsers: ["safari", "orion", "duckduckgo"],
     title: "Some websites may stop opening in Safari on November 30: Apple drops trust in eMudhra certificates",
     short: "Safari drops eMudhra certificates Nov 30",
