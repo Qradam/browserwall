@@ -2170,6 +2170,7 @@
     "engine": "blink",
     "basedOn": "Chromium",
     "os": [
+      "windows",
       "macos"
     ],
     "status": "active",
