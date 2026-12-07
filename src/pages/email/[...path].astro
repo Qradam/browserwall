@@ -1,0 +1,115 @@
+---
+// email.browserwall.org — local-only beta. The routes are generated in dev and skipped in a
+// production build, so pushing this source cannot publish /email on browserwall.org.
+import MailBeta from "../../layouts/MailBeta.astro";
+import {
+  mailClients, ranked, averageScore, initials, MAIL_AXES, MAIL_PLATFORMS, MAIL_TAGS, PGP_LABEL, type MailClient,
+} from "../../data/mail";
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [
+    { params: { path: undefined }, props: { client: null as MailClient | null } },
+    ...mailClients.map((client) => ({ params: { path: client.id }, props: { client: client as MailClient | null } })),
+  ];
+}
+
+const { client } = Astro.props as { client: MailClient | null };
+const list = ranked();
+const title = client ? `${client.name} — mail clients, scored` : "Email clients, scored like the browsers — browserwall mail beta";
+const description = client
+  ? `${client.description} Scored on privacy, out-of-box experience, customisation, lightness and minimalism.`
+  : `A local-only beta of email.browserwall.org: ${list.length} mail clients scored on the same five axes as the browser walls, with what each one does with your mail.`;
+const others = client ? list.filter((c) => c.id !== client.id).slice(0, 4) : [];
+---
+<MailBeta title={title} description={description}>
+  {client ? (
+    <article>
+      <p class="mb-kicker"><a href="/email" style="color: inherit">Mail clients</a> / {client.name}</p>
+      <h1>{client.name}</h1>
+      <p class="mb-lede">{client.vendor} · {client.platforms.map((p) => MAIL_PLATFORMS[p].label).join(", ")}</p>
+      <p class="mb-prose">{client.description}</p>
+
+      <section class="mb-section" aria-labelledby="scores">
+        <h2 id="scores">Scores</h2>
+        <ul class="mb-bars">
+          {MAIL_AXES.map((a) => (
+            <li>
+              <span>{a.label}</span>
+              <span class="mb-bar" role="img" aria-label={`${a.label}: ${client.scores[a.key]} out of 5`}><i style={`width:${(client.scores[a.key] / 5) * 100}%`} /></span>
+              <b style="color:#fafafa">{client.scores[a.key]}/5</b>
+            </li>
+          ))}
+        </ul>
+        <p class="mb-prose" style="margin-top:10px">Average <b style="color:#fafafa">{averageScore(client).toFixed(1)}</b> — {client.scores.lowConfidence ? "an estimate: little independent testing." : "judged on defaults and business model, not marketing."}</p>
+      </section>
+
+      <section class="mb-section" aria-labelledby="facts">
+        <h2 id="facts">Facts</h2>
+        <ul class="mb-facts">
+          <li><b>Open source</b><span>{client.openSource ? `Yes${client.license ? ` · ${client.license}` : ""}` : "No"}</span></li>
+          <li><b>Encryption</b><span>{PGP_LABEL[client.pgp]}</span></li>
+          <li><b>Price</b><span>{client.price ? `${client.price.model} · ${client.price.note}` : "Free, no catch"}</span></li>
+          <li><b>Tags</b><span>{client.tags.map((t) => MAIL_TAGS[t]).join(" · ")}</span></li>
+          <li><b>Status</b><span>{client.status}</span></li>
+        </ul>
+      </section>
+
+      {client.note && (
+        <section class="mb-section" aria-labelledby="note">
+          <h2 id="note">What to know</h2>
+          <p class="mb-prose">{client.note}</p>
+        </section>
+      )}
+
+      <section class="mb-section" aria-labelledby="where">
+        <h2 id="where">Where to get it</h2>
+        <ul class="mb-links">
+          {Object.entries(client.links).filter(([, url]) => url).map(([key, url]) => (
+            <li><a href={url!} target="_blank" rel="noopener noreferrer">{key === "website" ? "Official site" : key === "repo" ? "Source code" : key[0].toUpperCase() + key.slice(1)} ↗</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mb-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ul class="mb-sources">{client.sources.map((s) => <li><a href={s} target="_blank" rel="noopener noreferrer">{s.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></li>)}</ul>
+      </section>
+
+      <section class="mb-section" aria-labelledby="others">
+        <h2 id="others">Others on the beta wall</h2>
+        <ul class="mb-links">{others.map((c) => <li><a href={`/email/${c.id}`}>{c.name}</a></li>)}</ul>
+      </section>
+    </article>
+  ) : (
+    <>
+      <p class="mb-kicker">browserwall mail · beta</p>
+      <h1>Email clients, scored like the browsers</h1>
+      <p class="mb-lede">{list.length} mail clients on the same five axes as the browser walls — privacy, out-of-box experience, customisation, lightness and minimalism — with the one thing browsers never have to answer: who can read the mail.</p>
+      <p class="mb-note">Local-only beta. These pages build in <code>astro dev</code> and are skipped in a production build: nothing is deployed, indexed or linked from the live sites.</p>
+
+      <ul class="mb-grid">
+        {list.map((c) => (
+          <li>
+            <a class="mb-card" href={`/email/${c.id}`}>
+              <span class="mb-card-head">
+                <span class="mb-logo" aria-hidden="true">{initials(c.name)}</span>
+                <span>
+                  <span class="mb-name">{c.name}</span>
+                  <span class="mb-vendor" style="display:block">{c.vendor}</span>
+                </span>
+                <span class="mb-score">{averageScore(c).toFixed(1)}</span>
+              </span>
+              <p class="mb-desc">{c.description}</p>
+              <ul class="mb-chips">
+                <li>{c.platforms.map((p) => MAIL_PLATFORMS[p].short).join(" · ")}</li>
+                <li>{PGP_LABEL[c.pgp]}</li>
+                {c.price && <li>{c.price.model}</li>}
+              </ul>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</MailBeta>

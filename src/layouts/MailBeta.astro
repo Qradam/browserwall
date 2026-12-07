@@ -1,0 +1,73 @@
+---
+// Local-only shell for the email.browserwall.org beta: same type and palette, a permanent "not published" ribbon.
+import "../styles/content.css";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="mb-top">
+      <a class="mb-brand" href="/email">browserwall <span>mail</span></a>
+      <p class="mb-beta">Local beta · not published</p>
+      <a class="mb-back" href="/">Desktop wall ↗</a>
+    </header>
+    <main class="mb-main"><slot /></main>
+    <footer class="mb-foot">
+      <p>email.browserwall.org is a local-only beta. Nothing here is deployed, indexed or linked from the live sites.</p>
+      <p><a href="/email">All mail clients</a> · <a href="/">browserwall.org</a> · <a href="https://mobile.browserwall.org">browserwall mobile</a></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0a; color: #fafafa; font: 15px/1.6 var(--font-body, ui-sans-serif, system-ui, sans-serif); }
+  .mb-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: rgb(10 10 10 / .88); border-bottom: 1px solid #27272a; backdrop-filter: blur(10px); }
+  .mb-brand { color: #fafafa; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+  .mb-brand span { color: #a1a1aa; font-weight: 500; }
+  .mb-beta { margin: 0; font: 600 10.5px var(--mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: .08em; color: #fbbf24; border: 1px solid rgb(251 191 36 / .35); border-radius: 999px; padding: 2px 8px; }
+  .mb-back { margin-left: auto; color: #a1a1aa; font-size: 13px; text-decoration: none; }
+  .mb-back:hover { color: #fafafa; }
+  .mb-main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+  .mb-foot { max-width: 1040px; margin: 0 auto; padding: 20px; border-top: 1px solid #27272a; color: #71717a; font-size: 12.5px; }
+  .mb-foot a { color: #a1a1aa; }
+  .mb-kicker { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fafafa; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 12px; }
+  .mb-lede { margin: 0 0 10px; color: #a1a1aa; font-size: 17px; max-width: 62ch; }
+  .mb-note { margin: 0 0 28px; padding: 12px 14px; border: 1px solid rgb(251 191 36 / .3); border-radius: 10px; background: rgb(251 191 36 / .06); color: #fcd34d; font-size: 13px; }
+  .mb-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .mb-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; border-radius: 12px; background: #141414; border: 1px solid #27272a; text-decoration: none; color: inherit; }
+  .mb-card:hover { border-color: #3f3f46; }
+  .mb-card-head { display: flex; align-items: center; gap: 10px; }
+  .mb-logo { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 9px; background: #1f1f22; font: 600 12px var(--mono, monospace); color: #a1a1aa; }
+  .mb-name { font-size: 15.5px; font-weight: 650; }
+  .mb-vendor { color: #71717a; font-size: 12px; }
+  .mb-score { margin-left: auto; font: 600 12px var(--mono, monospace); color: #fafafa; }
+  .mb-desc { margin: 0; color: #a1a1aa; font-size: 13px; }
+  .mb-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mb-chips li { font-size: 11px; color: #a1a1aa; background: #1f1f22; border-radius: 5px; padding: 1px 7px; }
+  .mb-bars { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .mb-bars li { display: grid; grid-template-columns: 110px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; color: #a1a1aa; }
+  .mb-bar { height: 5px; border-radius: 3px; background: #27272a; overflow: hidden; }
+  .mb-bar i { display: block; height: 100%; background: #fafafa; }
+  .mb-facts { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .mb-facts li { display: flex; gap: 8px; }
+  .mb-facts b { color: #71717a; font-weight: 500; min-width: 110px; }
+  .mb-links { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mb-links a { display: inline-flex; padding: 7px 12px; border-radius: 8px; border: 1px solid #27272a; color: #fafafa; font-size: 13px; text-decoration: none; }
+  .mb-links a:hover { border-color: #52525b; }
+  .mb-prose { color: #a1a1aa; font-size: 14px; line-height: 1.65; }
+  .mb-section { margin-top: 28px; }
+  .mb-section h2 { font-size: 18px; margin: 0 0 8px; }
+  .mb-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+  .mb-sources a { color: #a1a1aa; }
+  @media (max-width: 640px) { .mb-bars li { grid-template-columns: 92px 1fr 30px; } .mb-top { gap: 8px; } .mb-beta { font-size: 9.5px; } }
+</style>
