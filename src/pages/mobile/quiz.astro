@@ -1,0 +1,295 @@
+---
+import "../../styles/content.css";
+import Mobile from "../../layouts/Mobile.astro";
+import Icon from "../../components/Icon.astro";
+import { mobileBrowsers, PLATFORMS } from "../../data/mobile";
+import { mTitle, mlink, faqLd, webpageLd, breadcrumbLd, UPDATED } from "../../lib/mobile";
+import { PRIORITIES, IMPORTANCE, MUSTS, AVOIDS, toQuizBrowser, defaultState } from "../../lib/mobile-quiz";
+
+const eligible = mobileBrowsers.filter((b) => b.status === "active");
+const payload = eligible.map((b, i) => toQuizBrowser(b, i));
+const jsonPayload = JSON.stringify(payload).replace(/</g, "\\u003c");
+const defaults = defaultState();
+const title = mTitle("Which browser should your phone have? 2-minute quiz", "Which mobile browser is right for you?");
+const description = "Answer four quick questions – platform, priorities, must-haves and dealbreakers – and get a ranked shortlist from 42 iOS, Android and Linux-phone browsers. Runs in your browser, stores nothing.";
+const faq = [
+  { q: "How does the quiz pick browsers?", a: "It weights our editorial 1–5 scores (privacy, out-of-box experience, customisation, lightness, minimalism) by how much each one matters to you, then removes anything that fails a must-have or trips a dealbreaker. The ranking happens in your browser; no answers are sent anywhere." },
+  { q: "Why is every browser the same engine on iPhone?", a: "Apple requires every browser in the App Store to use WebKit, so on iOS the quiz weighs privacy defaults, interface and sync rather than rendering engines." },
+  { q: "Can I share my answers?", a: "Yes. The answers live in the page URL, so copying the address reproduces your shortlist for anyone who opens it." },
+];
+const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Quiz", path: "/quiz" }]), faqLd(faq)];
+---
+<Mobile title={title} description={description} jsonLd={jsonLd} active="/quiz">
+  <article class="doc quiz-page">
+    <p class="kicker">2-minute quiz</p>
+    <h1>Which browser belongs on your phone?</h1>
+    <p class="lede">Four questions: your platform, what matters, must-haves and dealbreakers. You get a ranked shortlist from the {eligible.length} actively developed browsers on the wall. Nothing is stored or sent.</p>
+    <p class="updated">Updated {UPDATED} · runs entirely in your browser</p>
+
+    <noscript>
+      <p class="qn-noscript">The quiz needs JavaScript. The static rankings cover the same ground: <a href={mlink("/best/android")}>Android</a>, <a href={mlink("/best/ios")}>iPhone and iPad</a>, <a href={mlink("/best/privacy")}>most private</a> and <a href={mlink("/best/f-droid")}>F-Droid</a>.</p>
+    </noscript>
+
+    <form id="quiz" novalidate>
+      <div class="qn-progress" aria-hidden="true"><span id="qn-bar"></span></div>
+
+      <section class="qn-step" id="step-platform" aria-labelledby="h-platform">
+        <p class="qn-count">Step 1 of 4</p>
+        <h2 id="h-platform">Which phone is it for?</h2>
+        <div class="qn-platforms">
+          {(["android", "ios", "linux"] as const).map((p) => (
+            <label class="qn-platform">
+              <input type="radio" name="platform" value={p} />
+              <span class="qn-platform-body">
+                <Icon name={PLATFORMS[p].icon} size={22} />
+                <strong>{PLATFORMS[p].label}</strong>
+                <small>{p === "android" ? "Play, F-Droid or an APK" : p === "ios" ? "App Store only, always WebKit" : "PureOS, postmarketOS, Sailfish…"}</small>
+              </span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <section class="qn-step" id="step-priorities" aria-labelledby="h-priorities" hidden>
+        <p class="qn-count">Step 2 of 4</p>
+        <h2 id="h-priorities">What matters on a phone?</h2>
+        <p class="qn-help">Leave anything at “don't care” if it isn't a factor.</p>
+        <div class="qn-sliders">
+          {PRIORITIES.map((p) => (
+            <fieldset class="qn-slider">
+              <legend>{p.label}<small>{p.help}</small></legend>
+              <div class="qn-dots">
+                {IMPORTANCE.map((label, i) => (
+                  <label title={label}><input type="radio" name={`w-${p.id}`} value={i} checked={i === defaults.w[p.id]} /><span>{label}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <div class="qn-nav"><button type="button" class="qn-back" data-back>Back</button><button type="button" class="qn-next" data-next>Continue</button></div>
+      </section>
+
+      <section class="qn-step" id="step-must" aria-labelledby="h-must" hidden>
+        <p class="qn-count">Step 3 of 4</p>
+        <h2 id="h-must">Anything it must do?</h2>
+        <p class="qn-help">Selected items are hard requirements: browsers without them are removed.</p>
+        <div class="qn-checks">
+          {MUSTS.map((m) => <label class="qn-check"><input type="checkbox" name="must" value={m.id} /><span>{m.label}</span></label>)}
+        </div>
+        <div class="qn-nav"><button type="button" class="qn-back" data-back>Back</button><button type="button" class="qn-next" data-next>Continue</button></div>
+      </section>
+
+      <section class="qn-step" id="step-avoid" aria-labelledby="h-avoid" hidden>
+        <p class="qn-count">Step 4 of 4</p>
+        <h2 id="h-avoid">Anything you'd rather avoid?</h2>
+        <p class="qn-help">Each one you tick removes browsers, even good ones.</p>
+        <div class="qn-checks">
+          {AVOIDS.map((a) => <label class="qn-check"><input type="checkbox" name="avoid" value={a.id} /><span>{a.label}</span></label>)}
+        </div>
+        <div class="qn-nav"><button type="button" class="qn-back" data-back>Back</button><button type="button" class="qn-next" id="qn-show" data-next>Show my shortlist</button></div>
+      </section>
+
+      <section class="qn-step" id="step-results" aria-labelledby="h-results" hidden>
+        <div class="qn-result-head">
+          <div>
+            <p class="qn-count">Your shortlist</p>
+            <h2 id="h-results">Best for you</h2>
+          </div>
+          <div class="qn-actions">
+            <button type="button" class="qn-back" id="qn-edit">Edit answers</button>
+            <button type="button" class="qn-back" id="qn-copy">Copy link</button>
+          </div>
+        </div>
+        <p class="qn-count" id="qn-summary" aria-live="polite"></p>
+        <ol class="qn-results" id="qn-list"></ol>
+        <p class="qn-empty" id="qn-empty" hidden>Nothing matches all of that. <button type="button" id="qn-loosen">Drop the strictest filters</button> or <a href={mlink("/")}>browse the whole wall</a>.</p>
+        <p class="qn-foot">Scores are editorial and link to their sources on each profile. <a href={mlink("/best/browsers")}>See the static overall ranking</a>.</p>
+      </section>
+    </form>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">About this quiz</h2>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+  </article>
+</Mobile>
+
+<script type="application/json" id="quiz-data" set:html={jsonPayload} />
+<script type="application/json" id="quiz-labels" set:html={JSON.stringify({ importance: IMPORTANCE, priorities: PRIORITIES.map((p) => ({ id: p.id, label: p.label })), musts: MUSTS.map((m) => ({ id: m.id, label: m.label })), avoids: AVOIDS.map((a) => ({ id: a.id, label: a.label })) }).replace(/</g, "\\u003c")} />
+
+<script>
+  import { defaultState, encode, decode, rankQuiz, reasons, PRIORITIES } from "../../lib/mobile-quiz";
+  import { mlink } from "../../lib/mobile";
+
+  type Browser = ReturnType<typeof rankQuiz>[number];
+  const DATA = JSON.parse(document.getElementById("quiz-data")!.textContent!) as Browser[];
+  const form = document.getElementById("quiz") as HTMLFormElement;
+  const steps = ["platform", "priorities", "must", "avoid", "results"].map((s) => document.getElementById(`step-${s}`)!) as HTMLElement[];
+  const resultsStep = steps[4];
+  const list = document.getElementById("qn-list")!;
+  const summary = document.getElementById("qn-summary")!;
+  const empty = document.getElementById("qn-empty")!;
+  const bar = document.getElementById("qn-bar")!;
+
+  const state = defaultState();
+  let step = 0;
+
+  const read = () => {
+    const fd = new FormData(form);
+    state.platform = (fd.get("platform") as typeof state.platform) ?? state.platform;
+    for (const p of PRIORITIES) state.w[p.id] = Number(fd.get(`w-${p.id}`) ?? state.w[p.id]);
+    state.must = fd.getAll("must") as string[];
+    state.avoid = fd.getAll("avoid") as string[];
+  };
+
+  const write = (includePlatform = false) => {
+    for (const p of PRIORITIES) {
+      const input = form.querySelector<HTMLInputElement>(`input[name="w-${p.id}"][value="${state.w[p.id]}"]`);
+      if (input) input.checked = true;
+    }
+    // On a fresh visit no platform is preselected: picking one is what advances to step 2.
+    if (includePlatform) form.querySelectorAll<HTMLInputElement>('input[name="platform"]').forEach((i) => (i.checked = i.value === state.platform));
+    form.querySelectorAll<HTMLInputElement>('input[name="must"]').forEach((i) => (i.checked = state.must.includes(i.value)));
+    form.querySelectorAll<HTMLInputElement>('input[name="avoid"]').forEach((i) => (i.checked = state.avoid.includes(i.value)));
+  };
+
+  const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+  function render() {
+    const ranked = rankQuiz(DATA, state);
+    const shown = ranked.slice(0, 5);
+    list.innerHTML = "";
+    empty.hidden = shown.length > 0;
+    list.hidden = !shown.length;
+    summary.textContent = shown.length
+      ? `${ranked.length} of ${DATA.length} browsers fit ${state.platform === "ios" ? "iPhone and iPad" : state.platform === "android" ? "Android" : "Linux phones"}${state.must.length ? `, ${state.must.length} must-have${state.must.length > 1 ? "s" : ""}` : ""}${state.avoid.length ? `, ${state.avoid.length} dealbreaker${state.avoid.length > 1 ? "s" : ""}` : ""}.`
+      : "";
+    shown.forEach((b, i) => {
+      const li = document.createElement("li");
+      const why = reasons(b, state).map((r) => `<em>${r}</em>`).join("");
+      const stores = b.stores.slice(0, 3).map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join("");
+      li.innerHTML = `
+        <span class="qn-rank" aria-hidden="true">${i + 1}</span>
+        <span class="qn-logo" aria-hidden="true">${b.logo ? `<img src="${b.logo}" alt="" width="36" height="36" loading="lazy">` : `<span class="mono">${initials(b.name)}</span>`}</span>
+        <div class="qn-body">
+          <h3><a href="${mlink("/browsers/" + b.id)}">${b.name}</a></h3>
+          <p class="qn-why">${why}</p>
+          ${b.price ? `<p class="qn-price">${b.price}</p>` : ""}
+          ${stores ? `<p class="qn-stores">${stores}</p>` : "<p class=\"qn-stores qn-only-apk\">Direct APK only</p>"}
+        </div>`;
+      list.append(li);
+    });
+    bar.style.width = `${((Math.min(step, 3) + 1) / 4) * 100}%`;
+  }
+
+  function show(next: number) {
+    step = Math.max(0, Math.min(4, next));
+    steps.forEach((s, i) => (s.hidden = i !== step));
+    read(); render();
+    const u = new URL(location.href);
+    u.searchParams.set("q", encode(state));
+    if (step === 4) u.searchParams.set("r", "1"); else u.searchParams.delete("r");
+    history.replaceState(null, "", u.search);
+    if (step === 4) document.getElementById("h-results")!.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("change", (e) => {
+    read();
+    render();
+    // Picking a platform is the only place where auto-advancing helps: it is the first question.
+    const target = e.target as HTMLInputElement;
+    if (target.name === "platform" && step === 0) show(1);
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(step + 1)));
+  form.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(step - 1)));
+  document.getElementById("qn-edit")!.addEventListener("click", () => show(0));
+  document.getElementById("qn-loosen")!.addEventListener("click", () => {
+    state.must = [];
+    state.avoid = [];
+    write(true);
+    render();
+  });
+  const copy = document.getElementById("qn-copy") as HTMLButtonElement;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copy.textContent = "Copied";
+      setTimeout(() => (copy.textContent = "Copy link"), 1600);
+    } catch {
+      copy.textContent = "Copy the address bar";
+    }
+  });
+
+  // Restore a shared shortlist from the URL. A fresh visit starts on step 1 with nothing chosen.
+  const params = new URLSearchParams(location.search);
+  const shared = params.get("q");
+  if (shared) {
+    Object.assign(state, decode(shared));
+    write(true);
+  }
+  show(shared && params.get("r") === "1" ? 4 : 0);
+</script>
+
+<style>
+  .quiz-page { max-width: 820px; }
+  .qn-noscript { padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 10px; color: var(--muted); font-size: 13px; }
+  .qn-noscript a { color: var(--accent); }
+  .qn-progress { height: 3px; border-radius: 999px; background: var(--bg-3); overflow: hidden; margin: 4px 0 22px; }
+  .qn-progress span { display: block; height: 100%; width: 25%; background: var(--accent); transition: width .25s var(--ease); }
+  .qn-step h2 { margin-top: 6px; }
+  .qn-count { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; }
+  .qn-help { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
+  .qn-platforms { display: grid; gap: 8px; margin: 16px 0 20px; }
+  .qn-platform input { position: absolute; opacity: 0; pointer-events: none; }
+  .qn-platform-body { display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto auto; align-items: center; gap: 2px 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); cursor: pointer; }
+  .qn-platform-body svg { grid-row: span 2; color: var(--muted); }
+  .qn-platform-body strong { font-size: 15px; font-weight: 600; }
+  .qn-platform-body small { color: var(--faint); font-size: 12px; }
+  .qn-platform input:checked + .qn-platform-body { border-color: var(--accent); background: var(--bg-3); }
+  .qn-platform input:focus-visible + .qn-platform-body { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qn-sliders { display: flex; flex-direction: column; gap: 14px; margin: 16px 0 22px; }
+  .qn-slider { border: 0; margin: 0; padding: 0; }
+  .qn-slider legend { padding: 0; font-size: 14px; font-weight: 600; }
+  .qn-slider legend small { display: block; font-weight: 400; color: var(--faint); font-size: 12px; margin: 2px 0 8px; }
+  .qn-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .qn-dots label { position: relative; }
+  .qn-dots input { position: absolute; opacity: 0; pointer-events: none; }
+  .qn-dots span { display: block; text-align: center; padding: 7px 2px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2); color: var(--faint); font-size: 10.5px; cursor: pointer; line-height: 1.2; }
+  .qn-dots input:checked + span { border-color: var(--accent); background: var(--bg-3); color: var(--text); }
+  .qn-dots input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qn-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 16px 0 22px; }
+  .qn-check { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); font-size: 13.5px; cursor: pointer; }
+  .qn-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .qn-check:has(input:checked) { border-color: var(--accent); background: var(--bg-3); }
+  .qn-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .qn-next, .qn-back { border-radius: 9px; padding: 10px 16px; font-size: 14px; cursor: pointer; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); }
+  .qn-next { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 650; }
+  .qn-back:hover { border-color: var(--muted); }
+  .qn-result-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .qn-actions { display: flex; gap: 6px; }
+  .qn-actions button { padding: 7px 11px; font-size: 12.5px; }
+  .qn-results { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .qn-results li { display: grid; grid-template-columns: 24px 44px 1fr; gap: 12px; align-items: start; padding: 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+  .qn-rank { font: 700 15px var(--mono); color: var(--faint); padding-top: 10px; text-align: center; }
+  .qn-logo img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 0 1px rgb(255 255 255 / .45)); }
+  .qn-logo .mono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; background: var(--bg-3); font: 600 12px var(--mono); color: var(--muted); }
+  .qn-body h3 { margin: 0 0 4px; font-size: 16px; }
+  .qn-body h3 a { text-decoration: none; }
+  .qn-body h3 a:hover { color: var(--accent); }
+  .qn-why { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .qn-why em { font-style: normal; background: var(--bg-3); border-radius: 5px; padding: 2px 7px; }
+  .qn-price { margin: 6px 0 0; font-size: 12px; color: var(--warn); }
+  .qn-stores { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .qn-stores a { font-size: 12.5px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgb(250 250 250 / .3); }
+  .qn-only-apk { font-size: 12px; color: var(--faint); }
+  .qn-empty { color: var(--muted); font-size: 13.5px; padding: 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); }
+  .qn-empty button { background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+  .qn-empty a { color: var(--accent); }
+  .qn-foot { color: var(--faint); font-size: 12px; margin: 14px 0 0; }
+  .qn-foot a { color: var(--muted); }
+  @media (max-width: 560px) {
+    .qn-dots span { font-size: 9px; padding: 6px 1px; }
+    .qn-results li { grid-template-columns: 18px 40px 1fr; gap: 10px; padding: 12px; }
+  }
+</style>

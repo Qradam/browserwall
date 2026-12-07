@@ -3,7 +3,12 @@
 import { chromium } from "playwright";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { extname, join } from "node:path";
+
+// Counts come from the dataset, so adding a browser does not break the run.
+const MOBILE = JSON.parse(readFileSync("src/data/mobile-browsers.json", "utf8"));
+const MDIS = MOBILE.filter((b) => b.status === "discontinued").length;
 
 const TYPES = { ".txt": "text/plain", ".xml": "application/xml", ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png",
   ".ico": "image/x-icon", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".gif": "image/gif" };
@@ -247,7 +252,7 @@ const mp = await browser.newPage({ viewport: { width: 390, height: 844 } });
 mp.on("pageerror", (e) => errors.push(String(e)));
 await mp.goto("http://localhost:4399/mobile/", { waitUntil: "networkidle" });
 const mtotal = await mp.locator("#grid > .mcard").count();
-check(mtotal === 42, `mobile wall renders all cards (${mtotal})`);
+check(mtotal === MOBILE.length, `mobile wall renders all cards (${mtotal} of ${MOBILE.length})`);
 check((await mp.getAttribute('link[rel="canonical"]', "href")) === "https://mobile.browserwall.org/", "mobile canonical is the subdomain root");
 await mp.fill("#q", "ironfox");
 check((await mp.locator("#grid > .mcard:not([hidden])").count()) === 1, "mobile search 'ironfox' -> 1");
@@ -263,13 +268,28 @@ await mp.click("#reset");
 check((await mp.locator("#grid > .mcard:not([hidden])").count()) === mtotal, "mobile reset restores all");
 await mp.click('[data-toggle="norip"]');
 const mAlive = await mp.locator("#grid > .mcard:not([hidden])").count();
-check(mAlive === mtotal - 4, `mobile 'hide RIP' drops the four discontinued browsers (${mAlive})`);
+check(mAlive === mtotal - MDIS, `mobile 'hide RIP' drops the ${MDIS} discontinued browsers (${mAlive})`);
 await mp.reload({ waitUntil: "networkidle" });
 check((await mp.locator("#grid > .mcard:not([hidden])").count()) === mAlive, "mobile filter state survives a reload");
 await mp.screenshot({ path: "data/screens/mobile-wall.png", fullPage: true });
 await mp.close();
 
-for (const [width, path] of [[390, "/mobile/"], [360, "/mobile/browsers/firefox-mobile"], [360, "/mobile/best/f-droid"], [360, "/mobile/stores"]]) {
+// The mobile quiz: a platform tap advances the step, and a shared answer set restores the shortlist.
+const mq = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const merrors = [];
+mq.on("pageerror", (e) => merrors.push(String(e)));
+await mq.goto("http://localhost:4399/mobile/quiz", { waitUntil: "networkidle" });
+await mq.locator('#step-platform input[value="android"]').check({ force: true });
+check(await mq.locator("#step-priorities").isVisible(), "mobile quiz advances after a platform tap");
+await mq.goto("http://localhost:4399/mobile/quiz?q=android.42112.extensions.ai&r=1", { waitUntil: "networkidle" });
+const mpicks = await mq.locator("#qn-list > li").count();
+check(await mq.locator("#step-results").isVisible(), "mobile quiz restores the results step from the URL");
+check(mpicks >= 3, `mobile quiz URL restores a shortlist (${mpicks})`);
+check(merrors.length === 0, `mobile quiz: no JS errors ${merrors.join(" | ")}`);
+await mq.screenshot({ path: "data/screens/mobile-quiz.png", fullPage: true });
+await mq.close();
+
+for (const [width, path] of [[390, "/mobile/"], [360, "/mobile/browsers/firefox-mobile"], [360, "/mobile/best/f-droid"], [360, "/mobile/stores"], [360, "/mobile/quiz"], [360, "/mobile/stores/preinstalled"]]) {
   const mp = await browser.newPage({ viewport: { width, height: 820 } });
   const merrs = [];
   mp.on("pageerror", (e) => merrs.push(String(e)));

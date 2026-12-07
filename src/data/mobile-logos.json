@@ -1,0 +1,112 @@
+{
+  "angelfish": {
+    "file": "/logos/angelfish.png",
+    "source": "https://dl.flathub.org/media/org/kde/angelfish/baf780e547ef3559e554509cea6e2a90/icons/128x128@2/org.kde.angelfish.png",
+    "kind": "website"
+  },
+  "bromite": {
+    "file": "/logos/bromite.png",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bromite_logo.svg/330px-Bromite_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kind": "website"
+  },
+  "dolphin": {
+    "file": "/logos/dolphin.png",
+    "source": "https://dolphin.com/static-files/images/android_icon_120.png",
+    "kind": "website"
+  },
+  "firefox-focus": {
+    "file": "/logos/firefox-focus.png",
+    "source": "https://www.firefox.com/media/img/favicons/firefox/browser/focus/favicon-196x196.67cc9657d337.png",
+    "kind": "website"
+  },
+  "huawei-browser": {
+    "file": "/logos/huawei-browser.png",
+    "source": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/huawei-logo.png",
+    "kind": "website"
+  },
+  "iceraven": {
+    "file": "/logos/iceraven.webp",
+    "source": "https://raw.githubusercontent.com/fork-maintainers/iceraven-browser/HEAD/app/src/debug/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+    "kind": "website"
+  },
+  "ironfox": {
+    "file": "/logos/ironfox.png",
+    "source": "https://ironfoxoss.org/apple-touch-icon.png",
+    "kind": "website"
+  },
+  "kiwi": {
+    "file": "/logos/kiwi.png",
+    "source": "https://raw.githubusercontent.com/kiwibrowser/src.next/HEAD/chrome/android/java/res_chromium_base/mipmap-xxxhdpi/app_icon.png",
+    "kind": "website"
+  },
+  "lemur": {
+    "file": "/logos/lemur.jpg",
+    "source": "https://play-lh.googleusercontent.com/Mfk-PRbMViXSvER0Ma-4yMSPo9CqDILU30xGvhk-S1SYhNy6U27rTYmWSFBdpMnezpISkwED_owQLjmzaFn1McA=s0-br30",
+    "kind": "website"
+  },
+  "mi-browser": {
+    "file": "/logos/mi-browser.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg",
+    "kind": "website"
+  },
+  "mises": {
+    "file": "/logos/mises.png",
+    "source": "https://www.mises.site/static/images/index/logo192.png",
+    "kind": "website"
+  },
+  "morph-browser": {
+    "file": "/logos/morph-browser.svg",
+    "source": "https://gitlab.com/ubports/development/core/morph-browser/-/raw/main/morph-browser.svg",
+    "kind": "website"
+  },
+  "mull": {
+    "file": "/logos/mull.webp",
+    "source": "https://raw.githubusercontent.com/Divested-Mobile/Mull-Fenix/HEAD/fenix-overlay/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+    "kind": "website"
+  },
+  "netsurf-mobile": {
+    "file": "/logos/netsurf-mobile.png",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/NetSurf-logo.svg/330px-NetSurf-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kind": "website"
+  },
+  "onion-browser": {
+    "file": "/logos/onion-browser.svg",
+    "source": "https://onionbrowser.com/assets/img/logo-svg.svg",
+    "kind": "website"
+  },
+  "privacy-browser": {
+    "file": "/logos/privacy-browser.png",
+    "source": "https://www.stoutner.com/wp-content/uploads/2016/02/cropped-Privacy-Browser-2-192x192.png",
+    "kind": "website"
+  },
+  "puffin": {
+    "file": "/logos/puffin.png",
+    "source": "https://www.puffin.com/apple-touch-icon.png",
+    "kind": "website"
+  },
+  "sailfish-browser": {
+    "file": "/logos/sailfish-browser.png",
+    "source": "https://sailfishos.org/content/uploads/fbrfg/android-chrome-256x256.png",
+    "kind": "website"
+  },
+  "samsung-browser": {
+    "file": "/logos/samsung-browser.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/Samsung_Internet_logo_2025.svg",
+    "kind": "website"
+  },
+  "startpage": {
+    "file": "/logos/startpage.png",
+    "source": "https://play-lh.googleusercontent.com/7fNXmI4wfOIFM02B4Bbh0Cy8np3Qt0srSaj3IMQPl74mxlvdGq5oIEI8pCpb-TfCKCA-bUvIl_45wq9Dfe6eQg=s0-br30",
+    "kind": "website"
+  },
+  "titanium": {
+    "file": "/logos/titanium.png",
+    "source": "https://play-lh.googleusercontent.com/4JZbe1aLNMxey4NdYOhKci_U5OIe9mVw6PmG6vCSs_-rNs4lo3TEGFdJvUTcU2qzch2T3WkmPVCILYU-uBWung=s0-br30",
+    "kind": "website"
+  },
+  "uc-browser": {
+    "file": "/logos/uc-browser.png",
+    "source": "https://play-lh.googleusercontent.com/afU1NqJY2fhNFsFs5PWZ6BdJ0Z0j6UWGLIDiXBu5fHQDySUWwMrvKP-oPXXlFFUUPOBCQsLBKaXy0dO0DE6INA=s0-br30",
+    "kind": "website"
+  }
+}

@@ -3,6 +3,7 @@ import "../../styles/content.css";
 import Mobile from "../../layouts/Mobile.astro";
 import Icon from "../../components/Icon.astro";
 import MobileCard from "../../components/MobileCard.astro";
+import QuizCta from "../../components/QuizCta.astro";
 import { mobileBrowsers, PLATFORMS, STORES, TAGS, STORE_ORDER, storesOf, type Platform, type StoreId, type Tag } from "../../data/mobile";
 import { mTitle, mlink, mobileCategories, topPicks, itemListLd, faqLd, fillYear, UPDATED, rankMobile } from "../../lib/mobile";
 
@@ -55,6 +56,7 @@ const jsonLd = [itemListLd("Mobile browsers", mobileBrowsers, "/"), faqLd(faq)];
       ))}
     </ol>
     <p class="picks-note">Balanced ranking across Android, iOS and Linux. <a href={mlink("/best/browsers")}>See the full top 10</a>.</p>
+    <QuizCta href={mlink("/quiz")} title="Not sure which one?" text="Four questions – your phone, what matters, must-haves and dealbreakers – and a ranked shortlist from all {mobileBrowsers.length} browsers." label="Take the 2-minute quiz" />
   </section>
 
   <section class="mcontrols" aria-label="Filter the wall">

@@ -13,6 +13,7 @@ export interface HomeCopy {
   heroCopy: (count: number) => string;
   heroDots: [string, string, string, string];
   startQuiz: string;
+  mobileCta: string;
   searchLabel: string;
   searchPlaceholder: string;
   searchResultsAria: string;
@@ -220,6 +221,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     heroCopy: (n) => `Answer five quick questions and get a ranked shortlist from ${n} desktop browsers – with honest scores, not sponsored picks.`,
     heroDots: ["Privacy", "AI", "Workflow", "Free"],
     startQuiz: "Start the quiz",
+    mobileCta: "Looking for a mobile browser?",
     searchLabel: "Search browsers",
     searchPlaceholder: "Search browsers…",
     searchResultsAria: "Matching browsers",
@@ -275,6 +277,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     heroCopy: (n) => `Ответьте на пять быстрых вопросов и получите личный топ из ${n} десктопных браузеров — с честными оценками, а не проплаченными подборками.`,
     heroDots: ["Приватность", "ИИ", "Удобство", "Бесплатно"],
     startQuiz: "Пройти тест",
+    mobileCta: "Ищете браузер для телефона?",
     searchLabel: "Поиск браузеров",
     searchPlaceholder: "Найти браузер…",
     searchResultsAria: "Подходящие браузеры",
@@ -330,6 +333,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     heroCopy: (n) => `Répondez à cinq questions rapides et obtenez un classement personnalisé parmi ${n} navigateurs de bureau – avec des notes honnêtes, sans placement sponsorisé.`,
     heroDots: ["Vie privée", "IA", "Ergonomie", "Gratuit"],
     startQuiz: "Lancer le quiz",
+    mobileCta: "Vous cherchez un navigateur mobile ?",
     searchLabel: "Rechercher un navigateur",
     searchPlaceholder: "Rechercher un navigateur…",
     searchResultsAria: "Navigateurs correspondants",
@@ -385,6 +389,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     heroCopy: (n) => `Responda a cinco perguntas rápidas e receba um ranking personalizado entre ${n} navegadores de desktop – com notas honestas, sem patrocínio.`,
     heroDots: ["Privacidade", "IA", "Produtividade", "Grátis"],
     startQuiz: "Fazer o quiz",
+    mobileCta: "Procurando um navegador para celular?",
     searchLabel: "Buscar navegadores",
     searchPlaceholder: "Buscar navegadores…",
     searchResultsAria: "Navegadores encontrados",
@@ -440,6 +445,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     heroCopy: (n) => `Odpovězte na pět rychlých otázek a získejte žebříček na míru z ${n} desktopových prohlížečů – s poctivým hodnocením bez sponzorovaných tipů.`,
     heroDots: ["Soukromí", "AI", "Workflow", "Zdarma"],
     startQuiz: "Spustit kvíz",
+    mobileCta: "Hledáte mobilní prohlížeč?",
     searchLabel: "Hledat prohlížeče",
     searchPlaceholder: "Hledat prohlížeče…",
     searchResultsAria: "Nalezené prohlížeče",

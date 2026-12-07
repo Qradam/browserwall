@@ -7,7 +7,7 @@ import { mobileCategories, mAbs } from "../../lib/mobile";
 export const GET: APIRoute = () => {
   const day = new Date().toISOString().slice(0, 10);
   const pages: [string, string][] = [
-    ["/", "1.0"], ["/best", "0.8"], ["/stores", "0.7"],
+    ["/", "1.0"], ["/quiz", "1.0"], ["/best", "0.8"], ["/stores", "0.7"],
     ["/android", "0.9"], ["/ios", "0.9"], ["/linux", "0.8"],
     ...mobileCategories.map((c) => [`/best/${c.slug}`, "0.8"] as [string, string]),
     ...mobileBrowsers.map((b) => [`/browsers/${b.id}`, b.status === "discontinued" ? "0.3" : "0.6"] as [string, string]),

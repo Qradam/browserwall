@@ -5,9 +5,13 @@ import Icon from "../../../components/Icon.astro";
 import { mobileBrowsers, PLATFORMS, STORES, STORE_ORDER, storesOf, type Platform } from "../../../data/mobile";
 import { mTitle, mlink, breadcrumbLd, itemListLd, UPDATED } from "../../../lib/mobile";
 
-const byPlatform = (["android", "ios", "linux"] as Platform[]).map((p) => ({
-  p,
-  stores: STORE_ORDER.filter((s) => STORES[s].platform === p).map((s) => ({ s, n: mobileBrowsers.filter((b) => storesOf(b).includes(s)).length, names: mobileBrowsers.filter((b) => storesOf(b).includes(s)).slice(0, 3).map((b) => b.name) })),
+const groups = [
+  { id: "preinstalled", label: "Preinstalled", icon: "SmartPhone01Icon", note: "Already on the phone when you unbox it: Safari on iOS, Chrome or the manufacturer's browser on most Android phones, Vanadium on GrapheneOS and the system browsers of the Linux phones. You don't install these – you decide whether to keep them." },
+  ...(["android", "ios", "linux"] as Platform[]).map((p) => ({ id: p, label: PLATFORMS[p].label, icon: PLATFORMS[p].icon, note: PLATFORMS[p].note })),
+];
+const byPlatform = groups.map((g) => ({
+  ...g,
+  stores: STORE_ORDER.filter((s) => STORES[s].platform === g.id).map((s) => ({ s, n: mobileBrowsers.filter((b) => storesOf(b).includes(s)).length, names: mobileBrowsers.filter((b) => storesOf(b).includes(s)).slice(0, 3).map((b) => b.name) })),
 }));
 const total = STORE_ORDER.filter((s) => mobileBrowsers.some((b) => storesOf(b).includes(s))).length;
 const title = mTitle("App stores: where to install a phone browser", "Mobile browser app stores");
@@ -27,10 +31,10 @@ const faq = [
     <p class="lede">A browser is only an option if you can install it. This is the store map behind the wall: {total} stores and package managers, and what each one offers.</p>
     <p class="updated">Updated {UPDATED}</p>
 
-    {byPlatform.map(({ p, stores }) => (
-      <section aria-labelledby={`platform-${p}`}>
-        <h2 id={`platform-${p}`}><Icon name={PLATFORMS[p].icon} size={17} /> {PLATFORMS[p].label}</h2>
-        <p class="prose">{PLATFORMS[p].note}</p>
+    {byPlatform.map(({ id, label, icon, note, stores }) => (
+      <section aria-labelledby={`platform-${id}`}>
+        <h2 id={`platform-${id}`}><Icon name={icon} size={17} /> {label}</h2>
+        <p class="prose">{note}</p>
         <ul class="storecards">
           {stores.map(({ s, n, names }) => (
             <li>

@@ -34,6 +34,7 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
 const nav = [
   { href: "/", label: "Wall" },
   { href: "/best", label: "Best" },
+  { href: "/quiz", label: "Quiz" },
   { href: "/android", label: "Android" },
   { href: "/ios", label: "iOS" },
   { href: "/linux", label: "Linux" },
@@ -91,6 +92,7 @@ const bestLinks = mobileCategories.slice(0, 6);
           <a href={mlink("/android")}>Android browsers</a>
           <a href={mlink("/ios")}>iPhone and iPad browsers</a>
           <a href={mlink("/linux")}>Linux phone browsers</a>
+          <a href={mlink("/quiz")}>The mobile quiz</a>
           <a href={mlink("/stores")}>App stores</a>
         </div>
         <div>

@@ -3,14 +3,15 @@
 // iOS is special: the App Store only allows WebKit, so "engine" is mostly about Android and Linux phones.
 import raw from "./mobile-browsers.json";
 import logoMap from "./logos.json";
+import mobileLogoMap from "./mobile-logos.json";
 
 export type Platform = "android" | "ios" | "linux";
 export type Engine = "blink" | "gecko" | "webkit" | "other";
 export type Status = "active" | "maintenance" | "discontinued";
 export type StoreId =
-  | "app-store" | "play" | "f-droid" | "fdroid-repo" | "izzy" | "direct" | "amazon" | "galaxy" | "appgallery" | "grapheneos" | "accrescent"
+  | "preinstalled" | "app-store" | "play" | "f-droid" | "fdroid-repo" | "izzy" | "direct" | "amazon" | "galaxy" | "appgallery" | "grapheneos" | "accrescent"
   | "openstore" | "pureos" | "postmarketos" | "jolla" | "openrepos" | "flathub" | "debian";
-export type Tag = "privacy" | "de-googled" | "ad-blocking" | "tor" | "extensions" | "sync" | "lightweight" | "low-data"
+export type Tag = "privacy" | "de-googled" | "ad-blocking" | "security-hardened" | "tor" | "extensions" | "sync" | "lightweight" | "low-data"
   | "minimal" | "ai" | "vpn" | "mainstream" | "regional" | "experimental" | "rip";
 
 export interface Scores {
@@ -89,6 +90,7 @@ export const ENGINES: Record<Engine, string> = {
 };
 
 export const STORES: Record<StoreId, { label: string; short: string; platform: Platform | "any"; home: string | null; blurb: string; install: string }> = {
+  preinstalled: { label: "Preinstalled", short: "Preinstalled", platform: "any", home: null, install: "it is already on the phone when you unbox it", blurb: "The browser was on the phone already: Safari on iOS, Chrome or the manufacturer's own browser on most Android phones, Vanadium on GrapheneOS, and the system browsers of PureOS, Plasma Mobile, Ubuntu Touch and Sailfish OS. Updates come with system updates or the manufacturer's store." },
   "app-store": { label: "App Store", short: "App Store", platform: "ios", home: "https://www.apple.com/app-store/", install: "Apple's only way to install an iOS browser", blurb: "The only store on iPhone and iPad. Every browser here runs on WebKit, so the App Store is where you choose an interface, privacy defaults and sync." },
   play: { label: "Google Play", short: "Play", platform: "android", home: "https://play.google.com/store/apps", install: "the default store on most Android phones", blurb: "The default store on nearly every Android phone. Mainstream browsers and the open-source ones that also publish signed releases live here." },
   "f-droid": { label: "F-Droid", short: "F-Droid", platform: "android", home: "https://f-droid.org", install: "a free-software catalogue built from source", blurb: "A free-software catalogue that builds every app from source. Browsers here are de-googled, but they can lag weeks behind upstream security fixes." },
@@ -109,12 +111,13 @@ export const STORES: Record<StoreId, { label: string; short: string; platform: P
   debian: { label: "Debian / Mobian", short: "Debian", platform: "linux", home: "https://mobian-project.org", install: "apt on Mobian and other Debian ports", blurb: "Plain Debian packages on Mobian and similar ports. Browsers arrive with the rest of the distribution's updates." },
 };
 
-export const STORE_ORDER: StoreId[] = ["app-store", "play", "f-droid", "fdroid-repo", "direct", "accrescent", "izzy", "grapheneos", "galaxy", "amazon", "appgallery", "openstore", "pureos", "postmarketos", "debian", "flathub", "jolla", "openrepos"];
+export const STORE_ORDER: StoreId[] = ["preinstalled", "app-store", "play", "f-droid", "fdroid-repo", "direct", "accrescent", "izzy", "grapheneos", "galaxy", "amazon", "appgallery", "openstore", "pureos", "postmarketos", "debian", "flathub", "jolla", "openrepos"];
 
 export const TAGS: Record<Tag, { label: string; icon: string; hint: string }> = {
   privacy: { label: "Privacy", icon: "Shield01Icon", hint: "Tracker blocking and defaults built for privacy" },
   "de-googled": { label: "De-googled", icon: "EyeOffIcon", hint: "No Google services, no Google telemetry" },
   "ad-blocking": { label: "Ad blocking", icon: "ZapIcon", hint: "Blocks ads and trackers out of the box" },
+  "security-hardened": { label: "Security-branded", icon: "Shield01Icon", hint: "Sold by an antivirus or security company" },
   tor: { label: "Tor", icon: "Globe02Icon", hint: "Routes traffic over the Tor network" },
   extensions: { label: "Extensions", icon: "PuzzleIcon", hint: "Can install add-ons on Android" },
   sync: { label: "Sync", icon: "RefreshIcon", hint: "Syncs tabs, bookmarks and passwords with a desktop browser" },
@@ -130,9 +133,11 @@ export const TAGS: Record<Tag, { label: string; icon: string; hint: string }> = 
 };
 
 const logos = logoMap as Record<string, { file: string }>;
+/** Logos that only appear on the mobile wall (src/data/mobile-logos.json), keyed by mobile entry id. */
+const mobileLogos = mobileLogoMap as Record<string, { file: string }>;
 const all = (raw as unknown as RawMobileBrowser[]).map((b, rank) => ({
   ...b,
-  logo: b.logo ? logos[b.logo]?.file ?? null : null,
+  logo: (b.logo ? logos[b.logo]?.file : null) ?? mobileLogos[b.id]?.file ?? null,
   rank,
 })) as MobileBrowser[];
 

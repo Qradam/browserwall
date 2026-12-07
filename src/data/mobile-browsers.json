@@ -20,6 +20,7 @@
       "sync"
     ],
     "stores": {
+      "preinstalled": "https://www.android.com/",
       "play": "https://play.google.com/store/apps/details?id=com.android.chrome",
       "app-store": "https://apps.apple.com/us/app/google-chrome/id535886823"
     },
@@ -64,7 +65,9 @@
       "privacy",
       "minimal"
     ],
-    "stores": {},
+    "stores": {
+      "preinstalled": "https://www.apple.com/ios/"
+    },
     "price": null,
     "scores": {
       "privacy": 4,
@@ -489,6 +492,7 @@
       "ai"
     ],
     "stores": {
+      "preinstalled": "https://www.samsung.com/us/apps/samsung-browser/",
       "play": "https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser",
       "galaxy": "https://www.samsung.com/us/apps/samsung-browser/"
     },
@@ -511,6 +515,94 @@
     "sources": [
       "https://www.samsung.com/us/apps/samsung-browser/",
       "https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser"
+    ]
+  },
+  {
+    "id": "huawei-browser",
+    "name": "Huawei Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium (Blink) on EMUI; Huawei's ArkWeb engine on HarmonyOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "The browser that ships on Huawei phones sold without Google services: Chromium-based on EMUI, ArkWeb-based on HarmonyOS, and tied to a Huawei account instead of a Google one.",
+    "tags": [
+      "regional",
+      "sync"
+    ],
+    "stores": {
+      "preinstalled": "https://consumer.huawei.com/en/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 2,
+      "lowConfidence": true
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://consumer.huawei.com/en/",
+    "repo": null,
+    "logo": null,
+    "note": "Huawei phones have shipped without Google Mobile Services since 2019, so this is the default browser there. A 2023 study of Android OEM software by Trinity College Dublin and the University of Edinburgh documented Huawei's system-level telemetry.",
+    "scoreWhy": "Fine for reading and shopping, and the only preinstalled choice on newer Huawei phones. Data goes to a company under Chinese jurisdiction, there are no add-ons, and the browser is part of Huawei's services rather than a standalone product.",
+    "sources": [
+      "https://consumer.huawei.com/en/",
+      "https://en.wikipedia.org/wiki/EMUI",
+      "https://www.tcd.ie/news_events/articles/study-reveals-scale-of-data-sharing-from-android-mobile-phones/"
+    ]
+  },
+  {
+    "id": "mi-browser",
+    "name": "Mi Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium (Blink), shipped by Xiaomi.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "The browser preinstalled on Xiaomi and Redmi phones: Chromium with a news feed, a downloader and an ad blocker, also published on Google Play for other devices.",
+    "tags": [
+      "regional",
+      "ad-blocking"
+    ],
+    "stores": {
+      "preinstalled": "https://www.mi.com/global/hyperos/",
+      "play": "https://play.google.com/store/apps/details?id=com.mi.globalbrowser"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 1,
+      "lowConfidence": true
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.mi.com/global/",
+    "repo": null,
+    "logo": null,
+    "note": "Preinstalled on MIUI and HyperOS phones, where it cannot always be uninstalled. Xiaomi's system-level telemetry was documented in the same 2023 study; the browser itself is ad-supported and opens on a content feed.",
+    "scoreWhy": "Convenient if it is already on the phone: quick, with a downloader and an ad blocker. The feed, the ads and the Xiaomi account tie-ins cost it on privacy and clutter, and there is no add-on support.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.mi.globalbrowser",
+      "https://www.tcd.ie/news_events/articles/study-reveals-scale-of-data-sharing-from-android-mobile-phones/"
     ]
   },
   {
@@ -606,6 +698,53 @@
     "sources": [
       "https://www.ecosia.org/browser",
       "https://github.com/ecosia/chromium-android-browser"
+    ]
+  },
+  {
+    "id": "startpage",
+    "name": "Startpage Private Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "The browser from the no-logging search engine: Chromium with tracker and ad blocking, a tab that keeps no history, and Google results without Google's tracking.",
+    "tags": [
+      "privacy",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.startpage.app",
+      "app-store": "https://apps.apple.com/us/app/id6478921430"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.startpage.com/",
+    "repo": null,
+    "logo": null,
+    "note": "Startpage's search is ad-funded and its parent company, System1, is an advertising business, which is why privacy is 3 rather than 5 despite the no-logging search.",
+    "scoreWhy": "A calm Chromium build with blocking switched on and Startpage as the default search. The browser is a thin wrapper around a privacy-first search engine; the ad-funded owner is the compromise.",
+    "sources": [
+      "https://www.startpage.com/",
+      "https://play.google.com/store/apps/details?id=com.startpage.app",
+      "https://apps.apple.com/us/app/id6478921430"
     ]
   },
   {
@@ -706,6 +845,53 @@
     "dailyDriver": false
   },
   {
+    "id": "ulaa-mobile",
+    "name": "Ulaa",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Zoho's privacy-first Chromium browser: built-in ad and tracker blocking, separate work and personal profiles, and sync through a Zoho account.",
+    "tags": [
+      "privacy",
+      "ad-blocking",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.zoho.primeum.stable",
+      "app-store": "https://apps.apple.com/us/app/id1610996178"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.ulaa.com/",
+    "repo": null,
+    "logo": "ulaa",
+    "note": "Made by Zoho. The desktop build supports Chrome extensions and deeper settings; the mobile apps do not.",
+    "scoreWhy": "Blocking is on by default and profiles are genuinely useful, so it beats the ad-funded defaults. The mobile builds are simpler than the desktop one, and sync runs through Zoho's account.",
+    "sources": [
+      "https://www.ulaa.com/",
+      "https://play.google.com/store/apps/details?id=com.zoho.primeum.stable",
+      "https://apps.apple.com/us/app/id1610996178"
+    ]
+  },
+  {
     "id": "uc-browser",
     "name": "UC Browser",
     "platforms": [
@@ -749,6 +935,152 @@
     "sources": [
       "https://www.ucweb.com/",
       "https://play.google.com/store/apps/details?id=com.UCMobile.intl"
+    ]
+  },
+  {
+    "id": "norton-browser",
+    "name": "Norton Private Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Gen Digital's privacy-branded Chromium browser, bundled with a VPN, ad blocking and tracker protection and sold alongside Norton 360 subscriptions.",
+    "tags": [
+      "security-hardened",
+      "ad-blocking",
+      "vpn"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.norton.vpnbrowser",
+      "app-store": "https://apps.apple.com/us/app/id6670603868"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free browser; the VPN needs a Norton subscription"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://us.norton.com/products/norton-private-browser",
+    "repo": null,
+    "logo": "norton-private-browser",
+    "note": "Gen Digital also owns Avast and AVG, whose secure browsers share the same codebase. Norton Neo, a separate AI browser, is sold alongside it.",
+    "scoreWhy": "Blocking and a VPN in one app is convenient if you already pay for Norton. It is an antivirus company's browser: upsells, telemetry and little you can customise.",
+    "sources": [
+      "https://us.norton.com/products/norton-private-browser",
+      "https://play.google.com/store/apps/details?id=com.norton.vpnbrowser",
+      "https://apps.apple.com/us/app/id6670603868"
+    ]
+  },
+  {
+    "id": "avast-browser",
+    "name": "Avast Secure Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Avast's Chromium browser with anti-tracking, an ad blocker and a VPN upsell, installed alongside its antivirus app on phones.",
+    "tags": [
+      "security-hardened",
+      "ad-blocking",
+      "vpn"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.avast.android.secure.browser",
+      "app-store": "https://apps.apple.com/us/app/id1517761023"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free browser; VPN and extra features need an Avast subscription"
+    },
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.avast.com/secure-browser",
+    "repo": null,
+    "logo": "avast-secure-browser",
+    "note": "Avast sold users' browsing data through its Jumpshot subsidiary until 2020; the FTC settled over it in 2024. Gen Digital also owns AVG and Norton.",
+    "scoreWhy": "The blocking works and the interface is familiar Chromium, but this is a browser from a company that monetised browsing data. Privacy is 1, and the VPN prompts are constant.",
+    "sources": [
+      "https://www.avast.com/secure-browser",
+      "https://play.google.com/store/apps/details?id=com.avast.android.secure.browser",
+      "https://apps.apple.com/us/app/id1517761023"
+    ]
+  },
+  {
+    "id": "avg-browser",
+    "name": "AVG Secure Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium on Android.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "AVG's Chromium browser: anti-tracking, an ad blocker and a VPN, built on the same codebase as Avast Secure Browser under Gen Digital.",
+    "tags": [
+      "security-hardened",
+      "ad-blocking",
+      "vpn"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.avg.android.secure.browser"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free browser; VPN and extras need an AVG subscription"
+    },
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.avg.com/en/signal/secure-browser",
+    "repo": null,
+    "logo": "avg-secure-browser",
+    "note": "Same Gen Digital codebase and company as Avast Secure Browser. There is no iOS build; iPhone users are pointed at Avast's.",
+    "scoreWhy": "Functionally the Avast browser with AVG branding, including the same data history and the same VPN upsell. Nothing here justifies choosing it over a browser that is not ad-company owned.",
+    "sources": [
+      "https://www.avg.com/en/signal/secure-browser",
+      "https://play.google.com/store/apps/details?id=com.avg.android.secure.browser"
     ]
   },
   {
@@ -839,6 +1171,55 @@
     "sources": [
       "https://arc.net/",
       "https://resources.arc.net/hc/en-us/articles/25482329571479-Arc-for-iOS-Android-Arc-Search"
+    ]
+  },
+  {
+    "id": "comet-mobile",
+    "name": "Comet",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Perplexity's AI browser: ask a question and Comet runs the searches, reads the pages and writes the answer, with the assistant available in every tab.",
+    "tags": [
+      "ai",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=ai.perplexity.comet",
+      "app-store": "https://apps.apple.com/us/app/id6748622471"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with limits; Comet Pro raises the agent quotas"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.perplexity.ai/comet",
+    "repo": null,
+    "logo": "comet",
+    "note": "Agent features send page contents and your questions to Perplexity's servers. It is a young app: the Android and iOS builds arrived in 2026.",
+    "scoreWhy": "The most capable assistant on a phone browser, and the interface is quick once you accept the AI-first layout. Privacy is 2: every agent task runs on Perplexity's servers and the browser is built around its account.",
+    "sources": [
+      "https://www.perplexity.ai/comet",
+      "https://play.google.com/store/apps/details?id=ai.perplexity.comet",
+      "https://apps.apple.com/us/app/id6748622471"
     ]
   },
   {
@@ -1125,14 +1506,13 @@
     "basedOn": "Chromium (Bromite fork)",
     "status": "active",
     "openSource": true,
-    "description": "A hardened Chromium build with a built-in ad blocker, filter lists you control and no Google services, distributed as signed APKs and from its own F-Droid repo.",
+    "description": "A hardened Chromium build with a built-in ad blocker, filter lists you control and no Google services, distributed as signed APKs from GitHub.",
     "tags": [
       "privacy",
       "ad-blocking",
       "de-googled"
     ],
     "stores": {
-      "fdroid-repo": "https://www.cromite.org/fdroid/repo",
       "direct": "https://github.com/uazo/cromite/releases"
     },
     "price": null,
@@ -1149,7 +1529,7 @@
     "website": "https://www.cromite.org/",
     "repo": "https://github.com/uazo/cromite",
     "logo": "cromite",
-    "note": "Built for Android 10 and newer. The project warns that its anti-fingerprinting is not comprehensive and that Chromium patches can lag upstream by months.",
+    "note": "Built for Android 10 and newer. The project warns that its anti-fingerprinting is not comprehensive and that Chromium patches can lag upstream by months. It is not in F-Droid's main repository.",
     "scoreWhy": "Chromium with the Google services removed, a proper filter-list ad blocker and no telemetry. Its README is honest that fingerprinting protection is partial, and the update lag against Chromium is the main risk.",
     "sources": [
       "https://github.com/uazo/cromite",
@@ -1305,8 +1685,7 @@
     ],
     "stores": {
       "f-droid": "https://f-droid.org/packages/com.stoutner.privacybrowser.standard/",
-      "play": "https://play.google.com/store/apps/details?id=com.stoutner.privacybrowser.standard",
-      "amazon": "https://www.amazon.com/dp/B0B9SPX4ZP"
+      "play": "https://play.google.com/store/apps/details?id=com.stoutner.privacybrowser.standard"
     },
     "price": {
       "model": "paid",
@@ -1352,6 +1731,7 @@
       "ad-blocking"
     ],
     "stores": {
+      "preinstalled": "https://grapheneos.org/features",
       "grapheneos": "https://grapheneos.org/usage"
     },
     "price": null,
@@ -1435,7 +1815,7 @@
       "extensions"
     ],
     "stores": {
-      "play": "https://play.google.com/store/apps/details?id=com.lemurbrowser.ext"
+      "play": "https://play.google.com/store/apps/details?id=com.lemurbrowser.exts"
     },
     "price": null,
     "scores": {
@@ -1499,6 +1879,51 @@
     "sources": [
       "https://mises.site/download",
       "https://github.com/mises-id/mises-browser-core"
+    ]
+  },
+  {
+    "id": "titanium",
+    "name": "Titanium Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium (Blink), built on GrapheneOS's Vanadium patches.",
+    "basedOn": "Chromium (Vanadium)",
+    "status": "active",
+    "openSource": true,
+    "description": "An open-source Chromium build for Android based on GrapheneOS's hardened Vanadium, with support for Chrome Web Store, Edge and Opera extensions. Formerly Helium Browser for Android.",
+    "tags": [
+      "extensions",
+      "privacy",
+      "de-googled"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=io.github.jqssun.helium",
+      "direct": "https://github.com/jqssun/android-titanium-browser/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://github.com/jqssun/android-titanium-browser",
+    "repo": "https://github.com/jqssun/android-titanium-browser",
+    "logo": null,
+    "note": "GPL-2.0. Extension stores sometimes need the desktop user agent switched on, and the extras (download manager, dark mode, DNS) ship as a separate Titanium Extension. The Play package is still io.github.jqssun.helium from the old name.",
+    "scoreWhy": "Vanadium's hardening plus real desktop extensions is a rare combination on Android, and the build tracks upstream Chromium closely. It is a small one-person project, so polish and longevity are the risk rather than the privacy defaults.",
+    "sources": [
+      "https://github.com/jqssun/android-titanium-browser",
+      "https://play.google.com/store/apps/details?id=io.github.jqssun.helium"
     ]
   },
   {
@@ -1653,6 +2078,7 @@
       "lightweight"
     ],
     "stores": {
+      "preinstalled": "https://puri.sm/pureos/",
       "flathub": "https://flathub.org/apps/org.gnome.Epiphany",
       "debian": "https://apps.gnome.org/Epiphany/"
     },
@@ -1695,6 +2121,7 @@
       "minimal"
     ],
     "stores": {
+      "preinstalled": "https://plasma-mobile.org/",
       "flathub": "https://flathub.org/apps/org.kde.angelfish",
       "postmarketos": "https://pkgs.alpinelinux.org/packages?name=angelfish"
     },
@@ -1738,6 +2165,7 @@
       "minimal"
     ],
     "stores": {
+      "preinstalled": "https://sailfishos.org/",
       "jolla": "https://jolla.com/"
     },
     "price": null,
@@ -1779,7 +2207,7 @@
       "minimal"
     ],
     "stores": {
-      "openstore": "https://open-store.io/app/morph-browser"
+      "preinstalled": "https://ubports.com/"
     },
     "price": null,
     "scores": {
@@ -1795,7 +2223,7 @@
     "website": "https://ubports.com/",
     "repo": "https://gitlab.com/ubports/development/core/morph-browser",
     "logo": null,
-    "note": "It spent years on Chromium 87 before the jump to 134 in Ubuntu Touch 24.04; hardware video decoding was reported broken afterwards.",
+    "note": "The default browser of Ubuntu Touch, updated with the system image rather than from a store. OpenStore only carries Qt6 preview builds.",
     "scoreWhy": "Ubuntu Touch's browser is finally current, and it is usable one-handed. Nothing can be customised and there is no tracker blocking or sync.",
     "sources": [
       "https://gitlab.com/ubports/development/core/morph-browser",
@@ -1866,7 +2294,7 @@
       "experimental"
     ],
     "stores": {
-      "debian": "https://www.netsurf-browser.org/"
+      "debian": "https://packages.debian.org/stable/netsurf-gtk"
     },
     "price": null,
     "scores": {

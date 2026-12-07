@@ -13,6 +13,7 @@ const { b } = Astro.props as { b: MobileBrowser };
 
 const platforms = b.platforms.map((p) => PLATFORMS[p]);
 const stores = storesOf(b);
+const installable = stores.filter((s) => s !== "preinstalled");
 const statusText = { active: "actively developed", maintenance: "in maintenance mode (updates are infrequent)", discontinued: "discontinued" }[b.status];
 const engineText = b.platforms.map((p) => `${PLATFORMS[p].short}: ${ENGINES[engineOf(b, p)]}`).join(" · ");
 const scoreLine = `privacy ${b.scores.privacy}/5, out-of-box experience ${b.scores.experience}/5, customisation ${b.scores.customisation}/5, lightness ${b.scores.lightness}/5 and minimalism ${b.scores.minimalism}/5`;
@@ -29,7 +30,7 @@ const peers = rankMobile({ ...overall, platforms: b.platforms })
 const faq = [
   { q: `Is ${b.name} a good mobile browser?`, a: `${b.name} runs on ${platforms.map((p) => p.label).join(", ")} and is ${statusText}. In our editorial scores it gets ${scoreLine}.` },
   ...(b.platforms.includes("ios") ? [{ q: `Does ${b.name} use its own engine on iPhone?`, a: `No. Every browser on iOS has to use WebKit, Apple's engine, so ${b.name} on iPhone is an interface over Apple's renderer. On Android it can ship its own engine.` }] : []),
-  { q: `Where can I install ${b.name}?`, a: stores.length ? `From ${stores.map((s) => STORES[s].label).join(", ")}.${b.website ? ` The official site is ${b.website.replace(/^https?:\/\//, "")}.` : ""}` : `There is no store listing on file for ${b.name}${b.website ? `; see ${b.website.replace(/^https?:\/\//, "")}` : ""}.` },
+  { q: `Where can I install ${b.name}?`, a: stores.length ? `${stores.includes("preinstalled") ? "It comes preinstalled on some phones; " : ""}${installable.length ? `install it from ${installable.map((s) => STORES[s].label).join(", ")}.` : "there is no store listing on file."}${b.website ? ` The official site is ${b.website.replace(/^https?:\/\//, "")}.` : ""}` : `There is no store listing on file for ${b.name}${b.website ? `; see ${b.website.replace(/^https?:\/\//, "")}` : ""}.` },
   { q: `Is ${b.name} open source?`, a: b.openSource ? "Yes, the source code is public, so the build can be audited and, on Android, rebuilt by F-Droid." : "No, it is proprietary software. Trust comes from the developer's privacy policy and independent audits, if any." },
 ];
 const crumbs = [{ name: "Wall", path: "/" }, { name: b.name, path: `/browsers/${b.id}` }];

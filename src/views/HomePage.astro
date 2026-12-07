@@ -82,6 +82,7 @@ const pageUrl = abs(Astro.site, localizedHref("/", lang));
             <p class="hero-copy landing-intro desktop-only" style="--intro-delay:100ms">{t.heroCopy(browsers.length)}</p>
             <div class="hero-actions landing-intro" style="--intro-delay:160ms">
               <a class="raised-btn" href={quizHref}>{t.startQuiz}<Icon name="ArrowRight01Icon" size={15} /></a>
+              <a class="raised-btn dark mobile-cta" href="https://mobile.browserwall.org">{t.mobileCta}<Icon name="ArrowUpRight01Icon" size={14} /></a>
               <div class="glass" id="glass">
                 <div class="glass-core">
                   <Icon name="Search01Icon" size={17} />
@@ -170,6 +171,7 @@ const pageUrl = abs(Astro.site, localizedHref("/", lang));
       <h2 class="sec-title">{t.endTitle}</h2>
       <p class="sec-copy">{t.endCopy}</p>
       <a class="raised-btn" href={quizHref}>{t.startQuiz}<Icon name="ArrowRight01Icon" size={15} /></a>
+      <a class="raised-btn dark mobile-cta" href="https://mobile.browserwall.org">{t.mobileCta}<Icon name="ArrowUpRight01Icon" size={14} /></a>
     </section>
   </div>
   <script type="application/json" id="search-index" set:html={searchIndex} />
@@ -266,6 +268,8 @@ const pageUrl = abs(Astro.site, localizedHref("/", lang));
   .hero-copy { margin: 0 0 34px; max-width: 30rem; color: #b4b4b8; font-size: 20px; line-height: 1.6; text-wrap: pretty; }
   .hero-actions { display: flex; align-items: center; gap: 14px; }
   .mobile-only { display: none; }
+  /* The desktop nav drops its "Mobile" link on phones, so the hero and closing CTA carry it there instead. */
+  .mobile-cta { display: none; }
 
   /* Glass search bar (ObsidianUI GlassSearchBar) */
   .glass { position: relative; z-index: 3; width: 340px; max-width: 100%; padding: 7px; border-radius: 22px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .09);
@@ -365,6 +369,7 @@ const pageUrl = abs(Astro.site, localizedHref("/", lang));
     .desktop-only { display: none; }
     .mobile-only { display: block; margin-bottom: 22px; font-size: 17px; }
     .hero-actions { flex-direction: column; align-items: stretch; margin-top: 8px; }
+    .mobile-cta { display: inline-flex; }
     .glass { width: 100%; }
     /* The hero clips overflow, so keep the results in flow on mobile and let the hero grow instead of cutting them off. */
     .glass-drop { position: static; margin-top: 7px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }

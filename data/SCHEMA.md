@@ -110,10 +110,14 @@ don't fit the desktop pipeline. One object per browser:
   touch usability, and a fork that lags upstream Chromium or Firefox loses a point there.
 - **iOS**: every entry that runs on iOS gets `"ios": "webkit"` and says so in `engineNote`. Do not credit an iOS build
   with Gecko or Blink; the interface may be Mozilla's or Google's, the engine is Apple's.
-- **Stores** are the source of truth for "where can I install this": App Store, Google Play, F-Droid, `fdroid-repo`
+- **Stores** are the source of truth for "where can I install this": `preinstalled` (it ships with the phone, so the
+  URL points at the device or OS page, not a listing), App Store, Google Play, F-Droid, `fdroid-repo`
   (the project's own repository), `direct` (signed APK), Amazon, Galaxy Store, AppGallery, GrapheneOS, Accrescent,
   OpenStore, PureOS Store, postmarketOS (Nura) apk, Jolla Store, OpenRepos, Flathub, Debian/Mobian. Only list a store
-  after checking the official download page, and point the URL at the actual listing.
+  after checking the official download page, and point the URL at the actual listing. `preinstalled` is the one store
+  id with no platform: Safari, Chrome, the OEM browsers, Vanadium and the Linux system browsers use it.
+- `src/lib/mobile-quiz.ts` mirrors the weights for `/mobile/quiz`: priorities, must-haves and dealbreakers read the
+  same scores and stores, so a new store id or score axis has to be added there too.
 - **`dailyDriver: false`** keeps a browser out of the general "best overall / best Android / best iPhone" lists while
   letting it win the niche ones (privacy, Tor, lightness). Use it for browsers that can't be your only browser.
 - Discontinued browsers stay in the dataset with `"status": "discontinued"` and a `rip` tag, and the notes say when

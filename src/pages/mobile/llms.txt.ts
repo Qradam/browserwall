@@ -18,6 +18,10 @@ Key facts:
 - Every page is also available as Markdown: request its URL with "Accept: text/markdown", or add ".md" (e.g. ${u("/browsers/firefox-mobile.md")}).
 - Content signals: search=yes, ai-input=yes, ai-train=yes.
 
+## Tools
+
+- [Mobile browser quiz](${u("/quiz")}): four steps – platform, priorities, must-haves, dealbreakers – returning a ranked shortlist. Runs in the browser, stores nothing, and the answers live in the URL so a shortlist can be shared.
+
 ## Rankings
 
 ${mobileCategories.map((c) => `- [${fillYear(c.title)}](${u(`/best/${c.slug}`)}): top picks ${rankMobile(c).slice(0, 3).map((b) => b.name).join(", ")}`).join("\n")}

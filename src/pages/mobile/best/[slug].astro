@@ -4,6 +4,7 @@ import Mobile from "../../../layouts/Mobile.astro";
 import Icon from "../../../components/Icon.astro";
 import { AXES } from "../../../data/browsers";
 import { PLATFORMS, STORES, engineSummary, initials, storesOf } from "../../../data/mobile";
+import QuizCta from "../../../components/QuizCta.astro";
 import { mTitle, mlink, mobileCategories, fillYear, rankMobile, breadcrumbLd, faqLd, itemListLd, UPDATED } from "../../../lib/mobile";
 
 export function getStaticPaths() {
@@ -36,6 +37,8 @@ const related = mobileCategories.filter((x) => x.slug !== c.slug);
     <p class="lede">{answer ?? fillYear(c.intro)}</p>
     {answer && <p class="prose">{fillYear(c.intro)}</p>}
     <p class="updated">Updated {UPDATED} · {results.length} picks · weighted by the mobile wall's scores</p>
+
+    <QuizCta href={mlink("/quiz")} title="Make this list yours" text="This ranking uses fixed weights. Answer four questions and the shortlist is weighted for your phone and priorities." label="Personalise in the quiz" />
 
     <ol class="ranked">
       {results.map((b, i) => (
