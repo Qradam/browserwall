@@ -3,7 +3,7 @@
 // production build, so pushing this source cannot publish /email on browserwall.org.
 import MailBeta from "../../layouts/MailBeta.astro";
 import {
-  mailClients, ranked, averageScore, initials, MAIL_AXES, MAIL_PLATFORMS, MAIL_TAGS, PGP_LABEL, type MailClient,
+  mailClients, ranked, averageScore, initials, logoOf, MAIL_AXES, MAIL_PLATFORMS, MAIL_TAGS, PGP_LABEL, type MailClient,
 } from "../../data/mail";
 
 export function getStaticPaths() {
@@ -15,19 +15,26 @@ export function getStaticPaths() {
 }
 
 const { client } = Astro.props as { client: MailClient | null };
-const list = ranked();
-const title = client ? `${client.name} — mail clients, scored` : "Email clients, scored like the browsers — browserwall mail beta";
+const active = ranked(mailClients.filter((c) => c.status === "active"));
+const retired = ranked(mailClients.filter((c) => c.status !== "active"));
+const list = [...active, ...retired];
+const title = client ? `${client.name} — mail clients` : "Which email client should get your inbox? — browserwall mail beta";
 const description = client
   ? `${client.description} Scored on privacy, out-of-box experience, customisation, lightness and minimalism.`
-  : `A local-only beta of email.browserwall.org: ${list.length} mail clients scored on the same five axes as the browser walls, with what each one does with your mail.`;
+  : `A local-only beta of email.browserwall.org: ${list.length} mail clients, from IMAP clients you host yourself to AI inboxes that read your mail, each scored on privacy, experience, customisation, lightness and minimalism.`;
 const others = client ? list.filter((c) => c.id !== client.id).slice(0, 4) : [];
 ---
 <MailBeta title={title} description={description}>
   {client ? (
     <article>
       <p class="mb-kicker"><a href="/email" style="color: inherit">Mail clients</a> / {client.name}</p>
-      <h1>{client.name}</h1>
-      <p class="mb-lede">{client.vendor} · {client.platforms.map((p) => MAIL_PLATFORMS[p].label).join(", ")}</p>
+      <div class="mb-title-row">
+        <span class="mb-head-logo" aria-hidden="true">{logoOf(client) ? <img src={logoOf(client)!} alt="" width="44" height="44" /> : initials(client.name)}</span>
+        <h1>{client.name}</h1>
+      </div>
+      <p class="mb-lede">{client.vendor} · {client.platforms.map((p) => MAIL_PLATFORMS[p].label).join(", ")}
+        {client.status !== "active" && <span class="mb-rip">Discontinued</span>}
+      </p>
       <p class="mb-prose">{client.description}</p>
 
       <section class="mb-section" aria-labelledby="scores">
@@ -84,16 +91,25 @@ const others = client ? list.filter((c) => c.id !== client.id).slice(0, 4) : [];
   ) : (
     <>
       <p class="mb-kicker">browserwall mail · beta</p>
-      <h1>Email clients, scored like the browsers</h1>
-      <p class="mb-lede">{list.length} mail clients on the same five axes as the browser walls — privacy, out-of-box experience, customisation, lightness and minimalism — with the one thing browsers never have to answer: who can read the mail.</p>
+      <h1>Which email client should get your inbox?</h1>
+      <p class="mb-lede">{list.length} clients, from IMAP ones you run yourself to inboxes whose AI reads your mail before you do. Every entry says who can read it, whether it speaks IMAP, what OpenPGP support looks like, and what it costs.</p>
       <p class="mb-note">Local-only beta. These pages build in <code>astro dev</code> and are skipped in a production build: nothing is deployed, indexed or linked from the live sites.</p>
 
-      <ul class="mb-grid">
+      <div class="mb-filters" role="group" aria-label="Filter by platform">
+        <button type="button" class="mb-chip on" data-filter="all" aria-pressed="true">All {list.length}</button>
+        <button type="button" class="mb-chip" data-filter="ios" aria-pressed="false">iPhone &amp; iPad</button>
+        <button type="button" class="mb-chip" data-filter="android" aria-pressed="false">Android</button>
+        <button type="button" class="mb-chip" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" class="mb-chip" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="mb-chip" data-filter="linux" aria-pressed="false">Linux</button>
+        <button type="button" class="mb-chip" data-filter="self-hosted" aria-pressed="false">Self-hosted</button>
+      </div>
+      <ul class="mb-grid" id="mb-grid">
         {list.map((c) => (
-          <li>
+          <li data-platforms={c.platforms.join(" ")} data-status={c.status}>
             <a class="mb-card" href={`/email/${c.id}`}>
               <span class="mb-card-head">
-                <span class="mb-logo" aria-hidden="true">{initials(c.name)}</span>
+                <span class="mb-logo" aria-hidden="true">{logoOf(c) ? <img src={logoOf(c)!} alt="" width="26" height="26" loading="lazy" /> : initials(c.name)}</span>
                 <span>
                   <span class="mb-name">{c.name}</span>
                   <span class="mb-vendor" style="display:block">{c.vendor}</span>
@@ -105,11 +121,38 @@ const others = client ? list.filter((c) => c.id !== client.id).slice(0, 4) : [];
                 <li>{c.platforms.map((p) => MAIL_PLATFORMS[p].short).join(" · ")}</li>
                 <li>{PGP_LABEL[c.pgp]}</li>
                 {c.price && <li>{c.price.model}</li>}
+                {c.status !== "active" && <li class="mb-rip">Discontinued</li>}
               </ul>
             </a>
           </li>
         ))}
       </ul>
+      <p class="mb-count" id="mb-count" aria-live="polite"></p>
     </>
   )}
 </MailBeta>
+
+<script>
+  const grid = document.getElementById("mb-grid");
+  if (grid) {
+    const cards = [...grid.querySelectorAll(":scope > li")];
+    const count = document.getElementById("mb-count");
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>(".mb-chip")];
+    const apply = (filter: string) => {
+      let shown = 0;
+      for (const li of cards) {
+        const ok = filter === "all" || (li.dataset.platforms ?? "").split(" ").includes(filter);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (count) count.textContent = `${shown} of ${cards.length} clients${filter === "all" ? "" : ` on ${filter}`}`;
+      for (const b of buttons) {
+        const on = b.dataset.filter === filter;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      }
+    };
+    for (const b of buttons) b.addEventListener("click", () => apply(b.dataset.filter ?? "all"));
+    apply("all");
+  }
+</script>

@@ -1,10 +1,11 @@
 // Mail clients for the email.browserwall.org beta. Local-only for now: the /email routes are
 // generated in dev and skipped in production builds (see src/pages/email/[...path].astro).
 import raw from "./mail-clients.json";
+import logoMap from "./mail-logos.json";
 
 export type MailPlatform = "android" | "ios" | "desktop" | "linux" | "web" | "self-hosted";
 export type MailTag = "privacy" | "open-source" | "encryption" | "extensions" | "imap" | "ad-funded"
-  | "mainstream" | "webmail" | "chat-over-email" | "preinstalled" | "self-hosted";
+  | "mainstream" | "webmail" | "chat-over-email" | "preinstalled" | "self-hosted" | "ai" | "team" | "paid" | "regional";
 export type MailAxis = "privacy" | "experience" | "customisation" | "lightness" | "minimalism";
 
 export interface MailScores { privacy: number; experience: number; customisation: number; lightness: number; minimalism: number; lowConfidence?: boolean }
@@ -28,6 +29,10 @@ export interface MailClient {
 
 export const mailClients = raw as MailClient[];
 
+/** Logo files fetched by scripts/fetch-mail-logos.mjs; null means the card falls back to initials. */
+export const mailLogos = logoMap as Record<string, { file: string; source: string } | undefined>;
+export const logoOf = (c: MailClient): string | null => mailLogos[c.id]?.file ?? null;
+
 export const MAIL_PLATFORMS: Record<MailPlatform, { label: string; short: string }> = {
   android: { label: "Android", short: "Android" },
   ios: { label: "iPhone & iPad", short: "iOS" },
@@ -41,6 +46,7 @@ export const MAIL_TAGS: Record<MailTag, string> = {
   privacy: "Privacy", "open-source": "Open source", encryption: "Encryption", extensions: "Add-ons",
   imap: "IMAP & POP", "ad-funded": "Ad-funded", mainstream: "Mainstream", webmail: "Webmail",
   "chat-over-email": "Chat over email", preinstalled: "Preinstalled", "self-hosted": "Self-hosted",
+  ai: "AI assistant", team: "Team inbox", paid: "Paid", regional: "Regional",
 };
 
 export const MAIL_AXES: { key: MailAxis; label: string }[] = [

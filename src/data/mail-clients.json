@@ -3,170 +3,1309 @@
     "id": "thunderbird",
     "name": "Thunderbird",
     "vendor": "MZLA Technologies (Mozilla Foundation)",
-    "platforms": ["desktop", "linux"],
+    "platforms": [
+      "desktop",
+      "linux"
+    ],
     "status": "active",
     "openSource": true,
     "license": "MPL-2.0",
     "description": "The old, stubborn, still-standing desktop mail client: IMAP and POP, a calendar, add-ons, built-in OpenPGP and no advertising anywhere in it.",
-    "tags": ["open-source", "encryption", "extensions", "imap"],
-    "links": { "website": "https://www.thunderbird.net/", "repo": "https://github.com/thunderbird", "flathub": "https://flathub.org/apps/org.mozilla.Thunderbird" },
+    "tags": [
+      "open-source",
+      "encryption",
+      "extensions",
+      "imap"
+    ],
+    "links": {
+      "website": "https://www.thunderbird.net/",
+      "repo": "https://github.com/thunderbird",
+      "flathub": "https://flathub.org/apps/org.mozilla.Thunderbird"
+    },
     "price": null,
-    "scores": { "privacy": 4, "experience": 3, "customisation": 5, "lightness": 2, "minimalism": 2 },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 5,
+      "lightness": 2,
+      "minimalism": 2
+    },
     "pgp": "built-in",
     "note": "MZLA, the Mozilla Foundation subsidiary, funds it; the client has no ads and no account of its own. Add-ons were broken by the 115 rewrite and partly restored since.",
-    "sources": ["https://www.thunderbird.net/", "https://github.com/thunderbird/thunderbird-website"]
+    "sources": [
+      "https://www.thunderbird.net/",
+      "https://github.com/thunderbird/thunderbird-website"
+    ]
   },
   {
     "id": "k-9-mail",
     "name": "K-9 Mail",
     "vendor": "MZLA / Thunderbird",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "status": "active",
     "openSource": true,
     "license": "Apache-2.0",
     "description": "The Android mail client that became Thunderbird for Android: plain IMAP and POP, multiple accounts, unified inbox and OpenPGP through OpenKeychain.",
-    "tags": ["open-source", "encryption", "imap", "privacy"],
-    "links": { "website": "https://k9mail.app/", "repo": "https://github.com/thunderbird/thunderbird-android", "play": "https://play.google.com/store/apps/details?id=com.fsck.k9", "f-droid": "https://f-droid.org/packages/com.fsck.k9/" },
+    "tags": [
+      "open-source",
+      "encryption",
+      "imap",
+      "privacy"
+    ],
+    "links": {
+      "website": "https://k9mail.app/",
+      "repo": "https://github.com/thunderbird/thunderbird-android",
+      "play": "https://play.google.com/store/apps/details?id=com.fsck.k9",
+      "f-droid": "https://f-droid.org/packages/com.fsck.k9/"
+    },
     "price": null,
-    "scores": { "privacy": 4, "experience": 3, "customisation": 3, "lightness": 4, "minimalism": 3 },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 4,
+      "minimalism": 3
+    },
     "pgp": "plugin",
     "note": "MZLA took over development in 2022 and is rewriting it into Thunderbird for Android; the K-9 package still ships. No account, no telemetry, no ads.",
-    "sources": ["https://k9mail.app/", "https://github.com/thunderbird/thunderbird-android"]
+    "sources": [
+      "https://k9mail.app/",
+      "https://github.com/thunderbird/thunderbird-android"
+    ]
   },
   {
     "id": "fairemail",
     "name": "FairEmail",
     "vendor": "Marcel Bokhorst",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "status": "active",
     "openSource": true,
     "license": "GPL-3.0",
     "description": "A privacy-first Android client built around standard IMAP: no cloud, no tracking, no ads, and every setting about what leaves the device is explicit.",
-    "tags": ["open-source", "privacy", "encryption", "imap"],
-    "links": { "website": "https://faircode.eu/fairemail.html", "repo": "https://github.com/M66B/FairEmail", "play": "https://play.google.com/store/apps/details?id=eu.faircode.email", "f-droid": "https://f-droid.org/packages/eu.faircode.email/" },
-    "price": { "model": "freemium", "note": "Pro features are an in-app purchase; the client is free otherwise" },
-    "scores": { "privacy": 5, "experience": 2, "customisation": 4, "lightness": 3, "minimalism": 2 },
+    "tags": [
+      "open-source",
+      "privacy",
+      "encryption",
+      "imap"
+    ],
+    "links": {
+      "website": "https://faircode.eu/fairemail.html",
+      "repo": "https://github.com/M66B/FairEmail",
+      "play": "https://play.google.com/store/apps/details?id=eu.faircode.email",
+      "f-droid": "https://f-droid.org/packages/eu.faircode.email/"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Pro features are an in-app purchase; the client is free otherwise"
+    },
+    "scores": {
+      "privacy": 5,
+      "experience": 2,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "plugin",
     "note": "One developer, funded by the paid pro unlock, no advertising or analytics SDKs. The settings list is enormous, which is either the point or the problem.",
-    "sources": ["https://faircode.eu/fairemail.html", "https://github.com/M66B/FairEmail"]
+    "sources": [
+      "https://faircode.eu/fairemail.html",
+      "https://github.com/M66B/FairEmail"
+    ]
   },
   {
     "id": "proton-mail",
     "name": "Proton Mail",
     "vendor": "Proton AG",
-    "platforms": ["android", "ios", "web"],
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "status": "active",
     "openSource": true,
     "license": "GPL-3.0 (apps and clients)",
     "description": "Encrypted mail where the keys live in your browser or app: messages to other Proton users are end-to-end encrypted, everything else is stored encrypted at rest.",
-    "tags": ["privacy", "encryption", "open-source"],
-    "links": { "website": "https://proton.me/mail", "repo": "https://github.com/ProtonMail", "play": "https://play.google.com/store/apps/details?id=ch.protonmail.android", "app-store": "https://apps.apple.com/us/app/id979659905" },
-    "price": { "model": "freemium", "note": "Free tier limits storage and features; custom domains and more addresses are paid" },
-    "scores": { "privacy": 4, "experience": 4, "customisation": 2, "lightness": 3, "minimalism": 2 },
+    "tags": [
+      "privacy",
+      "encryption",
+      "open-source"
+    ],
+    "links": {
+      "website": "https://proton.me/mail",
+      "repo": "https://github.com/ProtonMail",
+      "play": "https://play.google.com/store/apps/details?id=ch.protonmail.android",
+      "app-store": "https://apps.apple.com/us/app/id979659905"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free tier limits storage and features; custom domains and more addresses are paid"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "built-in",
     "note": "The apps are open source, the server is not. Encryption is real but only end-to-end between Proton accounts or with a passphrase; ordinary mail from elsewhere arrives unencrypted at Proton's servers.",
-    "sources": ["https://proton.me/mail", "https://github.com/ProtonMail"]
+    "sources": [
+      "https://proton.me/mail",
+      "https://github.com/ProtonMail"
+    ]
   },
   {
     "id": "tuta",
     "name": "Tuta Mail",
     "vendor": "Tutao GmbH",
-    "platforms": ["android", "ios", "web", "desktop"],
+    "platforms": [
+      "android",
+      "ios",
+      "web",
+      "desktop"
+    ],
     "status": "active",
     "openSource": true,
     "license": "GPL-3.0 (clients)",
     "description": "Encrypted mail and calendar from Tutao: the client encrypts before sending, and the provider stores only ciphertext it says it cannot read.",
-    "tags": ["privacy", "encryption", "open-source"],
-    "links": { "website": "https://tuta.com/", "repo": "https://github.com/tutao/tutanota", "play": "https://play.google.com/store/apps/details?id=de.tutao.tutanota", "app-store": "https://apps.apple.com/us/app/id1064023155" },
-    "price": { "model": "freemium", "note": "Free account with a Tuta domain; custom domains are paid" },
-    "scores": { "privacy": 4, "experience": 3, "customisation": 1, "lightness": 3, "minimalism": 2 },
+    "tags": [
+      "privacy",
+      "encryption",
+      "open-source"
+    ],
+    "links": {
+      "website": "https://tuta.com/",
+      "repo": "https://github.com/tutao/tutanota",
+      "play": "https://play.google.com/store/apps/details?id=de.tutao.tutanota",
+      "app-store": "https://apps.apple.com/us/app/id1064023155"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free account with a Tuta domain; custom domains are paid"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "none",
     "note": "No IMAP or POP on most plans: Tuta's encryption is proprietary, so standard mail clients cannot connect. That is the trade for server-side secrecy, and the reason it scores low on customisation.",
-    "sources": ["https://tuta.com/", "https://github.com/tutao/tutanota"]
+    "sources": [
+      "https://tuta.com/",
+      "https://github.com/tutao/tutanota"
+    ]
   },
   {
     "id": "apple-mail",
     "name": "Apple Mail",
     "vendor": "Apple",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "status": "active",
     "openSource": false,
     "license": null,
     "description": "The mail app that comes with every iPhone and iPad: any IMAP account, a unified inbox, Mail Privacy Protection and no advertising inside the app.",
-    "tags": ["preinstalled", "imap", "privacy"],
-    "links": { "website": "https://www.apple.com/ios/mail/" },
+    "tags": [
+      "preinstalled",
+      "imap",
+      "privacy"
+    ],
+    "links": {
+      "website": "https://www.apple.com/ios/mail/"
+    },
     "price": null,
-    "scores": { "privacy": 3, "experience": 4, "customisation": 1, "lightness": 4, "minimalism": 3 },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 1,
+      "lightness": 4,
+      "minimalism": 3
+    },
     "pgp": "none",
     "note": "Mail Privacy Protection hides your IP and preloads remote images, but the app has no OpenPGP and no extension API for mail. iCloud Mail addresses are scanned for server-side features like Hide My Email.",
-    "sources": ["https://www.apple.com/ios/mail/", "https://support.apple.com/guide/iphone/use-mail-privacy-protection-iphf084865c7/ios"]
+    "sources": [
+      "https://www.apple.com/ios/mail/",
+      "https://support.apple.com/guide/iphone/use-mail-privacy-protection-iphf084865c7/ios"
+    ]
   },
   {
     "id": "gmail",
     "name": "Gmail",
     "vendor": "Google",
-    "platforms": ["android", "ios", "web"],
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "status": "active",
     "openSource": false,
     "license": null,
     "description": "Google's mail service and apps: the default on most Android phones, with search, labels, filters and a spam engine that is still the best in the business.",
-    "tags": ["ad-funded", "mainstream", "webmail"],
-    "links": { "website": "https://mail.google.com/", "play": "https://play.google.com/store/apps/details?id=com.google.android.gm", "app-store": "https://apps.apple.com/us/app/id422689480" },
-    "price": { "model": "freemium", "note": "Free with a Google account; Workspace plans add custom domains" },
-    "scores": { "privacy": 1, "experience": 5, "customisation": 2, "lightness": 3, "minimalism": 2 },
+    "tags": [
+      "ad-funded",
+      "mainstream",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://mail.google.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.google.android.gm",
+      "app-store": "https://apps.apple.com/us/app/id422689480"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with a Google account; Workspace plans add custom domains"
+    },
+    "scores": {
+      "privacy": 1,
+      "experience": 5,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "none",
     "note": "Google stopped scanning free Gmail for ad targeting in 2017, but the account is still the product: the apps have no meaningful privacy settings, and third-party clients need OAuth access to your whole mailbox.",
-    "sources": ["https://mail.google.com/", "https://blog.google/products/gmail/gmail-security-authentication-improvements/"]
+    "sources": [
+      "https://mail.google.com/",
+      "https://blog.google/products/gmail/gmail-security-authentication-improvements/"
+    ]
   },
   {
     "id": "outlook",
     "name": "Outlook",
     "vendor": "Microsoft",
-    "platforms": ["android", "ios", "web"],
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "status": "active",
     "openSource": false,
     "license": null,
     "description": "Microsoft's mail app: Outlook, Hotmail and any IMAP account in one inbox, with a calendar and files attached to the Microsoft account.",
-    "tags": ["mainstream", "webmail"],
-    "links": { "website": "https://outlook.com/", "play": "https://play.google.com/store/apps/details?id=com.microsoft.office.outlook", "app-store": "https://apps.apple.com/us/app/id951937596" },
-    "price": { "model": "freemium", "note": "Free with a Microsoft account; Microsoft 365 adds storage and domains" },
-    "scores": { "privacy": 2, "experience": 4, "customisation": 2, "lightness": 3, "minimalism": 2 },
+    "tags": [
+      "mainstream",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://outlook.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.microsoft.office.outlook",
+      "app-store": "https://apps.apple.com/us/app/id951937596"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with a Microsoft account; Microsoft 365 adds storage and domains"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "none",
     "note": "The free mobile apps show ads inside the inbox and have been criticised for syncing whole mailboxes to Microsoft's servers even for third-party IMAP accounts.",
-    "sources": ["https://outlook.com/", "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook"]
+    "sources": [
+      "https://outlook.com/",
+      "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook"
+    ]
   },
   {
     "id": "delta-chat",
     "name": "Delta Chat",
     "vendor": "Delta Chat community",
-    "platforms": ["android", "ios", "desktop", "linux"],
+    "platforms": [
+      "android",
+      "ios",
+      "desktop",
+      "linux"
+    ],
     "status": "active",
     "openSource": true,
     "license": "GPL-3.0",
     "description": "A messenger that happens to run on email: it speaks IMAP and SMTP, encrypts with Autocrypt, and needs no account of its own if you already have a mailbox.",
-    "tags": ["open-source", "encryption", "imap", "chat-over-email"],
-    "links": { "website": "https://delta.chat/", "repo": "https://github.com/deltachat", "play": "https://play.google.com/store/apps/details?id=chat.delta", "f-droid": "https://f-droid.org/packages/chat.delta/", "app-store": "https://apps.apple.com/us/app/id1164193613" },
+    "tags": [
+      "open-source",
+      "encryption",
+      "imap",
+      "chat-over-email"
+    ],
+    "links": {
+      "website": "https://delta.chat/",
+      "repo": "https://github.com/deltachat",
+      "play": "https://play.google.com/store/apps/details?id=chat.delta",
+      "f-droid": "https://f-droid.org/packages/chat.delta/",
+      "app-store": "https://apps.apple.com/us/app/id1164193613"
+    },
     "price": null,
-    "scores": { "privacy": 4, "experience": 3, "customisation": 2, "lightness": 4, "minimalism": 3 },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 4,
+      "minimalism": 3
+    },
     "pgp": "built-in",
     "note": "Not a replacement for a mail client: it shows chats, not folders and messages. Useful exactly when you want end-to-end encryption without a new provider.",
-    "sources": ["https://delta.chat/", "https://github.com/deltachat/deltachat-android"]
+    "sources": [
+      "https://delta.chat/",
+      "https://github.com/deltachat/deltachat-android"
+    ]
   },
   {
     "id": "roundcube",
     "name": "Roundcube",
     "vendor": "Roundcube project",
-    "platforms": ["web", "self-hosted"],
+    "platforms": [
+      "web",
+      "self-hosted"
+    ],
     "status": "active",
     "openSource": true,
     "license": "GPL-3.0",
     "description": "The webmail you install on your own server: IMAP over PHP, address book, calendar through plugins, and no third party between you and the mailbox.",
-    "tags": ["open-source", "self-hosted", "imap", "webmail"],
-    "links": { "website": "https://roundcube.net/", "repo": "https://github.com/roundcube/roundcubemail" },
+    "tags": [
+      "open-source",
+      "self-hosted",
+      "imap",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://roundcube.net/",
+      "repo": "https://github.com/roundcube/roundcubemail"
+    },
     "price": null,
-    "scores": { "privacy": 4, "experience": 3, "customisation": 4, "lightness": 3, "minimalism": 2 },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 2
+    },
     "pgp": "plugin",
     "note": "Self-hosted, so privacy depends entirely on who runs the server. It is the webmail most cPanel hosts install by default, which is why so many small providers use it.",
-    "sources": ["https://roundcube.net/", "https://github.com/roundcube/roundcubemail"]
+    "sources": [
+      "https://roundcube.net/",
+      "https://github.com/roundcube/roundcubemail"
+    ]
+  },
+  {
+    "id": "vivaldi-mail",
+    "name": "Vivaldi Mail",
+    "vendor": "Vivaldi Technologies",
+    "platforms": [
+      "desktop",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Mail built into the Vivaldi browser: every IMAP and POP account in one indexed inbox, searchable offline, with labels, filters and search that runs on a local database.",
+    "tags": [
+      "imap",
+      "privacy"
+    ],
+    "links": {
+      "website": "https://vivaldi.com/features/mail/",
+      "repo": null
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Vivaldi is proprietary, but the mail index lives on your disk and the browser's tracker blocking applies to webmail views too. No OpenPGP, and no mobile build of the mail client.",
+    "sources": [
+      "https://vivaldi.com/features/mail/",
+      "https://vivaldi.com/"
+    ]
+  },
+  {
+    "id": "superhuman",
+    "name": "Superhuman Mail",
+    "vendor": "Grammarly",
+    "platforms": [
+      "desktop",
+      "ios",
+      "android"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "The keyboard-first inbox: every action has a shortcut, the AI drafts and schedules, and the whole app is built for people who live in mail.",
+    "tags": [
+      "ai",
+      "paid",
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://superhuman.com/",
+      "app-store": "https://apps.apple.com/us/app/id1361697045"
+    },
+    "price": {
+      "model": "paid",
+      "note": "Starter from $25/month billed annually; no free tier"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 5,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Paid only. Mail is processed on Superhuman's servers for the search index and the AI, and Grammarly acquired the company in 2025.",
+    "sources": [
+      "https://superhuman.com/",
+      "https://apps.apple.com/us/app/id1361697045"
+    ]
+  },
+  {
+    "id": "notion-mail",
+    "name": "Notion Mail",
+    "vendor": "Notion",
+    "platforms": [
+      "web",
+      "desktop",
+      "ios"
+    ],
+    "status": "discontinued",
+    "openSource": false,
+    "license": null,
+    "description": "Notion's attempt to rebuild the inbox around its own database: mail sorted by rules, views that behave like Notion tables, and drafts written by the assistant.",
+    "tags": [
+      "ai",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://www.notion.com/product/mail"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with a Notion plan; the workspace was the paid part"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2,
+      "lowConfidence": true
+    },
+    "pgp": "none",
+    "note": "Shut down on 22 September 2026 across web, desktop and iOS; users had to export their mail first. Kept on the wall as a warning about inboxes bolted to a workspace product.",
+    "sources": [
+      "https://www.heise.de/en/news/Notion-Mail-is-shutting-down-What-users-need-to-do-now-11345988.html",
+      "https://www.notion.com/product/mail"
+    ]
+  },
+  {
+    "id": "hey",
+    "name": "HEY",
+    "vendor": "37signals",
+    "platforms": [
+      "web",
+      "ios",
+      "android"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "37signals' rebuilt inbox: screening for first-time senders, bundles, a feed for newsletters, and a calendar that shares the same account.",
+    "tags": [
+      "paid",
+      "privacy",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://www.hey.com/",
+      "app-store": "https://apps.apple.com/us/app/id1507139439"
+    },
+    "price": {
+      "model": "paid",
+      "note": "$99/year; no free tier"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "No IMAP or POP: HEY is the provider and the client at once, so you move your address rather than your client. That is the trade for screening and the feed.",
+    "sources": [
+      "https://www.hey.com/",
+      "https://www.hey.com/features/"
+    ]
+  },
+  {
+    "id": "spark-mail",
+    "name": "Spark Mail",
+    "vendor": "Readdle",
+    "platforms": [
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Readdle's cross-platform inbox: a smart inbox, team comments, send later, and an AI assistant that writes and summarises, with a generous free tier.",
+    "tags": [
+      "ai",
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://sparkmailapp.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.readdle.spark",
+      "app-store": "https://apps.apple.com/us/app/id6445813049"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; Plus is about $99/year and unlocks the AI quota"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 5,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Accounts sync through Readdle's servers, which is how it delivers push notifications quickly on iOS; there is no self-hosted option.",
+    "sources": [
+      "https://sparkmailapp.com/",
+      "https://apps.apple.com/us/app/id6445813049"
+    ]
+  },
+  {
+    "id": "canary-mail",
+    "name": "Canary Mail",
+    "vendor": "Canary Mail",
+    "platforms": [
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A privacy-leaning client with built-in PGP, read-receipt blocking and an AI copilot that can run on the model you choose.",
+    "tags": [
+      "ai",
+      "encryption",
+      "privacy"
+    ],
+    "links": {
+      "website": "https://canarymail.io/",
+      "play": "https://play.google.com/store/apps/details?id=io.canarymail.android.app",
+      "app-store": "https://apps.apple.com/us/app/id1155470386"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free tier; Growth is about $36/year"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "built-in",
+    "note": "PGP is built into every build, which is rare on phones. The AI features are paid and can send message content to a model provider.",
+    "sources": [
+      "https://canarymail.io/",
+      "https://canarymail.io/pricing"
+    ]
+  },
+  {
+    "id": "airmail",
+    "name": "Airmail",
+    "vendor": "Airmail",
+    "platforms": [
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A fast, customisable Apple-only client: multiple accounts, snooze, send later and integrations, with a design that keeps being rebuilt.",
+    "tags": [
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://airmailapp.com/",
+      "app-store": "https://apps.apple.com/us/app/id918858936"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Airmail Pro is a subscription"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "built-in",
+    "note": "Some features sit behind the Pro subscription, and accounts sync through Airmail's servers for push. Apple platforms only.",
+    "sources": [
+      "https://airmailapp.com/",
+      "https://apps.apple.com/us/app/id918858936"
+    ]
+  },
+  {
+    "id": "edison-mail",
+    "name": "Edison Mail",
+    "vendor": "Edison Software",
+    "platforms": [
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A free inbox that sorts mail into categories, blocks read receipts and adds unsubscribe, package tracking and a security check.",
+    "tags": [
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://mail.edison.tech/",
+      "play": "https://play.google.com/store/apps/details?id=com.easilydo.mail",
+      "app-store": "https://apps.apple.com/us/app/id1027907490"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 1,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Edison has been criticised for monetising anonymised inbox data through its Trends product; the company says scanning is opt-in and changed its practices after reporting. Still free.",
+    "sources": [
+      "https://mail.edison.tech/",
+      "https://apps.apple.com/us/app/id1027907490"
+    ]
+  },
+  {
+    "id": "missive",
+    "name": "Missive",
+    "vendor": "Missive",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A team inbox: shared addresses, chat beside each thread, and rules that route mail to the right person, built for support and sales teams.",
+    "tags": [
+      "team",
+      "paid"
+    ],
+    "links": {
+      "website": "https://missiveapp.com/",
+      "app-store": "https://apps.apple.com/us/app/id1160071116"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free for small teams; paid plans per user"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "none",
+    "note": "Mail is stored on Missive's servers so a whole team can share threads and comment on them; that is the feature and the privacy cost.",
+    "sources": [
+      "https://missiveapp.com/",
+      "https://missiveapp.com/pricing"
+    ]
+  },
+  {
+    "id": "shortwave",
+    "name": "Shortwave",
+    "vendor": "Shortwave",
+    "platforms": [
+      "web",
+      "desktop",
+      "ios",
+      "android"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A Gmail-only client with an AI agent: it triages, writes, schedules and searches by prompt, and it cannot connect to anything that is not a Google account.",
+    "tags": [
+      "ai",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://www.shortwave.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.shortwave.app",
+      "app-store": "https://apps.apple.com/us/app/id1479193657"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free tier; paid plans add AI quota"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "none",
+    "note": "Gmail API only, no IMAP and no other provider. The agent runs on Shortwave's servers, so your message content does too.",
+    "sources": [
+      "https://www.shortwave.com/",
+      "https://www.shortwave.com/pricing"
+    ]
+  },
+  {
+    "id": "mimestream",
+    "name": "Mimestream",
+    "vendor": "Mimestream",
+    "platforms": [
+      "desktop",
+      "ios"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A native macOS client that speaks Gmail's API directly instead of IMAP, so labels, filters and search behave exactly as they do in Gmail.",
+    "tags": [
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://mimestream.com/",
+      "app-store": "https://apps.apple.com/us/app/id1580346979"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free trial, then a subscription; the iPhone and iPad app is in beta"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Gmail accounts only, macOS and (in beta) iOS. It stores an OAuth token locally rather than proxying mail through a server.",
+    "sources": [
+      "https://mimestream.com/",
+      "https://mimestream.com/pricing/"
+    ]
+  },
+  {
+    "id": "em-client",
+    "name": "eM Client",
+    "vendor": "eM Client",
+    "platforms": [
+      "desktop",
+      "android",
+      "ios"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Mail, calendar, contacts, chat and tasks in one Windows and macOS app: Exchange, Gmail and generic IMAP, with a free personal tier.",
+    "tags": [
+      "mainstream",
+      "imap"
+    ],
+    "links": {
+      "website": "https://www.emclient.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.emclient.mail.client",
+      "app-store": "https://apps.apple.com/us/app/id1519787950"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free for personal use with up to two accounts; Pro is a one-off licence"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "pgp": "built-in",
+    "note": "Free for personal use, paid for business accounts. The mobile apps are newer and simpler than the desktop client.",
+    "sources": [
+      "https://www.emclient.com/",
+      "https://www.emclient.com/pricing"
+    ]
+  },
+  {
+    "id": "mailspring",
+    "name": "Mailspring",
+    "vendor": "Foundry 376",
+    "platforms": [
+      "desktop",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "license": "GPL-3.0",
+    "description": "An open-source desktop client with a fast sync engine, a unified inbox and a Pro tier for snooze, send later and read receipts.",
+    "tags": [
+      "open-source",
+      "imap"
+    ],
+    "links": {
+      "website": "https://getmailspring.com/",
+      "repo": "https://github.com/Foundry376/Mailspring"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free client; Mailspring Pro is a subscription"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "pgp": "none",
+    "note": "The client is GPLv3, the sync service and Pro features are not. Development slowed after 2022 but releases continue.",
+    "sources": [
+      "https://getmailspring.com/",
+      "https://github.com/Foundry376/Mailspring"
+    ]
+  },
+  {
+    "id": "betterbird",
+    "name": "Betterbird",
+    "vendor": "Betterbird project",
+    "platforms": [
+      "desktop",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "license": "MPL-2.0",
+    "description": "A Thunderbird fork by one of its veteran contributors: the same profile and add-ons, with long-standing bugs fixed and more settings exposed.",
+    "tags": [
+      "open-source",
+      "imap"
+    ],
+    "links": {
+      "website": "https://www.betterbird.eu/",
+      "repo": "https://github.com/Betterbird/thunderbird-patches"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "pgp": "built-in",
+    "note": "Uses your existing Thunderbird profile. A small team builds it, so security fixes inherit Thunderbird's release cadence rather than inventing their own.",
+    "sources": [
+      "https://www.betterbird.eu/",
+      "https://github.com/Betterbird/thunderbird-patches"
+    ]
+  },
+  {
+    "id": "evolution",
+    "name": "GNOME Evolution",
+    "vendor": "GNOME",
+    "platforms": [
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "license": "GPL-2.0",
+    "description": "GNOME's groupware client: mail, calendar, contacts, tasks and memos over IMAP, Exchange and CalDAV, and the default in many Linux distributions.",
+    "tags": [
+      "open-source",
+      "imap"
+    ],
+    "links": {
+      "website": "https://gitlab.gnome.org/GNOME/evolution/-/wikis/home",
+      "repo": "https://gitlab.gnome.org/GNOME/evolution"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "pgp": "built-in",
+    "note": "Handles Exchange through Evolution-EWS. The interface is dense and made for a desktop, not a phone.",
+    "sources": [
+      "https://gitlab.gnome.org/GNOME/evolution/-/wikis/home",
+      "https://apps.gnome.org/Evolution/"
+    ]
+  },
+  {
+    "id": "geary",
+    "name": "Geary",
+    "vendor": "GNOME",
+    "platforms": [
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "license": "LGPL-2.1",
+    "description": "A small, fast GNOME mail client: conversations, a unified inbox and an interface that stays out of the way.",
+    "tags": [
+      "open-source",
+      "imap"
+    ],
+    "links": {
+      "website": "https://wiki.gnome.org/Apps/Geary",
+      "repo": "https://gitlab.gnome.org/GNOME/geary"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "pgp": "none",
+    "note": "Minimal by design: no calendar, no plugins, no Exchange. Good on a small screen or an old laptop.",
+    "sources": [
+      "https://wiki.gnome.org/Apps/Geary",
+      "https://gitlab.gnome.org/GNOME/geary"
+    ]
+  },
+  {
+    "id": "bluemail",
+    "name": "BlueMail",
+    "vendor": "Blix",
+    "platforms": [
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A free cross-platform client with people-centric mail, clusters and a unified inbox, popular because it works with any IMAP account.",
+    "tags": [
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://bluemail.me/",
+      "play": "https://play.google.com/store/apps/details?id=me.bluemail.mail",
+      "app-store": "https://apps.apple.com/us/app/id1211311414"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "built-in",
+    "note": "Reviewers and researchers have questioned its data collection and broad permission requests; the app is free and Blix sells business products alongside it.",
+    "sources": [
+      "https://bluemail.me/",
+      "https://apps.apple.com/us/app/id1211311414"
+    ]
+  },
+  {
+    "id": "zoho-mail",
+    "name": "Zoho Mail",
+    "vendor": "Zoho",
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Zoho's mail service and apps: custom domains on cheap plans, IMAP and ActiveSync, and a workspace suite attached to the same account.",
+    "tags": [
+      "mainstream",
+      "imap"
+    ],
+    "links": {
+      "website": "https://www.zoho.com/mail/",
+      "play": "https://play.google.com/store/apps/details?id=com.zoho.mail",
+      "app-store": "https://apps.apple.com/us/app/id909670789"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free plan for a personal address; custom domains and IMAP need a paid plan"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "none",
+    "note": "Zoho runs the whole stack, from the mail service to the suite. The free tier is web-only for custom domains, and IMAP access is a paid feature.",
+    "sources": [
+      "https://www.zoho.com/mail/",
+      "https://www.zoho.com/mail/zohomail-pricing.html"
+    ]
+  },
+  {
+    "id": "fastmail",
+    "name": "Fastmail",
+    "vendor": "Fastmail",
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "An independent mail provider with its own JMAP protocol and apps: fast search, masked addresses and no advertising anywhere.",
+    "tags": [
+      "privacy",
+      "imap",
+      "paid"
+    ],
+    "links": {
+      "website": "https://www.fastmail.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.fastmail.app",
+      "app-store": "https://apps.apple.com/us/app/id931370833"
+    },
+    "price": {
+      "model": "paid",
+      "note": "From about $5/month; no free tier"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Paid only, which is the point: no ads, no data business. JMAP is its open alternative to IMAP and the spec is public.",
+    "sources": [
+      "https://www.fastmail.com/",
+      "https://jmap.io/"
+    ]
+  },
+  {
+    "id": "yahoo-mail",
+    "name": "Yahoo Mail",
+    "vendor": "Yahoo",
+    "platforms": [
+      "web",
+      "android",
+      "ios"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Yahoo's free webmail: a big mailbox, disposable addresses, a decent spam filter and advertising throughout.",
+    "tags": [
+      "ad-funded",
+      "mainstream",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://mail.yahoo.com/",
+      "play": "https://play.google.com/store/apps/details?id=com.yahoo.mobile.client.android.mail",
+      "app-store": "https://apps.apple.com/us/app/id577586159"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with ads; Mail Plus removes them"
+    },
+    "scores": {
+      "privacy": 1,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "none",
+    "note": "Ad-supported and owned by an investment firm; scanning for ad targeting is part of the free tier, as it is with any free webmail.",
+    "sources": [
+      "https://mail.yahoo.com/",
+      "https://help.yahoo.com/kb/mail-for-web"
+    ]
+  },
+  {
+    "id": "mailbird",
+    "name": "Mailbird",
+    "vendor": "Mailbird",
+    "platforms": [
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "A Windows client built around a three-pane layout, integrations with WhatsApp, Slack and Google Calendar, and a one-off licence.",
+    "tags": [
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://www.getmailbird.com/"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free tier; lifetime licences are one-off payments"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "pgp": "none",
+    "note": "Windows only. Licences are one-off with paid major-version upgrades; there is no macOS or Linux build.",
+    "sources": [
+      "https://www.getmailbird.com/",
+      "https://www.getmailbird.com/pricing/"
+    ]
+  },
+  {
+    "id": "seznam-email",
+    "name": "Email.cz",
+    "vendor": "Seznam.cz",
+    "platforms": [
+      "web",
+      "android",
+      "ios"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "Czech webmail from Seznam: one inbox for a Seznam or Email.cz address plus any other account, with package tracking, newsletters and an AI that drafts subjects and summaries.",
+    "tags": [
+      "regional",
+      "webmail",
+      "ai"
+    ],
+    "links": {
+      "website": "https://email.seznam.cz/",
+      "play": "https://play.google.com/store/apps/details?id=cz.seznam.email",
+      "app-store": "https://apps.apple.com/cz/app/id1459333419"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with ads; IMAP and POP access come with the paid tariff"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "pgp": "none",
+    "note": "The default mailbox for a lot of Czechs, and ad-funded. IMAP and POP are part of the paid tariff, so third-party clients need the subscription; the free tier is the app and the web.",
+    "sources": [
+      "https://email.seznam.cz/",
+      "https://aplikace.seznam.cz/email/"
+    ]
+  },
+  {
+    "id": "centrum-email",
+    "name": "Centrum Email",
+    "vendor": "Economia",
+    "platforms": [
+      "web"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": null,
+    "description": "The webmail attached to Centrum.cz: free Czech mailboxes, POP3 and web access, with the Atlas.cz accounts folded into the same login.",
+    "tags": [
+      "regional",
+      "webmail"
+    ],
+    "links": {
+      "website": "https://m-mail.centrum.cz/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 2,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 1,
+      "lowConfidence": true
+    },
+    "pgp": "none",
+    "note": "Economia's publisher mail, launched in the portal era. Atlas.cz mailboxes now live behind the same Centrum account. There is no app of its own and no OpenPGP.",
+    "sources": [
+      "https://m-mail.centrum.cz/",
+      "https://ucet.centrum.cz/registrace/mail"
+    ]
+  },
+  {
+    "id": "mailmate",
+    "name": "MailMate",
+    "vendor": "Benny Kjaer Nielsen",
+    "platforms": [
+      "desktop"
+    ],
+    "status": "active",
+    "openSource": false,
+    "license": "Proprietary, source available on request",
+    "description": "A power-user IMAP client for macOS: a fast local index, Gmail shortcut compatibility, bundle-style smart mailboxes and a Markdown composer.",
+    "tags": [
+      "imap",
+      "mainstream"
+    ],
+    "links": {
+      "website": "https://freron.com/"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "One-time licence with a free trial"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 2,
+      "customisation": 5,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "pgp": "built-in",
+    "note": "Mac-only, IMAP-only, and deliberately unpolished: search, smart mailboxes and keyboard control are the whole product. One developer, paid licence.",
+    "sources": [
+      "https://freron.com/",
+      "https://manual.mailmate-app.com/"
+    ]
   }
 ]
