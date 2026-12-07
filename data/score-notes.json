@@ -735,5 +735,27 @@
       "https://github.com/vox-browser/vox",
       "https://github.com/vox-browser/vox/releases"
     ]
+  },
+  "cra": {
+    "why": "Privacy 4: MIT-licensed, no ad business, and the Arc Max-style features run on Apple Intelligence on the Mac, with only Instant Links' search queries leaving the device. Experience 3 rather than lower because it renders on Chrome's own framework, so sites and extensions behave, but the project is weeks old and backed by one developer. Customisation 4: Arc's shortcuts, Spaces and Little Windows are all there, plus the Chrome Web Store. Lightness 2 (a Chromium engine in a Mac shell) and minimalism 3: it reproduces Arc's furniture, including the AI features, rather than stripping the interface back.",
+    "sources": [
+      "https://crabrowser.app/",
+      "https://github.com/VictorKildahl/cra",
+      "https://crabrowser.app/release-notes"
+    ]
+  },
+  "yalqen": {
+    "why": "Privacy 3: open source under MIT with ad and tracker blocking on by default and no account, but it is a young unaudited project, and the AI panel sends tab content to whichever provider you connect. Experience 3, with low confidence: Chromium rendering plus real DevTools and sessions, on a project that started in September 2026. Customisation 4 for developer depth (DevTools, separate developer windows, sidebar layout). Lightness 2, since it is Chromium with a memory saver rather than a light engine; minimalism 3 for a sidebar-first UI with an AI panel built in.",
+    "sources": [
+      "https://yalqen.com/",
+      "https://github.com/YSamed/yalqen"
+    ]
+  },
+  "aster": {
+    "why": "Privacy 3: the source is on GitHub but under a licence GitHub cannot classify, there is no audit and no stated business model, so unverifiable rather than bad. Experience 2, low confidence: the project dates from October 2026 and is one developer's work, and WebKit on the Mac with WebView2 on Windows means two quite different browser cores to keep in step. Customisation 4 because it installs both Firefox add-ons and Chrome extensions, which very few browsers manage. Lightness 4 (it ships at about 15 MB) and minimalism 5: an ad blocker and a keychain password manager, explicitly no AI search, nothing else.",
+    "sources": [
+      "https://aster.aryan.am/",
+      "https://github.com/aryan-madan/Aster"
+    ]
   }
 }

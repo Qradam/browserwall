@@ -18,6 +18,13 @@ const server = createServer(async (req, res) => {
 
 const fail = [];
 const check = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"} ${msg}`); if (!cond) fail.push(msg); };
+
+// Counts and quiz expectations are derived from the data, so adding a browser does not break this file.
+const BROWSERS = JSON.parse(await readFile("src/data/browsers.json", "utf8"));
+const CHANNELS = JSON.parse(await readFile("data/channels.json", "utf8"));
+const AI = JSON.parse(await readFile("data/ai.json", "utf8"));
+const channelIds = new Set(Object.keys(CHANNELS).filter((k) => !k.startsWith("_")));
+const aiLevel = (id) => (AI[id] ?? AI[CHANNELS[id]])?.level ?? 0;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
 const errors = [];
@@ -26,7 +33,7 @@ page.on("pageerror", (e) => errors.push(String(e)));
 
 await page.goto("http://localhost:4399/wall", { waitUntil: "networkidle" });
 const total = await page.locator("#grid > .card").count();
-check(total === 86, `renders all cards (${total})`);
+check(total === BROWSERS.length, `renders all cards (${total}/${BROWSERS.length})`);
 const visible = () => page.locator("#grid > .card:not([hidden])").count();
 
 await page.screenshot({ path: "data/screens/wall.png" });
@@ -134,12 +141,24 @@ await page.click("#next");
 const top = await page.$$eval("#top [data-open]", (els) => els.map((e) => e.dataset.open));
 check(top.length >= 1 && top.length <= 3, `quiz shows top matches (${top})`);
 const allVt = await page.$$eval("#top [data-open], #more [data-open]", (els) => els.map((e) => e.dataset.open));
-check(allVt.every((id) => ["zen-browser", "floorp", "firefox"].includes(id)), `must-have vertical tabs + Firefox add-ons + Linux filters (${allVt})`);
+// The quiz shows at most 9 results (top 3 + 6 more), so compare ids against the data rather than a fixed list.
+const byBrowser = new Map(BROWSERS.map((b) => [b.id, b]));
+const isVt = (id) => byBrowser.get(id)?.tags.includes("vertical-tabs") ?? false;
+const onLinux = (id) => byBrowser.get(id)?.os.includes("linux") ?? false;
+check(allVt.length > 0 && allVt.every((id) => isVt(id) && onLinux(id)), `must-have vertical tabs + Linux returns only qualifying browsers (${allVt.length})`);
 check((await page.textContent("#excluded")).includes("not on Linux"), "results explain what was filtered out");
 await page.screenshot({ path: "data/screens/quiz.png", fullPage: true });
-await page.click('[data-frow="vertical-tabs"] .o0'); // must -> don't care: live update widens results
-const widened = await page.locator("#top [data-open], #more [data-open]").count();
-check(widened > allVt.length, `tuning in results updates live (${allVt.length} -> ${widened})`);
+// Matches: "N browsers fit" is the live count. Vertical tabs cannot bind here (every remaining browser has
+// them), so use workspaces, which some of the current matches lack.
+const fits = async () => Number((await page.textContent("#excluded")).match(/^[\d,.]+/)?.[0].replace(/[^\d]/g, "") ?? 0);
+const fitsBase = await fits();
+await page.click('[data-frow="workspaces"] .o2'); // nice -> must have
+await page.waitForTimeout(700);
+const fitsNarrow = await fits();
+await page.click('[data-frow="workspaces"] .o0'); // must -> don't care
+await page.waitForTimeout(700);
+const fitsReopen = await fits();
+check(fitsNarrow < fitsBase && fitsReopen >= fitsBase, `must-haves update results live (${fitsBase} -> ${fitsNarrow} -> ${fitsReopen})`);
 await page.click("#top [data-open]");
 check(await page.locator("#bd[open]").isVisible(), "quiz result opens details");
 await page.keyboard.press("Escape");

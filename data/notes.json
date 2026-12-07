@@ -13,5 +13,8 @@
   "horse": "Paid: $70 a year after a 14-day trial, built by one small team, with roughly 3,000 users.",
   "nyxt": "Nyxt 5.x can swap WebKitGTK for a Chromium (CEF) renderer; it runs on Linux and macOS, not Windows.",
   "tabbit": "Made by Meituan's GN06 team: free, closed source, with a paid tier for higher agent limits.",
-  "vox": "Alpha: a Ladybird codebase ported to V, mostly one developer, a licence that is not OSI-standard, and speed and RAM claims that are the project's own benchmarks."
+  "vox": "Alpha: a Ladybird codebase ported to V, mostly one developer, a licence that is not OSI-standard, and speed and RAM claims that are the project's own benchmarks.",
+  "cra": "Free and MIT-licensed, on Chromium with a WebKit fallback that takes over when a site's Widevine copy fails, so DRM streaming still plays.",
+  "yalqen": "Open source under MIT. The site lists macOS; the repository also mentions an experimental Linux preview.",
+  "aster": "Free, about 15 MB, built by a solo developer; the source is on GitHub without a standard open-source licence."
 }

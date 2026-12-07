@@ -19,6 +19,11 @@
     "source": "https://aside.com/icon.png?icon.0lfc1q-r_ms2e.png",
     "kind": "website"
   },
+  "aster": {
+    "file": "/logos/aster.png",
+    "source": "https://aster.aryan.am/assets/logo.png",
+    "kind": "website"
+  },
   "avast-secure-browser": {
     "file": "/logos/avast-secure-browser.png",
     "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/60/37/1360375b-2941-92ae-d36b-1c9cc87dab80/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.png",
@@ -88,6 +93,11 @@
     "file": "/logos/comet.png",
     "source": "https://framerusercontent.com/images/bnQ1gGSCHS8T2mb5FVI2rQnx5YI.png",
     "kind": "favicon"
+  },
+  "cra": {
+    "file": "/logos/cra.svg",
+    "source": "https://crabrowser.app/icon.svg?icon.3hc_3b1_956ur.svg",
+    "kind": "website"
   },
   "crest": {
     "file": "/logos/crest.svg",
@@ -437,6 +447,11 @@
   "yab": {
     "file": "/logos/yab.png",
     "source": "https://yetanotherbrowser.com/apple-icon.png?73a485b04ea50a18",
+    "kind": "website"
+  },
+  "yalqen": {
+    "file": "/logos/yalqen.png",
+    "source": "https://yalqen.com/icon-192.png",
     "kind": "website"
   },
   "yandex-browser": {

@@ -185,6 +185,22 @@
       "https://writingmate.ai/blog/ai-browser-agents-2026-comet-dia-fellou-polar-tested"
     ]
   },
+  "cra": {
+    "level": 2,
+    "agent": false,
+    "agentPaid": false,
+    "models": "Apple Intelligence on-device (Arc Max-style features)",
+    "onByDefault": false,
+    "canDisable": "fully",
+    "local": true,
+    "quality": 3,
+    "note": "Rebuilds Arc Max rather than bolting on a chatbot: Ask on Page, Instant Links, Tidy Tabs, Tidy Tab Titles, Tidy Downloads, Notify Me and 5-Second Previews, all running on the Mac's Apple Intelligence. Only Instant Links' search queries leave the machine. The features are toggles, so the browser works the same with them off, which is why minimalism does not take the hit other AI browsers take.",
+    "sources": [
+      "https://github.com/VictorKildahl/cra",
+      "https://crabrowser.app/",
+      "https://crabrowser.app/release-notes"
+    ]
+  },
   "crest": {
     "level": 0,
     "agent": false,
@@ -722,6 +738,21 @@
     "sources": [
       "https://yetanotherbrowser.com/",
       "https://openhunts.com/blog/arc-alternatives"
+    ]
+  },
+  "yalqen": {
+    "level": 2,
+    "agent": false,
+    "agentPaid": false,
+    "models": "your own Claude, Codex or Gemini account in a side panel",
+    "onByDefault": false,
+    "canDisable": "fully",
+    "local": false,
+    "quality": 3,
+    "note": "The AI panel is a side panel you open, not the browser's front door: you connect Claude, Codex or Gemini on your own account, share the open tabs you choose, ask for a change and check the result in the page. Nothing runs unless you open it, which is why it does not cost minimalism the way an always-on assistant does. Tab content goes to whichever provider you connected.",
+    "sources": [
+      "https://yalqen.com/",
+      "https://github.com/YSamed/yalqen"
     ]
   },
   "yandex-browser": {

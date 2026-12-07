@@ -91,5 +91,8 @@
   "horse": [3,3,2,3,4],
   "nyxt": [4,3,5,3,5],
   "tabbit": {"s":[2,3,2,2,2],"low":true},
-  "vox": {"s":[3,2,2,4,4],"low":true}
+  "vox": {"s":[3,2,2,4,4],"low":true},
+  "cra": {"s":[4,3,4,2,3],"low":true},
+  "yalqen": {"s":[3,3,4,2,3],"low":true},
+  "aster": {"s":[3,2,4,4,5],"low":true}
 }

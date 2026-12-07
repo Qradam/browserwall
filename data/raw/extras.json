@@ -463,5 +463,85 @@
       "https://github.com/vox-browser/vox",
       "https://github.com/vox-browser/vox/releases"
     ]
+  },
+  {
+    "id": "cra",
+    "name": "Cra",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source Arc replacement for macOS: spaces, pinned tabs, split view and Little Windows on Chromium, with a one-click Arc import.",
+    "tags": [
+      "vertical-tabs",
+      "workspaces",
+      "split-view",
+      "chrome-extensions"
+    ],
+    "website": "https://crabrowser.app",
+    "repo": "https://github.com/VictorKildahl/cra",
+    "logo": null,
+    "sources": [
+      "https://crabrowser.app/",
+      "https://github.com/VictorKildahl/cra",
+      "https://crabrowser.app/release-notes"
+    ]
+  },
+  {
+    "id": "yalqen",
+    "name": "Yalqen",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source Chromium browser for Mac developers: workspaces, DevTools, an AI side panel and tracker blocking, with no account.",
+    "tags": [
+      "vertical-tabs",
+      "workspaces",
+      "split-view",
+      "developer",
+      "ad-blocking"
+    ],
+    "website": "https://yalqen.com/",
+    "repo": "https://github.com/YSamed/yalqen",
+    "logo": null,
+    "sources": [
+      "https://yalqen.com/",
+      "https://github.com/YSamed/yalqen"
+    ]
+  },
+  {
+    "id": "aster",
+    "name": "Aster",
+    "engine": "webkit",
+    "basedOn": "WebKit (macOS) + WebView2 (Windows)",
+    "os": [
+      "macos",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Lightweight native browser: WebKit on the Mac and WebView2 on Windows, with an ad blocker and both extension stores.",
+    "tags": [
+      "ad-blocking",
+      "minimal",
+      "lightweight",
+      "customizable",
+      "chrome-extensions",
+      "firefox-addons"
+    ],
+    "website": "https://aster.aryan.am/",
+    "repo": "https://github.com/aryan-madan/Aster",
+    "logo": null,
+    "sources": [
+      "https://aster.aryan.am/",
+      "https://github.com/aryan-madan/Aster"
+    ]
   }
 ]
