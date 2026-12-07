@@ -49,6 +49,8 @@ export interface QuizBrowser {
   storeIds: string[];
   stores: { label: string; url: string }[];
   logo: string | null;
+  description: string;
+  lowConfidence: boolean;
   price: string | null;
   note: string | null;
   rank: number;
@@ -62,7 +64,8 @@ export function toQuizBrowser(b: MobileBrowser, rank = 0): QuizBrowser {
     privacy: b.scores.privacy,
     storeIds: storesOf(b),
     stores: storesOf(b).map((s) => ({ label: STORES[s].short, url: b.stores[s]! })),
-    logo: b.logo, price: b.price?.note ?? null, note: b.note, rank,
+    logo: b.logo, description: b.description, lowConfidence: !!b.scores.lowConfidence,
+    price: b.price?.note ?? null, note: b.note, rank,
   };
 }
 
@@ -126,6 +129,26 @@ export function reasons(b: QuizBrowser, s: QuizState): string[] {
   }
   if (!out.length) out.push(`privacy ${b.scores.privacy}/5`, `experience ${b.scores.experience}/5`);
   return out;
+}
+
+/** 0-100, the weighted average of the axes you care about (all 3/5 scores land at 50%). */
+export function matchPct(b: QuizBrowser, s: QuizState): number {
+  let num = 0, den = 0;
+  for (const p of PRIORITIES) {
+    const w = 0.15 + IMP_W[s.w[p.id]];
+    num += w * (b.scores[p.id] - 1);
+    den += w * 4;
+  }
+  return den ? Math.round((num / den) * 100) : 0;
+}
+
+/** The axis that leads the ranking, when you said it matters and the browser is good at it. */
+export function topPriority(b: QuizBrowser, s: QuizState): string | null {
+  const best = PRIORITIES
+    .map((p) => ({ p, weighted: (0.15 + IMP_W[s.w[p.id]]) * b.scores[p.id], score: b.scores[p.id], w: s.w[p.id] }))
+    .filter((x) => x.w >= 2 && x.score >= 4)
+    .sort((a, z) => z.weighted - a.weighted);
+  return best.length ? best[0].p.label : null;
 }
 
 export function rankQuiz(list: QuizBrowser[], s: QuizState): QuizBrowser[] {
