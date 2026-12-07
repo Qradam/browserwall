@@ -2,6 +2,7 @@
 import "../../../styles/content.css";
 import Mobile from "../../../layouts/Mobile.astro";
 import Icon from "../../../components/Icon.astro";
+import PlatformMark from "../../../components/PlatformMark.astro";
 import { PLATFORMS, STORES, STORE_ORDER, mobileBrowsers, storesOf, type StoreId } from "../../../data/mobile";
 import { mTitle, mlink, mobileCategories, fillYear, rankMobile, UPDATED, breadcrumbLd, itemListLd } from "../../../lib/mobile";
 
@@ -32,7 +33,7 @@ const description = `Ranked guides to the best phone browsers for Android, iPhon
     <ul class="linkgrid">
       {(["android", "ios", "linux"] as const).map((p) => (
         <li><a href={mlink("/" + p)}>
-          <Icon name={PLATFORMS[p].icon} size={18} />
+          <PlatformMark platform={p} size={18} />
           <span>{PLATFORMS[p].label}<small>{mobileBrowsers.filter((b) => b.platforms.includes(p)).length} browsers tracked</small></span>
         </a></li>
       ))}

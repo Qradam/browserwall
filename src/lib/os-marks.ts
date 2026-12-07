@@ -5,6 +5,7 @@ import {
   siLinuxmint, siPopos, siOpensuse, siManjaro, siEndeavouros, siVoidlinux, siAlpinelinux, siKalilinux, siElementary,
   siZorin, siCachyos, siSlackware, siAsahilinux, siGarudalinux, siArtixlinux, siRedhat, siRockylinux, siAlmalinux,
   siDeepin, siKdeneon, siSolus, siQubesos, siTails, siSteamdeck, siDevuan, siParrotsecurity, siOmarchy, siKubuntu,
+  siAndroid,
 } from "simple-icons";
 
 export type DesktopOS = "windows" | "macos" | "linux" | "bsd";
@@ -33,6 +34,14 @@ export const OS_MARK: Record<DesktopOS, Mark> = {
   macos: m("macos", "macOS", siApple, "Courage."),
   linux: m("linux", "Linux", siLinux, "Year of the Linux desktop, any day now."),
   bsd: m("bsd", "BSD", siFreebsd, "It's not dead, it's just quiet."),
+};
+
+/** The phone platforms of browserwall mobile. Same brand paths as the desktop quiz, so both sites match. */
+export type PhonePlatform = "android" | "ios" | "linux";
+export const PLATFORM_MARK: Record<PhonePlatform, Mark> = {
+  android: m("android", "Android", siAndroid, "Bring your own engine."),
+  ios: m("ios", "iOS & iPadOS", siApple, "Safari's engine, by decree."),
+  linux: m("linux", "Linux phones", siLinux, "Tux in your pocket."),
 };
 
 /** Variants you can flex on the card. First entry = generic. */

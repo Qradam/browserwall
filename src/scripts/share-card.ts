@@ -1,12 +1,18 @@
 // Share dialog for the browser personality card (markup in src/components/ShareCard.astro).
 import { DESIGNS, renderCard, toBlob, type Design, type Format } from "./card";
 import { OS_VARIANTS, findVariant, type DesktopOS } from "../lib/os-marks";
-import { personality, shareText, listText, type CardData } from "../lib/personality";
-import type { QuizState, Ranking } from "../lib/quiz";
+import { shareText, listText, type CardData } from "../lib/personality";
 import { isLocale, type Locale } from "../i18n";
 import { QUIZ_I18N } from "../i18n/quiz";
 
-export interface ShareSource { state: QuizState; ranking: Ranking; total: number; url: string; lang?: Locale }
+export interface ShareSource {
+  /** Rebuilt on every design/format change, so the host owns where the card contents come from. */
+  card: (opts: { showOs: boolean; osVariant: string | null }) => CardData;
+  url: string;
+  lang?: Locale;
+  /** Desktop quiz passes the picked OS; the mobile quiz has no distro variants and passes null. */
+  os?: DesktopOS | null;
+}
 
 interface Prefs { design: Design; format: Format; showOs: boolean; variant: Partial<Record<DesktopOS, string>>; mastodon?: string }
 const KEY = "bw-share-card";
@@ -64,7 +70,8 @@ export function initShareCard(getSource: () => ShareSource) {
     }
   }
 
-  const os = () => (src?.state.os ?? null) as DesktopOS | null;
+  const os = () => src?.os ?? null;
+  const osGroup = $(".sc-os-group");
   function fillVariants() {
     const o = os();
     const list = o ? OS_VARIANTS[o] : [];
@@ -72,6 +79,7 @@ export function initShareCard(getSource: () => ShareSource) {
     variantSel.value = (o && prefs.variant[o]) || list[0]?.id || "";
     variantSel.disabled = !list.length || !showOs.checked;
     showOs.disabled = !list.length;
+    osGroup.hidden = !list.length;
     paintMark();
   }
   function paintMark() {
@@ -87,7 +95,7 @@ export function initShareCard(getSource: () => ShareSource) {
     if (!src) return;
     const mine = ++token;
     const l = lang();
-    data = personality(src.state, src.ranking, src.total, { showOs: showOs.checked, osVariant: variantSel.value || null, lang: l });
+    data = src.card({ showOs: showOs.checked, osVariant: variantSel.value || null });
     $("#sc-emoji").textContent = data.archetype.emoji;
     $("#sc-name").textContent = data.archetype.name;
     $("#sc-roast").textContent = data.archetype.roast;

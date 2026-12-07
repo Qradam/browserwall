@@ -1,0 +1,8 @@
+---
+// Brand mark for Android, iOS and Linux phones: the same Simple Icons paths the desktop quiz uses.
+import { PLATFORM_MARK, type PhonePlatform } from "../lib/os-marks";
+interface Props { platform: PhonePlatform; size?: number; class?: string }
+const { platform, size = 18, class: cls } = Astro.props;
+const mark = PLATFORM_MARK[platform];
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" class={cls} aria-hidden="true"><path d={mark.path!} /></svg>

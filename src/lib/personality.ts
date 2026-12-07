@@ -66,6 +66,8 @@ export const SHOWN = 9;
 
 export interface CardData {
   lang: Locale;
+  /** Footer URL printed on the card; defaults to the desktop quiz path. */
+  urlText?: string;
   archetype: Archetype;
   rising: Archetype | null;
   top: Result | null;

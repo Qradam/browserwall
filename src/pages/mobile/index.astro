@@ -2,6 +2,7 @@
 import "../../styles/content.css";
 import Mobile from "../../layouts/Mobile.astro";
 import Icon from "../../components/Icon.astro";
+import PlatformMark from "../../components/PlatformMark.astro";
 import MobileCard from "../../components/MobileCard.astro";
 import QuizCta from "../../components/QuizCta.astro";
 import { mobileBrowsers, PLATFORMS, STORES, TAGS, STORE_ORDER, storesOf, type Platform, type StoreId, type Tag } from "../../data/mobile";
@@ -66,7 +67,7 @@ const jsonLd = [itemListLd("Mobile browsers", mobileBrowsers, "/"), faqLd(faq)];
     </label>
 
     <div class="mchips" role="group" aria-label="Platform">
-      {platformChips.map((p) => <button type="button" class="chip" data-filter="platform" data-value={p} aria-pressed="false"><Icon name={PLATFORMS[p].icon} size={13} />{PLATFORMS[p].short}</button>)}
+      {platformChips.map((p) => <button type="button" class="chip" data-filter="platform" data-value={p} aria-pressed="false"><PlatformMark platform={p} size={13} />{PLATFORMS[p].short}</button>)}
       <span class="sep" aria-hidden="true"></span>
       <button type="button" class="chip" id="oss" data-toggle="oss" aria-pressed="false">Open source</button>
       <button type="button" class="chip" id="norip" data-toggle="norip" aria-pressed="false"><Icon name="SkullIcon" size={13} />Hide RIP</button>
@@ -100,7 +101,7 @@ const jsonLd = [itemListLd("Mobile browsers", mobileBrowsers, "/"), faqLd(faq)];
     <ul class="mlinks">
       {platformChips.map((p) => (
         <li><a href={mlink(p === "android" ? "/android" : p === "ios" ? "/ios" : "/linux")}>
-          <Icon name={PLATFORMS[p].icon} size={18} />
+          <PlatformMark platform={p} size={18} />
           <span>{PLATFORMS[p].label}<small>{mobileBrowsers.filter((b) => b.platforms.includes(p)).length} browsers · {topPicks({ ...mobileCategories[0], platforms: [p] }).slice(0, 2).map((b) => b.name).join(", ")}</small></span>
         </a></li>
       ))}

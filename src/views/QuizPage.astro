@@ -169,6 +169,8 @@ const quizI18n = JSON.stringify({
 
 <script>
   import { SLIDERS, FEATURES, rank, defaultState, encode, decode, type QuizState, type Result, type SliderId, type FeatureId, type AvoidId } from "../lib/quiz";
+  import { personality } from "../lib/personality";
+  import type { DesktopOS } from "../lib/os-marks";
   import { openBrowser } from "../scripts/dialog";
   import { initShareCard } from "../scripts/share-card";
   import type { Browser } from "../data/browsers";
@@ -406,9 +408,10 @@ const quizI18n = JSON.stringify({
 
   // ---- shareable personality card ---------------------------------------------
   const shareCard = initShareCard(() => ({
-    state: structuredClone(state), ranking: rank(all, state, qi.lang), total: all.length,
+    card: ({ showOs, osVariant }) => personality(structuredClone(state), rank(all, state, qi.lang), all.length, { showOs, osVariant, lang: qi.lang }),
     url: `${location.origin}${qi.quizPath}#${encode(state)}&r=1`,
     lang: qi.lang,
+    os: (state.os as DesktopOS | null) ?? null,
   }));
   $("#share-open").addEventListener("click", () => shareCard.open());
 

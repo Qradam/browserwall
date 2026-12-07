@@ -2,12 +2,13 @@
 import "../../../styles/content.css";
 import Mobile from "../../../layouts/Mobile.astro";
 import Icon from "../../../components/Icon.astro";
+import PlatformMark from "../../../components/PlatformMark.astro";
 import { mobileBrowsers, PLATFORMS, STORES, STORE_ORDER, storesOf, type Platform } from "../../../data/mobile";
 import { mTitle, mlink, breadcrumbLd, itemListLd, UPDATED } from "../../../lib/mobile";
 
-const groups = [
+const groups: { id: string; label: string; icon?: string; mark?: Platform; note: string }[] = [
   { id: "preinstalled", label: "Preinstalled", icon: "SmartPhone01Icon", note: "Already on the phone when you unbox it: Safari on iOS, Chrome or the manufacturer's browser on most Android phones, Vanadium on GrapheneOS and the system browsers of the Linux phones. You don't install these – you decide whether to keep them." },
-  ...(["android", "ios", "linux"] as Platform[]).map((p) => ({ id: p, label: PLATFORMS[p].label, icon: PLATFORMS[p].icon, note: PLATFORMS[p].note })),
+  ...(["android", "ios", "linux"] as Platform[]).map((p) => ({ id: p, label: PLATFORMS[p].label, mark: p, note: PLATFORMS[p].note })),
 ];
 const byPlatform = groups.map((g) => ({
   ...g,
@@ -31,9 +32,9 @@ const faq = [
     <p class="lede">A browser is only an option if you can install it. This is the store map behind the wall: {total} stores and package managers, and what each one offers.</p>
     <p class="updated">Updated {UPDATED}</p>
 
-    {byPlatform.map(({ id, label, icon, note, stores }) => (
+    {byPlatform.map(({ id, label, icon, mark, note, stores }) => (
       <section aria-labelledby={`platform-${id}`}>
-        <h2 id={`platform-${id}`}><Icon name={icon} size={17} /> {label}</h2>
+        <h2 id={`platform-${id}`}>{mark ? <PlatformMark platform={mark} size={17} /> : <Icon name={icon!} size={17} />} {label}</h2>
         <p class="prose">{note}</p>
         <ul class="storecards">
           {stores.map(({ s, n, names }) => (

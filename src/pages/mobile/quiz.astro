@@ -2,6 +2,8 @@
 import "../../styles/content.css";
 import Mobile from "../../layouts/Mobile.astro";
 import Icon from "../../components/Icon.astro";
+import PlatformMark from "../../components/PlatformMark.astro";
+import ShareCard from "../../components/ShareCard.astro";
 import { mobileBrowsers, PLATFORMS } from "../../data/mobile";
 import { mTitle, mlink, faqLd, webpageLd, breadcrumbLd, UPDATED } from "../../lib/mobile";
 import { PRIORITIES, IMPORTANCE, MUSTS, AVOIDS, toQuizBrowser } from "../../lib/mobile-quiz";
@@ -53,7 +55,7 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
             {(["android", "ios", "linux"] as const).map((p) => (
               <label class="pick">
                 <input type="radio" name="platform" value={p} />
-                <span class="ticon"><Icon name={PLATFORMS[p].icon} size={26} /></span>
+                <span class="ticon"><PlatformMark platform={p} size={26} /></span>
                 <span class="tl">{PLATFORMS[p].label}<small>{p === "android" ? "Play, F-Droid or an APK" : p === "ios" ? "App Store only, always WebKit" : "PureOS, postmarketOS, Sailfish…"}</small></span>
               </label>
             ))}
@@ -111,6 +113,11 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
       <section id="results" class="results" hidden aria-labelledby="res-title">
         <h2 id="res-title" tabindex="-1">Your best matches</h2>
         <p class="excluded dim" id="excluded"></p>
+        <button type="button" class="share-cta" id="share-open" aria-haspopup="dialog">
+          <span class="sc-spark" aria-hidden="true">✦</span>
+          <span><b>Get your phone-browser personality card</b><small>Wrapped-style, 5 designs with your shortlist – share it on X, Bluesky, Reddit, Discord, Instagram…</small></span>
+          <Icon name="ArrowRight01Icon" size={16} />
+        </button>
         <ol id="top" class="top"></ol>
         <h3 class="more-title" id="more-title">Also worth a look</h3>
         <ol id="more" class="more"></ol>
@@ -138,6 +145,7 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
   </div>
 </Mobile>
 
+<ShareCard lang="en" />
 <script type="application/json" id="quiz-data" set:html={jsonPayload} />
 
 <style is:global>
@@ -250,6 +258,16 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
   .quiz-page .results[hidden] { display: none; }
   .quiz-page .results h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; outline: none; }
   .quiz-page .excluded { margin: 0 0 16px; }
+  .quiz-page .share-cta { all: unset; box-sizing: border-box; position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; width: 100%; margin: 0 0 18px; padding: 14px 16px; border-radius: 12px; cursor: pointer;
+    background: linear-gradient(#0f0f10, #0f0f10) padding-box, linear-gradient(110deg, #7c3aed, #22d3ee, #f472b6, #facc15) border-box; border: 1.5px solid transparent;
+    transition: transform .15s var(--ease), box-shadow .2s; }
+  .quiz-page .share-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgb(124 58 237 / .25); }
+  .quiz-page .share-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .quiz-page .share-cta > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .quiz-page .share-cta b { font-weight: 650; font-size: 14.5px; }
+  .quiz-page .share-cta small { color: var(--muted); font-size: 12.5px; }
+  .quiz-page .sc-spark { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; font-size: 18px; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #f472b6 60%, #facc15); }
   .quiz-page .top, .quiz-page .more { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .quiz-page .top { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .quiz-page .more { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
@@ -302,6 +320,8 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
 <script>
   import { PRIORITIES, IMPORTANCE, rankQuiz, reasons, matchPct, topPriority, encode, decode, defaultState, type QuizBrowser, type QuizState as MobState } from "../../lib/mobile-quiz";
   import { mlink } from "../../lib/mobile";
+  import { initShareCard } from "../../scripts/share-card";
+  import { mPersonality } from "../../lib/mobile-personality";
 
   const DATA = JSON.parse(document.getElementById("quiz-data")!.textContent!) as QuizBrowser[];
   const form = document.getElementById("quiz") as HTMLFormElement;
@@ -336,7 +356,7 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
       state.w[id] = Number(sl.value);
       const box = sl.closest(".slider") as HTMLElement;
       box.dataset.level = sl.value;
-      box.style.setProperty("--pct", `${(Number(sl.value) / 4) * 100}%`);
+      sl.style.setProperty("--pct", `${(Number(sl.value) / 4) * 100}%`);
       const out = box.querySelector("output");
       if (out) out.textContent = IMPORTANCE[Number(sl.value)];
     }
@@ -366,7 +386,7 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
     next.disabled = false;
   }
 
-  function show(i: number, focus = true) {
+  function show(i: number, focus = true, scroll = true) {
     if (i > LAST) return showResults();
     layout.dataset.mode = "steps";
     results.hidden = true;
@@ -384,6 +404,7 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
     next.innerHTML = step === LAST ? `Show my shortlist<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#i-Tick02Icon"/></svg>` : `Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#i-ArrowRight01Icon"/></svg>`;
     preview();
     writeUrl();
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
     if (focus) steps[step].querySelector<HTMLElement>("input, button")?.focus({ preventScroll: true });
   }
 
@@ -449,6 +470,13 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
   back.addEventListener("click", () => show(step - 1));
   next.addEventListener("click", () => show(step + 1));
   document.getElementById("edit")!.addEventListener("click", () => show(0));
+  const share = initShareCard(() => ({
+    card: ({ showOs }) => mPersonality(ranking(), snapshot(), DATA.length, { showOs }),
+    url: location.href,
+    lang: "en",
+    os: null,
+  }));
+  document.getElementById("share-open")!.addEventListener("click", () => share.open());
   document.getElementById("copy")!.addEventListener("click", async () => {
     writeUrl();
     try {
@@ -482,8 +510,8 @@ const jsonLd = [webpageLd("/quiz", title, description), breadcrumbLd([{ name: "Q
       sl.value = String(state.w[p.id]);
     });
     paintFromDom();
-    if (params.get("r") === "1") showResults(); else show(0, false);
+    if (params.get("r") === "1") showResults(); else show(0, false, false);
   } else {
-    show(0, false);
+    show(0, false, false);
   }
 </script>

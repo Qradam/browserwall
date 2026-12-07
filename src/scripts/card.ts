@@ -172,7 +172,7 @@ function wrappedBg({ c, d, H }: Env) {
 function wrapped({ c, d, logoOf }: Env) {
   const lang = d.lang ?? "en";
   const t = QUIZ_I18N[lang].shareCard.canvas;
-  const u = urlText(lang);
+  const u = d.urlText ?? urlText(lang);
   const x = 90, maxW = 900, a = d.archetype;
   c.fillStyle = "#fff"; c.textBaseline = "alphabetic"; c.textAlign = "left";
   font(c, 650, 30); spacing(c, 6); c.globalAlpha = 0.85;
@@ -269,7 +269,7 @@ type Row = { t: "c"; text: string; size: number; bold?: boolean } | { t: "kv"; k
 function receipt({ c, d }: Env) {
   const lang = d.lang ?? "en";
   const t = QUIZ_I18N[lang].shareCard.canvas;
-  const u = urlText(lang);
+  const u = d.urlText ?? urlText(lang);
   const pw = 780, px = (W - pw) / 2, pad = 56, iw = pw - pad * 2;
   const now = new Date();
   const intl = LOCALE_META[lang].intl;
@@ -379,7 +379,7 @@ function terminalBg({ c, d, H }: Env) {
 function terminal({ c, d, logoOf }: Env) {
   const lang = d.lang ?? "en";
   const t = QUIZ_I18N[lang].shareCard.canvas;
-  const u = urlText(lang);
+  const u = d.urlText ?? urlText(lang);
   const [, a1, a2] = d.archetype.colors;
   const wx = 60, wy = 110, ww = W - 120, wh = 1130;
   c.save();
@@ -473,7 +473,7 @@ function tradingBg({ c, d, H }: Env) {
 function trading({ c, d, logoOf }: Env) {
   const lang = d.lang ?? "en";
   const t = QUIZ_I18N[lang].shareCard.canvas;
-  const u = urlText(lang);
+  const u = d.urlText ?? urlText(lang);
   const [, a1, a2] = d.archetype.colors;
   const cx = 150, cy = 90, cw = 780, ch = 1170;
   c.save();
@@ -589,7 +589,7 @@ function listBg({ c, d, H }: Env) {
 function list({ c, d, logoOf }: Env) {
   const lang = d.lang ?? "en";
   const t = QUIZ_I18N[lang].shareCard.canvas;
-  const u = urlText(lang);
+  const u = d.urlText ?? urlText(lang);
   const [, a1] = d.archetype.colors;
   const x = 80, w = W - 160;
   c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "alphabetic";
