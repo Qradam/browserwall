@@ -215,6 +215,22 @@
       "https://daily.dev/posts/github---scosman-cursed-browser-a-web-browser-with-no-rendering-engine-the-vlm-reads-the-html-and-eozbv57wk"
     ]
   },
+  "dew": {
+    "level": 3,
+    "agent": true,
+    "agentPaid": false,
+    "models": "vendor-hosted agents (500 free credits a month, then $20 for 2,000)",
+    "onByDefault": true,
+    "canDisable": "partly",
+    "local": false,
+    "quality": 2,
+    "note": "Launched December 3, 2026 as an Arc replacement: agents take a page, a tab or a whole task, with MCP tools and a command bar, and workspaces and split tabs around them. The free tier is credit-limited and the paid tier raises it. Closed source, Mac Apple Silicon only, macOS 15+. Too new for independent reviews, so quality is an estimate.",
+    "sources": [
+      "https://www.dewbrowser.com/",
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+      "https://explainx.ai/blog/dew-browser-arc-alternative-mcp-agents-december-2026"
+    ]
+  },
   "dia": {
     "level": 2,
     "agent": false,
@@ -337,6 +353,22 @@
     "sources": [
       "https://blog.floorp.app/en/release/12.8.0/",
       "https://blog.floorp.app/en/release/12.21.2/"
+    ]
+  },
+  "genspark-browser": {
+    "level": 3,
+    "agent": true,
+    "agentPaid": false,
+    "models": "Genspark's own models, some of them on-device, plus an MCP store",
+    "onByDefault": true,
+    "canDisable": "partly",
+    "local": true,
+    "quality": 2,
+    "note": "Autopilot drives multi-step tasks in the browser while chat and an MCP store sit in the default UI, and part of the model work runs on-device. It is one surface of Genspark's wider AI workspace, so the browser trails the workspace releases. Reviews are thin next to Comet or Atlas, hence the estimate.",
+    "sources": [
+      "https://www.genspark.ai/browser",
+      "https://www.nohackspod.com/blog/agentic-browser-landscape-2026",
+      "https://www.layer3labs.io/guides/genspark-ai-review"
     ]
   },
   "google-chrome": {
@@ -599,6 +631,22 @@
     "sources": [
       "https://strawberrybrowser.com/",
       "https://windowsforum.com/news/strawberry-1-0-ai-browser-for-windows-agent-features-pricing-and-it-security-review.450031/"
+    ]
+  },
+  "tabbit": {
+    "level": 3,
+    "agent": true,
+    "agentPaid": true,
+    "models": "GPT-5.x, Claude, Gemini and others (vendor-hosted, no API key needed)",
+    "onByDefault": true,
+    "canDisable": "partly",
+    "local": false,
+    "quality": 3,
+    "note": "Meituan's GN06 team ships an agentic browser with parallel agents in tab groups, a skills library of roughly 2,000 entries for popular sites, site MCPs, agent memory and a CLI. Models are switched per task and new frontier models are added within hours of launch. Free, with a paid tier for higher limits. Vendor claims only: agent success rates are self-reported.",
+    "sources": [
+      "https://www.tabbit.ai/",
+      "https://www.reviewstown.com/software/tabbit-ai-browser-review/",
+      "https://go.tabbit.ai/browser-download"
     ]
   },
   "ulaa": {

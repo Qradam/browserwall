@@ -99,6 +99,11 @@
     "source": "https://upload.wikimedia.org/wikipedia/commons/3/33/Cromite_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "kind": "manual"
   },
+  "dew": {
+    "file": "/logos/dew.png",
+    "source": "https://www.dewbrowser.com/apple-touch-icon.png",
+    "kind": "website"
+  },
   "dia": {
     "file": "/logos/dia.svg",
     "source": "https://www.diabrowser.com/favicon.svg",
@@ -174,6 +179,11 @@
     "source": "https://github.com/Floorp-Projects.png?size=256",
     "kind": "manual"
   },
+  "genspark-browser": {
+    "file": "/logos/genspark-browser.ico",
+    "source": "https://www.genspark.ai/favicon.ico",
+    "kind": "dataset"
+  },
   "glide-browser": {
     "file": "/logos/glide-browser.png",
     "source": "https://github.com/glide-browser.png?size=256",
@@ -193,6 +203,11 @@
     "file": "/logos/helium.png",
     "source": "https://helium.computer/favicon.png",
     "kind": "favicon"
+  },
+  "horse": {
+    "file": "/logos/horse.png",
+    "source": "https://browser.horse/web-app-manifest-512x512.png",
+    "kind": "website"
   },
   "internet-explorer": {
     "file": "/logos/internet-explorer.svg",
@@ -258,6 +273,11 @@
     "file": "/logos/norton-private-browser.png",
     "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2b/82/46/2b824656-a80e-ca9c-7474-e19c6864ba53/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.png",
     "kind": "manual"
+  },
+  "nyxt": {
+    "file": "/logos/nyxt.ico",
+    "source": "https://nyxt.atlas.engineer/favicon.ico",
+    "kind": "favicon"
   },
   "opera": {
     "file": "/logos/opera.png",
@@ -359,6 +379,11 @@
     "source": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Suckless_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "kind": "manual"
   },
+  "tabbit": {
+    "file": "/logos/tabbit.ico",
+    "source": "https://www.tabbit.ai/favicon.ico",
+    "kind": "favicon"
+  },
   "thorium": {
     "file": "/logos/thorium.png",
     "source": "https://thorium.rocks/android-chrome-512x512.png",
@@ -387,6 +412,11 @@
   "vivaldi": {
     "file": "/logos/vivaldi.png",
     "source": "https://vivaldi.com/wp-content/uploads/cropped-favicon-192x192.png",
+    "kind": "website"
+  },
+  "vox": {
+    "file": "/logos/vox.png",
+    "source": "https://vox-browser.org/assets/favicon-192.png?v=20261107b",
     "kind": "website"
   },
   "waterfox": {

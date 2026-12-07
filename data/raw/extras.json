@@ -357,5 +357,111 @@
       "https://windowsforum.com/news/strawberry-1-0-ai-browser-for-windows-agent-features-pricing-and-it-security-review.450031/",
       "https://www.globaltechcouncil.org/ai/what-is-strawberry-browser-and-how-does-it-work/"
     ]
+  },
+  {
+    "id": "dew",
+    "name": "Dew",
+    "engine": "blink",
+    "basedOn": "Chromium + WebKit",
+    "os": [
+      "macos"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Mac-only Arc successor from SigmaOS's former CEO: Chromium and WebKit in one window, agent workspaces and MCP tools.",
+    "tags": [
+      "ai",
+      "workspaces",
+      "split-view"
+    ],
+    "website": "https://www.dewbrowser.com/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://www.dewbrowser.com/",
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+      "https://explainx.ai/blog/dew-browser-arc-alternative-mcp-agents-december-2026"
+    ]
+  },
+  {
+    "id": "horse",
+    "name": "Horse",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Paid indie browser that replaces tabs with vertical Trails, so every page stays under the one you opened it from.",
+    "tags": [
+      "workspaces",
+      "vertical-tabs",
+      "power-user",
+      "minimal"
+    ],
+    "website": "https://browser.horse/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://browser.horse/",
+      "https://browser.horse/changelog",
+      "https://www.producthunt.com/products/horse"
+    ]
+  },
+  {
+    "id": "tabbit",
+    "name": "Tabbit",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Chromium AI browser from Meituan's GN06 team: agent mode, multi-model chat, a skills library and Chrome extensions.",
+    "tags": [
+      "ai",
+      "chrome-extensions",
+      "workspaces"
+    ],
+    "website": "https://www.tabbit.ai/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://www.tabbit.ai/",
+      "https://go.tabbit.ai/browser-download",
+      "https://www.reviewstown.com/software/tabbit-ai-browser-review/"
+    ]
+  },
+  {
+    "id": "vox",
+    "name": "Vox",
+    "engine": "other",
+    "basedOn": "Ladybird (ported to V)",
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Alpha browser with its own engine: a Ladybird codebase rewritten in V, with V8 for JavaScript and a uBlock-based ad blocker.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "lightweight",
+      "minimal"
+    ],
+    "website": "https://vox-browser.org/",
+    "repo": "https://github.com/vox-browser/vox",
+    "logo": null,
+    "sources": [
+      "https://vox-browser.org/",
+      "https://github.com/vox-browser/vox",
+      "https://github.com/vox-browser/vox/releases"
+    ]
   }
 ]

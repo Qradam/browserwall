@@ -7,5 +7,11 @@
   "yandex-browser": "Data goes to a company under Russian jurisdiction and its data-access laws.",
   "crest": "Early access: started in August 2026 and still pre-1.0 (0.10 nightlies), with most commits from one developer working with AI coding agents. Its site says security hasn't been independently audited.",
   "ardia": "Early access: started in June 2026, ships 0.2 nightly builds and has around 800 open issues. Developed largely with AI coding agents.",
-  "wren": "A rewrite of Flow Browser: the current project started in October 2026 (v0.8) and is built by one developer."
+  "wren": "A rewrite of Flow Browser: the current project started in October 2026 (v0.8) and is built by one developer.",
+  "dew": "Mac Apple Silicon only (macOS 15+) and closed source: 500 free agent credits a month, then $20 for 2,000. Its maker says the browser will be open-sourced.",
+  "genspark-browser": "The browser is one surface of Genspark's wider AI-workspace product rather than a standalone project.",
+  "horse": "Paid: $70 a year after a 14-day trial, built by one small team, with roughly 3,000 users.",
+  "nyxt": "Nyxt 5.x can swap WebKitGTK for a Chromium (CEF) renderer; it runs on Linux and macOS, not Windows.",
+  "tabbit": "Made by Meituan's GN06 team: free, closed source, with a paid tier for higher agent limits.",
+  "vox": "Alpha: a Ladybird codebase ported to V, mostly one developer, a licence that is not OSI-standard, and speed and RAM claims that are the project's own benchmarks."
 }

@@ -1,0 +1,43 @@
+---
+// News: Dew launches as an Arc alternative (December 3, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Dew – a calm home for the internet", href: "https://www.dewbrowser.com/" },
+  { name: "Dew's new web browser is an Arc alternative with AI agents – TechCrunch (via Yahoo)", href: "https://tech.yahoo.com/apps/articles/dew-browser-arc-alternative-ai-151742073.html" },
+  { name: "Arc shuts down this month. Dew wants its users – The Outpost", href: "https://theoutpost.ai/news-story/arc-is-shutting-down-and-its-fans-have-a-new-ai-agent-browser-to-consider-34582/" },
+  { name: "Dew Browser: an Arc alternative with MCP agents – explainx.ai", href: "https://explainx.ai/blog/dew-browser-arc-alternative-mcp-agents-december-2026" },
+];
+---
+<NewsArticle slug="dew-browser-launch" titles={["Dew launches as an Arc alternative, three weeks before Arc dies", "Dew: the Arc successor from SigmaOS's former CEO"]} sources={sources}>
+  <p class="lede">Dew launched on December 3, 2026, nineteen days before Arc stops working. It is built by SigmaOS's former CEO, and it makes the same bet Arc did – that a browser should organise your work rather than just display pages – with AI agents doing the organising. It is also Mac-only, closed source, and three days old when we wrote this.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it actually is</h2>
+    <ul class="prose">
+      <li><b>Two engines in one app:</b> WebKit and Chromium shipped side by side, which almost no desktop browser does. It buys compatibility where Chromium builds stumble and rendering quality where WebKit is stronger.</li>
+      <li><b>Agents, not a chat box:</b> you hand an agent a page, a tab or a whole task, with MCP tools and a command bar. Pages become to-do items you can finish.</li>
+      <li><b>Arc's furniture:</b> workspaces and split tabs, the parts of Arc people said they missed when it went into maintenance.</li>
+      <li><b>Mac Apple Silicon only,</b> macOS 15 or later. There is no Intel build and no Windows or Linux version.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="money">
+    <h2 id="money">What it costs</h2>
+    <p class="prose">The browser is free with 500 agent credits a month; $20 buys 2,000. The company says it intends to open-source the browser, which is a promise rather than a licence today. Closed source plus hosted agents is the same shape as every AI browser this year, and it means your pages leave the machine – the difference between Dew and, say, <a href="/browsers/zen-browser">Zen</a> is not philosophy, it is where the model runs.</p>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The part to think about</h2>
+    <ul class="prose">
+      <li><b>Nineteen days is not a track record.</b> Nobody has lived with Dew for a month. The interesting claims – dual engines, agent reliability – are exactly the ones that need months of use to test.</li>
+      <li><b>Two engines is two attack surfaces</b> and two memory budgets. It is a real technical achievement and it makes the app heavier than a single-engine browser.</li>
+      <li><b>Arc users are the target, and Arc's deadline is the deadline.</b> If you are moving because the 22nd is coming, picking a browser that launched this month means you are adopting before the product settles.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/dew">Dew now has an entry</a> with scores marked as estimates: privacy 2 because agent work goes to vendor-hosted models in a closed-source app, experience 3 for a polished but three-day-old product, minimalism 2 because the agent is the interface. If you want the Arc feel with a longer record, <a href="/browsers/zen-browser">Zen</a>, <a href="/browsers/dia">Dia</a> and <a href="/browsers/crest">Crest</a> are the alternatives we can vouch for – and our <a href="/news/arc-shutdown-december-22">Arc shutdown guide</a> is still the place to start if you have data to export.</p>
+  </section>
+</NewsArticle>

@@ -342,7 +342,7 @@
     ],
     "status": "active",
     "openSource": false,
-    "description": "AI browser from Genspark with an in-browser agent and built-in AI chat.",
+    "description": "AI browser from Genspark: Autopilot agent, on-device models and an MCP store, with Chrome extensions.",
     "tags": [
       "ai",
       "chrome-extensions"
@@ -351,7 +351,8 @@
     "repo": null,
     "logo": null,
     "sources": [
-      "https://www.genspark.ai"
+      "https://www.genspark.ai/browser",
+      "https://www.nohackspod.com/blog/agentic-browser-landscape-2026"
     ]
   },
   {

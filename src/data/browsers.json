@@ -738,6 +738,39 @@
     }
   },
   {
+    "id": "dew",
+    "name": "Dew",
+    "engine": "blink",
+    "basedOn": "Chromium + WebKit",
+    "os": [
+      "macos"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Mac-only Arc successor from SigmaOS's former CEO: Chromium and WebKit in one window, agent workspaces and MCP tools.",
+    "tags": [
+      "workspaces",
+      "split-view",
+      "ai"
+    ],
+    "website": "https://www.dewbrowser.com/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://www.dewbrowser.com/",
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+      "https://explainx.ai/blog/dew-browser-arc-alternative-mcp-agents-december-2026"
+    ],
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2,
+      "lowConfidence": true
+    }
+  },
+  {
     "id": "dia",
     "name": "Dia",
     "engine": "blink",
@@ -1292,6 +1325,39 @@
     }
   },
   {
+    "id": "genspark-browser",
+    "name": "Genspark Browser",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "windows",
+      "macos"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "AI browser from Genspark: Autopilot agent, on-device models and an MCP store, with Chrome extensions.",
+    "tags": [
+      "chrome-extensions",
+      "ai"
+    ],
+    "website": "https://www.genspark.ai/browser",
+    "repo": null,
+    "logo": "https://www.genspark.ai/favicon.ico",
+    "sources": [
+      "https://www.genspark.ai/browser",
+      "https://www.nohackspod.com/blog/agentic-browser-landscape-2026",
+      "https://www.genspark.ai/blog/genspark-ai-browser-and-on-device-free-ai",
+      "https://www.genspark.ai/blog/genspark-ai-browser"
+    ],
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    }
+  },
+  {
     "id": "glide-browser",
     "name": "Glide",
     "engine": "gecko",
@@ -1468,6 +1534,40 @@
       "customisation": 3,
       "lightness": 3,
       "minimalism": 5
+    }
+  },
+  {
+    "id": "horse",
+    "name": "Horse",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Paid indie browser that replaces tabs with vertical Trails, so every page stays under the one you opened it from.",
+    "tags": [
+      "workspaces",
+      "vertical-tabs",
+      "power-user",
+      "minimal"
+    ],
+    "website": "https://browser.horse/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://browser.horse/",
+      "https://browser.horse/changelog",
+      "https://www.producthunt.com/products/horse"
+    ],
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 4
     }
   },
   {
@@ -1939,6 +2039,40 @@
     }
   },
   {
+    "id": "nyxt",
+    "name": "Nyxt",
+    "engine": "webkit",
+    "basedOn": "WebKitGTK",
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Keyboard-driven, programmable browser in Common Lisp: command palette, Emacs-style extensibility, WebKitGTK by default or Chromium through CEF.",
+    "tags": [
+      "keyboard-driven",
+      "power-user",
+      "customizable",
+      "developer"
+    ],
+    "website": "https://nyxt.atlas.engineer/",
+    "repo": "https://github.com/atlas-engineer/nyxt",
+    "logo": null,
+    "sources": [
+      "https://nyxt.atlas.engineer/",
+      "https://nyxt-browser.com/article/release-5.0.0.org",
+      "https://nyxt-browser.com/article/release-5.1.0.org"
+    ],
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 5,
+      "lightness": 3,
+      "minimalism": 5
+    }
+  },
+  {
     "id": "opera",
     "name": "Opera",
     "engine": "blink",
@@ -2170,7 +2304,6 @@
     "engine": "blink",
     "basedOn": "Chromium",
     "os": [
-      "windows",
       "macos"
     ],
     "status": "active",
@@ -2638,6 +2771,40 @@
     }
   },
   {
+    "id": "tabbit",
+    "name": "Tabbit",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "macos",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Chromium AI browser from Meituan's GN06 team: agent mode, multi-model chat, a skills library and Chrome extensions.",
+    "tags": [
+      "chrome-extensions",
+      "workspaces",
+      "ai"
+    ],
+    "website": "https://www.tabbit.ai/",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://www.tabbit.ai/",
+      "https://go.tabbit.ai/browser-download",
+      "https://www.reviewstown.com/software/tabbit-ai-browser-review/"
+    ],
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 2,
+      "lowConfidence": true
+    }
+  },
+  {
     "id": "thorium",
     "name": "Thorium",
     "engine": "blink",
@@ -2856,6 +3023,42 @@
       "customisation": 5,
       "lightness": 2,
       "minimalism": 1
+    }
+  },
+  {
+    "id": "vox",
+    "name": "Vox",
+    "engine": "other",
+    "basedOn": "Ladybird (ported to V)",
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Alpha browser with its own engine: a Ladybird codebase rewritten in V, with V8 for JavaScript and a uBlock-based ad blocker.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "lightweight",
+      "minimal"
+    ],
+    "website": "https://vox-browser.org/",
+    "repo": "https://github.com/vox-browser/vox",
+    "logo": null,
+    "sources": [
+      "https://vox-browser.org/",
+      "https://github.com/vox-browser/vox",
+      "https://github.com/vox-browser/vox/releases"
+    ],
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 2,
+      "lightness": 4,
+      "minimalism": 4,
+      "lowConfidence": true
     }
   },
   {

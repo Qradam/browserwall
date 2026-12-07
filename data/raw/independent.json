@@ -626,12 +626,11 @@
     "basedOn": "WebKitGTK",
     "os": [
       "linux",
-      "macos",
-      "windows"
+      "macos"
     ],
     "status": "active",
     "openSource": true,
-    "description": "Keyboard-driven, programmable 'hacker's browser' written in Common Lisp using WebKitGTK; Emacs-like extensibility.",
+    "description": "Keyboard-driven, programmable browser in Common Lisp: command palette, Emacs-style extensibility, WebKitGTK by default or Chromium through CEF.",
     "tags": [
       "keyboard-driven",
       "power-user",
@@ -642,7 +641,9 @@
     "repo": "https://github.com/atlas-engineer/nyxt",
     "logo": null,
     "sources": [
-      "https://github.com/atlas-engineer/nyxt"
+      "https://nyxt.atlas.engineer/",
+      "https://nyxt-browser.com/article/release-5.0.0.org",
+      "https://nyxt-browser.com/article/release-5.1.0.org"
     ]
   },
   {

@@ -687,5 +687,53 @@
       "https://surf.suckless.org/",
       "https://www.linuxlinks.com/surf-simple-webkit-web-browser/"
     ]
+  },
+  "dew": {
+    "why": "Days old and Mac-only, so experience is an estimate rather than a track record. Privacy 2: the agents send page content to vendor-hosted models, the app is closed source, and after 500 free credits a month it is $20 for 2,000. Customisation 2, since workspaces and split tabs are fixed layouts rather than a shell you reshape. Lightness 3 and minimalism 2: the app carries both a Chromium and a WebKit runtime, and the agent is part of the default UI instead of an add-on. Revisit once a Windows or Linux build ships and the code is opened.",
+    "sources": [
+      "https://www.dewbrowser.com/",
+      "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+      "https://explainx.ai/blog/dew-browser-arc-alternative-mcp-agents-december-2026"
+    ]
+  },
+  "genspark-browser": {
+    "why": "AI-first by design: Autopilot and the chat panel sit in the default UI, so minimalism is 2, and privacy is 2 because page content goes to Genspark's models, with on-device models covering only part of it. Experience 3: Chromium renders everything and Chrome extensions install, but reviews describe agent runs that still need supervision. Customisation 2 and lightness 3. Worth knowing it is one surface of a wider AI-workspace company rather than a browser-first product, which is why the browser gets updated in step with the workspace rather than on its own cadence.",
+    "sources": [
+      "https://www.genspark.ai/browser",
+      "https://www.nohackspod.com/blog/agentic-browser-landscape-2026",
+      "https://www.layer3labs.io/guides/genspark-ai-review"
+    ]
+  },
+  "horse": {
+    "why": "Paid at $70 a year and built by a very small team, but stable at v3.x with roughly 3,000 users, so 3 for experience rather than an early-access cap. Privacy 3: closed source and unaudited, with no advertising business either way — unverifiable rather than hostile. Trails are a different interaction model, not a customisable one, hence customisation 2. It moved to Chromium 156 in v3.3.9, so security patches depend on the developer keeping up with upstream. Lightness 3, minimalism 4: the Trail sidebar is essentially the whole interface.",
+    "sources": [
+      "https://browser.horse/",
+      "https://browser.horse/changelog",
+      "https://www.producthunt.com/products/horse"
+    ]
+  },
+  "nyxt": {
+    "why": "Privacy 4: no telemetry, BSD-3, configuration lives on your disk, and rendering comes from WebKitGTK (or CEF since 5.x) with no vendor service in the path. Experience 3, not higher: 5.x is stable and actively released, but it is macOS and Linux only and keyboard-first, so anyone who wants a mouse and a tab strip should look elsewhere. Customisation 5: commands, keybindings and buffers are all scriptable in Common Lisp, which is the point of the browser. Lightness 3, since WebKitGTK and Chromium are both heavy engines. Minimalism 5: no toolbars, no account, no upsell. Nyxt 5.0.0 (November 15, 2026) and 5.1.0 (November 23) added the CEF renderer and panel buffers.",
+    "sources": [
+      "https://nyxt-browser.com/article/release-5.0.0.org",
+      "https://nyxt-browser.com/article/release-5.1.0.org",
+      "https://www.getfoss.org/releases/nyxt/"
+    ]
+  },
+  "tabbit": {
+    "why": "The features are real — agent mode, a skills library, several frontier models and Chrome extensions — but everything verifiable is vendor material, so treat these as estimates. Privacy 2: closed source, page context and agent memory go to hosted models, and it comes from Meituan's GN06 team. Experience 3 for Chromium rendering plus extensions, customisation 2, and lightness 2 with low confidence, since parallel multi-agent runs are the selling point and the cost. Minimalism 2: the agent is the product rather than a sidebar you can switch off.",
+    "sources": [
+      "https://www.tabbit.ai/",
+      "https://go.tabbit.ai/browser-download",
+      "https://www.reviewstown.com/software/tabbit-ai-browser-review/"
+    ]
+  },
+  "vox": {
+    "why": "Alpha, mostly one developer, and a licence GitHub reports as unclassified rather than a standard open-source one, so experience is 2 and every score here is an estimate. The engine is a Ladybird 2026.03 codebase translated to V with V8 for JavaScript: an independent engine in practice, but it inherits Ladybird's missing security hardening and there is no sandbox story yet. Lightness 4 rests on the project's own benchmarks (4x less RAM than Firefox), which we could not reproduce. Privacy 3: open source with no ad business, unaudited. Minimalism 4: small UI, a uBlock-based blocker and cookie-warning blocking built in.",
+    "sources": [
+      "https://vox-browser.org/",
+      "https://github.com/vox-browser/vox",
+      "https://github.com/vox-browser/vox/releases"
+    ]
   }
 }

@@ -1,0 +1,43 @@
+---
+// News: Chrome 158's December security update and Chrome 159 (December 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Stable Channel Update for Desktop, December 1, 2026 – Chrome Releases", href: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html" },
+  { name: "21 critical vulnerabilities in the latest Chrome update – Malwarebytes", href: "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update" },
+  { name: "Chrome 158.0.8127.107 fixes 229 security bugs, 21 of them critical – JMTechPower", href: "https://www.jmtechpower.com/article/225" },
+  { name: "Google Chrome support window and release history – endoflife.date", href: "https://endoflife.date/chrome" },
+];
+---
+<NewsArticle slug="chrome-159-two-week-releases" titles={["Chrome 159 lands December 8 after a 229-fix update", "Chrome 159 and the two-week release rhythm"]} sources={sources}>
+  <p class="lede">Chrome 158 got a security update on December 1 with 229 fixes, 21 of them rated critical. Chrome 159 followed on December 8, and Chrome 160 is expected on January 5. That pace is the story: since September 2026, Chrome ships a new major version every two weeks instead of every four.</p>
+
+  <section aria-labelledby="dates">
+    <h2 id="dates">What shipped, in order</h2>
+    <ul class="prose">
+      <li><b>December 1:</b> Chrome 158.0.8127.107 on the desktop stable channel, with 229 security fixes listed in Google's release notice. Twenty-one of those are critical, which is a large batch even by Chrome's standards.</li>
+      <li><b>December 2:</b> Chrome 159 reached the Early Stable channel as 159.0.8154.58/59, giving enterprises and extension developers a short window before general rollout.</li>
+      <li><b>December 8:</b> Chrome 159 on stable for Windows, macOS, Linux, ChromeOS and Android. Chrome 160 is slated for January 5, 2027.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why one update carries 229 fixes</h2>
+    <p class="prose">Chrome moved to a two-week major release cadence in September 2026, halving the gap between milestones. Two things follow. Fixes that would once have waited for the next four-week train now land sooner, and each individual release carries less new code, so a version bump tells you less about what changed. The 229-fix number is a patch batch, not a feature release: most of it is internal hardening, memory-safety work and fuzzing finds.</p>
+    <p class="prose">It also means "the latest Chrome" is now a moving target for everyone downstream. Opera 141 shipped on Chromium 158 on December 3 and Opera 142 was already on Chromium 159 by December 7. Vivaldi sits on Chromium 156 Extended Stable on purpose, trading freshness for fewer surprise changes. Independent Chromium builds – Helium, Thorium, Ungoogled Chromium, Supermium – inherit the fixes eventually, and the delay is the security cost of using them.</p>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The part to think about</h2>
+    <ul class="prose">
+      <li><b>Restart, or stay exposed.</b> A 21-critical batch only helps once the browser restarts. Chrome downloads updates in the background and applies them on relaunch, so a laptop that never closes stays on the old build.</li>
+      <li><b>Two weeks is short for testing.</b> Extension developers and enterprise admins get an Early Stable window measured in days. If you pin versions for compatibility, the pinning gets harder, not easier.</li>
+      <li><b>Numbers are not a ranking.</b> A browser with a small patch list is not safer than Chrome; it may be shipping fewer disclosed fixes, or not disclosing at all.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Nothing here changes our <a href="/browsers/google-chrome">Chrome entry</a>: releases are maintenance, not features. Its scores still reflect the parts that do not change with a version bump – Gemini in the default UI, which is why minimalism is 2, and the advertising business model, which holds privacy at 2. If you want the same engine with fewer of those defaults, <a href="/compare/brave-vs-google-chrome">Chrome vs Brave</a> or <a href="/browsers/helium">Helium</a> is the shorter conversation.</p>
+  </section>
+</NewsArticle>

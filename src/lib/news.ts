@@ -18,6 +18,18 @@ export interface NewsPost {
 export const NEWS_KINDS: Record<NewsKind, string> = { release: "Release", industry: "Industry", site: "Site update" };
 
 export const NEWS: NewsPost[] = [
+  { slug: "chrome-159-two-week-releases", kind: "release", date: "2026-12-07", browsers: ["google-chrome", "chrome-canary", "helium", "opera"],
+    title: "Chrome 159 arrives after a 229-fix update, and two-week releases are now the norm",
+    short: "Chrome 159 and the two-week rhythm",
+    description: "Chrome 158 took 229 security fixes on December 1, 21 of them critical. Chrome 159 followed on December 8 and 160 is due January 5, because Chrome has shipped majors every two weeks since September 2026. What the faster cadence means for forks." },
+  { slug: "brave-sues-google-browser-competition-dma", kind: "industry", date: "2026-12-07", browsers: ["brave", "google-chrome", "safari", "firefox"],
+    title: "Brave sues Google over default search, as Brussels names browsers a DMA priority",
+    short: "Brave v. Google, and the EU's browser priority",
+    description: "Brave filed a US antitrust complaint over the default search deals a judge already condemned. Days earlier the European Commission told Open Web Advocacy that browser competition is a Digital Markets Act priority. Both are promises of enforcement, not enforcement." },
+  { slug: "dew-browser-launch", kind: "release", date: "2026-12-06", browsers: ["dew", "arc", "zen-browser", "dia"],
+    title: "Dew launches as an Arc alternative, nineteen days before Arc stops working",
+    short: "Dew: the Arc successor, Mac only",
+    description: "Dew launched on December 3, 2026 from SigmaOS's former CEO: WebKit and Chromium in one app, agents with MCP tools, workspaces and split tabs. It is Mac Apple Silicon only, closed source, 500 free agent credits a month, and three days old." },
   { slug: "nsa-encryption-warning-browsers", kind: "industry", date: "2026-12-04", browsers: ["firefox", "google-chrome", "safari"],
     title: "The NSA wants faster encryption upgrades, and AI research is why",
     short: "NSA urges faster encryption upgrades",
@@ -42,7 +54,7 @@ export const NEWS: NewsPost[] = [
     title: "Firefox 161: the Nova redesign is here to stay, Proton comes back as a colour theme",
     short: "Firefox 161: Nova can't be turned off",
     description: "Firefox 161 (November 24, 2026) adds a Proton colour theme, per-site VPN rules and a fire button, while Mozilla locks the switch that turned the Nova redesign off. What changed, and the Firefox forks like Floorp and Waterfox that still offer the old look." },
-  { slug: "arc-shutdown-december-22", kind: "industry", date: "2026-11-26", browsers: ["arc", "dia", "zen-browser"],
+  { slug: "arc-shutdown-december-22", kind: "industry", date: "2026-11-26", browsers: ["arc", "dia", "zen-browser", "dew"],
     title: "Arc stops working on December 22: what to do before it's gone",
     short: "Arc shuts down December 22",
     description: "The Browser Company shuts Arc down on December 22, 2026. Mobile sync already ended on November 23. How to export your data, and which browsers replace Arc best." },

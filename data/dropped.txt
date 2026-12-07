@@ -42,7 +42,6 @@ firefox-os2
 flock
 flow-browser
 galeon
-genspark-browser
 ghost-browser
 ghostery-dawn
 google-disco
@@ -83,7 +82,6 @@ netscape-navigator-9
 netsurf
 new-moon
 nook
-nyxt
 odyssey-web-browser
 omniweb
 opera-crypto-browser

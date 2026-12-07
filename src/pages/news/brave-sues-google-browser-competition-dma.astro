@@ -1,0 +1,40 @@
+---
+// News: Brave's US antitrust complaint against Google and the EU's DMA priority for browsers (December 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Google faces US antitrust claims from rival search engine – MLex", href: "https://www.mlex.com/mlex/antitrust/articles/2563285" },
+  { name: "Brave says Google stifled its search market growth – Law360", href: "https://www.law360.com/competition/articles/2563309" },
+  { name: "Brave sues Google over the default deals a judge already condemned – PPC Land", href: "https://ppc.land/brave-sues-google-over-the-default-deals-a-judge-already-condemned/" },
+  { name: "Commission responds, declares browser competition a DMA priority – Open Web Advocacy", href: "https://open-web-advocacy.org/blog/commission-responds-declares-browser-competition-a-dma-priority/" },
+  { name: "The Commission calls browser competition a DMA priority. Now it has to enforce it – Product Watch", href: "https://productwatch.io/stories/the-commission-calls-browser-competition-a-dma-priority-now-it-has-to-enforce-it" },
+];
+---
+<NewsArticle slug="brave-sues-google-browser-competition-dma" titles={["Brave sues Google as Brussels names browsers a DMA priority", "Brave v. Google, and the EU's browser priority"]} sources={sources}>
+  <p class="lede">Two competition stories landed within days of each other. Brave Software filed a US antitrust complaint against Google over the default search deals that keep rivals out of the market. And in Brussels, the European Commission told Open Web Advocacy that browser competition is now a Digital Markets Act priority. Neither changes what you can install today; both decide what the next two years look like.</p>
+
+  <section aria-labelledby="suit">
+    <h2 id="suit">What Brave is claiming</h2>
+    <ul class="prose">
+      <li><b>The filing:</b> a US antitrust complaint accusing Google of locking Brave out of the general search market, filed in early December and reported on December 6 and 7.</li>
+      <li><b>The hinge:</b> Brave's case leans on the court finding that Google's default search deals were anticompetitive – the ruling Google is appealing. An appeal does not freeze the underlying findings, and a government antitrust judgment carries weight in follow-on private suits.</li>
+      <li><b>What Brave wants:</b> the deals unwound, rather than damages for a few lost users. That is the only remedy that touches the mechanism: a browser that ships without a Google default has to win users on merit.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="dma">
+    <h2 id="dma">Brussels moves browsers up the list</h2>
+    <p class="prose">In late November the Commission put its position on the record: browser competition is a priority under the Digital Markets Act. It came as a direct response to an open letter from Open Web Advocacy and a coalition of publishers and developers, and it follows months of argument that Apple's EU changes to iPhone browser rules were cosmetic. Every browser on iOS still runs on WebKit, and Mozilla, Google and 55,000 EU businesses have said the process for switching engines is unworkable in practice – a subject we covered in <a href="/news/ios-browser-engines-eu">our earlier post on iPhone browser engines</a>.</p>
+    <p class="prose">A priority is not an enforcement action. The Commission has named the problem and given itself the hook to act; whether it opens a case, and whether that case lands before the current DMA cycle closes, is the part that matters.</p>
+  </section>
+
+  <section aria-labelledby="awkward">
+    <h2 id="awkward">The awkward part</h2>
+    <p class="prose">Brave is also a defendant. On November 2, the New York Times and three other newspaper groups sued Brave in Manhattan over its AI answers, its Search API and its ad blocking. So the company arguing that Google's defaults foreclose competition is simultaneously being accused of foreclosing publishers' revenue. Both can be true, and readers should hold both: a browser can be the underdog against Google's distribution and still be the aggressor against the people whose pages it answers from.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">No score moves for a lawsuit. <a href="/browsers/brave">Brave</a> keeps privacy 4 for its defaults and minimalism 1 for everything it bundles; <a href="/browsers/google-chrome">Chrome</a> keeps privacy 2. What the case decides is whether "default search" stays a paid slot or becomes a chooser, which is the difference between a browser market and a distribution market. If you are sorting out which side of that you are on, <a href="/compare/brave-vs-google-chrome">Brave vs Chrome</a> is where we put the two side by side.</p>
+  </section>
+</NewsArticle>
