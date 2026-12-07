@@ -18,6 +18,10 @@ export interface NewsPost {
 export const NEWS_KINDS: Record<NewsKind, string> = { release: "Release", industry: "Industry", site: "Site update" };
 
 export const NEWS: NewsPost[] = [
+  { slug: "browserwall-mobile-launch", kind: "site", date: "2026-12-07", browsers: [],
+    title: "browserwall mobile is live: 42 phone browsers, scored and mapped to their stores",
+    short: "browserwall mobile is live",
+    description: "A second wall for phones: 42 browsers for iOS, Android and Linux phones, scored on the same five axes as the desktop wall, with the App Store, Play, F-Droid, OpenStore and package-manager routes each one actually has." },
   { slug: "chrome-159-two-week-releases", kind: "release", date: "2026-12-07", browsers: ["google-chrome", "chrome-canary", "helium", "opera"],
     title: "Chrome 159 arrives after a 229-fix update, and two-week releases are now the norm",
     short: "Chrome 159 and the two-week rhythm",

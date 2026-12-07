@@ -1,0 +1,141 @@
+---
+// Shared template for /android, /ios and /linux on mobile.browserwall.org.
+import "../../styles/content.css";
+import Mobile from "../../layouts/Mobile.astro";
+import Icon from "../../components/Icon.astro";
+import MobileCard from "../../components/MobileCard.astro";
+import { AXES } from "../../data/browsers";
+import { mobileBrowsers, PLATFORMS, STORES, STORE_ORDER, engineSummary, initials, storesOf, type Platform } from "../../data/mobile";
+import { mTitle, mlink, mobileCategories, fillYear, rankMobile, breadcrumbLd, faqLd, itemListLd, UPDATED } from "../../lib/mobile";
+
+interface Props { platform: Platform }
+const { platform } = Astro.props;
+const p = PLATFORMS[platform];
+const path = `/${platform === "linux" ? "linux" : platform}`;
+const category = mobileCategories.find((c) => c.platforms?.[0] === platform)!;
+const ranked = rankMobile(category);
+const top = ranked.slice(0, 6);
+const all = mobileBrowsers.filter((b) => b.platforms.includes(platform));
+const stores = STORE_ORDER.filter((s) => STORES[s].platform === platform && mobileBrowsers.some((b) => storesOf(b).includes(s)));
+
+const COPY: Record<Platform, { h1: string; title: string; description: string; intro: string; extra: string[]; faq: { q: string; a: string }[] }> = {
+  android: {
+    h1: "Browsers for Android",
+    title: mTitle("Best Android browsers: privacy, extensions, F-Droid", "Best Android browsers"),
+    description: "Every Android browser we track, ranked, with the stores you can install each one from: Google Play, F-Droid, IzzyOnDroid, Galaxy Store and direct APKs.",
+    intro: "Android is the only phone platform where browsers can bring their own engine. Firefox ships Gecko, Cromite and Ironfox are hardened Chromium builds, and F-Droid distributes them without Google's services.",
+    extra: ["Chrome, Brave, Edge and Opera on Android all share Chromium's Blink engine, so they render sites nearly identically. The real differences are tracking protection, sync, tab handling and how much they bundle.",
+      "Extension support is nearly extinct on Android: only Firefox-based browsers can install add-ons, and a few Chromium forks load Chrome extensions with mixed results.",
+      "If you want no Google services at all, install the F-Droid client, then a hardened browser from it. Check the project's release page for security updates before trusting it with accounts."],
+    faq: [
+      { q: "What is the best browser for Android?", a: `Our Android ranking puts ${ranked.slice(0, 3).map((b) => b.name).join(", ")} on top, balancing privacy against everyday polish.` },
+      { q: "Can I change the default browser on Android?", a: "Yes. Android lets any installed browser be the system default, and most OEM skins ask on first launch. Long-press the app icon or open Settings → Apps → Default apps." },
+      { q: "Which Android browsers support extensions?", a: "Firefox for Android and its forks (Fennec F-Droid, Ironfox, Iceraven) support add-ons. A few Chromium forks such as Lemur and Mises load Chrome extensions, but many fail on a phone screen." },
+    ],
+  },
+  ios: {
+    h1: "Browsers for iPhone and iPad",
+    title: mTitle("Best iPhone browsers: privacy, ad blocking, sync", "Best browsers for iPhone"),
+    description: "Every iOS browser runs on Apple's WebKit. This ranking compares what actually differs: privacy defaults, content blockers, interface and desktop sync.",
+    intro: "Apple requires every browser in the App Store to use WebKit, the engine behind Safari. Chrome, Firefox, Edge and Brave on iPhone are their own interfaces over Apple's renderer, so pick on privacy, blockers and sync, not speed.",
+    extra: ["Because the engine is fixed, the biggest privacy wins on iOS come from content blockers and from turning off the advertising identifier. Safari, Brave, Firefox Focus and DuckDuckGo all block trackers; how much they block differs.",
+      "Browsers that sync with a desktop browser are the ones you'll keep: Safari with a Mac, Chrome with Chrome, Firefox with Firefox, Edge with Edge. Sync on iOS rides iCloud or the browser's own account.",
+      "Under the EU's Digital Markets Act Apple must allow alternative browser engines, but as of {year} hardly any app outside Safari's WebKit uses that option, and it does not apply outside the EU."],
+    faq: [
+      { q: "What is the best browser for iPhone?", a: `Our iOS ranking puts ${ranked.slice(0, 3).map((b) => b.name).join(", ")} first, weighing privacy defaults and interface above rendering, since every app uses WebKit.` },
+      { q: "Can I get Firefox or Chrome with its own engine on iPhone?", a: "Not outside the EU's alternative-engine rules, and almost no mainstream app uses them yet. Firefox and Chrome on iOS are WebKit apps with their own sync and interface." },
+      { q: "Do iOS browsers support extensions?", a: "Only through Safari's extension system: App Store extensions can work in browsers that support them. That is a different, smaller catalogue than desktop Chrome or Firefox add-ons." },
+    ],
+  },
+  linux: {
+    h1: "Browsers for Linux phones",
+    title: mTitle("Browsers for Linux phones: Librem 5, PinePhone, Sailfish", "Browsers for Linux phones"),
+    description: "Browsers that work on mobile Linux: PureOS, postmarketOS, Ubuntu Touch, Sailfish OS and Debian/Mobian, with the store each one ships from.",
+    intro: "Linux phones run desktop browsers on a small touchscreen. Firefox and Epiphany come from the distribution, Angelfish and Morph are touch-first browsers over QtWebEngine, and Sailfish has its own browser.",
+    extra: ["Most of these browsers identify as desktop browsers, so sites serve the desktop layout. Setting a mobile user agent helps, but some sites still assume a mouse.",
+      "The Librem 5 and PinePhone have little RAM. QtWebEngine and Gecko both fit in 2–3 GB, but fewer tabs survive than on Android.",
+      "Stores matter more here than on Android: PureOS Store, postmarketOS's apk repositories, Ubuntu Touch's OpenStore, Sailfish's Jolla Store and OpenRepos all carry different builds. Flatpak works on most of them but costs disk space."],
+    faq: [
+      { q: "What browser works best on a Linux phone?", a: `Our Linux phone ranking favours ${ranked.slice(0, 3).map((b) => b.name).join(", ")}, judged on touch usability and how easily the distribution ships updates.` },
+      { q: "Do Linux phones support Android apps or browsers?", a: "Some ports run Waydroid, which boots a full Android system in a container, so Android browsers can work there. It needs kernel support and significant memory, and it is not part of any default install." },
+      { q: "Where do I install browsers on Ubuntu Touch or Sailfish?", a: "Ubuntu Touch uses the OpenStore, Sailfish uses the Jolla Store plus the community OpenRepos. postmarketOS and Mobian use apk and apt respectively, and most also support Flatpak." },
+    ],
+  },
+};
+
+const copy = COPY[platform];
+const crumbs = [{ name: copy.h1, path }];
+const faq = copy.faq.map((f) => ({ q: f.q, a: fillYear(f.a) }));
+const jsonLd = [itemListLd(copy.h1, ranked.length ? ranked : all, path), breadcrumbLd(crumbs), faqLd(faq)];
+const related = mobileCategories.filter((c) => c.slug !== category.slug).slice(0, 6);
+---
+<Mobile title={copy.title} description={copy.description} jsonLd={jsonLd} active={path}>
+  <article class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href={mlink("/")}>Wall</a></li>
+      <li><span aria-current="page">{copy.h1}</span></li>
+    </ol></nav>
+    <p class="kicker">Platform guide</p>
+    <h1>{copy.h1}</h1>
+    <p class="lede">{copy.intro}</p>
+    <p class="updated">{all.length} browsers tracked · updated {UPDATED}</p>
+
+    <section aria-labelledby="picks">
+      <h2 id="picks">Top picks</h2>
+      <ol class="ranked">
+        {top.map((b, i) => (
+          <li>
+            <span class="rk" aria-hidden="true">{i + 1}</span>
+            <div class="rk-logo" aria-hidden="true">{b.logo ? <img src={b.logo} alt="" width="48" height="48" loading="lazy" /> : <span class="mono">{initials(b.name)}</span>}</div>
+            <div class="rk-body">
+              <h3><a href={mlink(`/browsers/${b.id}`)}>{b.name}</a></h3>
+              <p class="rk-meta">{engineSummary(b)} · {b.openSource ? "open source" : "closed source"}</p>
+              <p class="rk-desc">{b.description}</p>
+              <p class="rk-line"><b>Why:</b> {AXES.filter((ax) => category.weights[ax.key]).map((ax) => `${ax.label.toLowerCase()} ${b.scores[ax.key]}/5`).join(", ")}</p>
+              {storesOf(b).length > 0 && <p class="rk-dl">{storesOf(b).map((s) => <a href={b.stores[s]} target="_blank" rel="noopener noreferrer">{STORES[s].short}</a>)}</p>}
+            </div>
+            <div class="rk-scores"><span class="rk-privacy">privacy {b.scores.privacy}/5</span></div>
+          </li>
+        ))}
+      </ol>
+      <p class="mnote-line"><a href={mlink(`/best/${category.slug}`)}>The full {fillYear(category.title).replace(/^The /, "").toLowerCase()} →</a></p>
+    </section>
+
+    {copy.extra.map((t, i) => (
+      <section aria-label={`About ${p.short} browsing`}>
+        <h2>{["What actually differs", "Privacy on a small screen", "What to watch for"][i] ?? "Good to know"}</h2>
+        <p class="prose">{fillYear(t)}</p>
+      </section>
+    ))}
+
+    <section aria-labelledby="stores">
+      <h2 id="stores">Where to install</h2>
+      <ul class="linkgrid">{stores.map((s) => <li><a href={mlink(`/stores/${s}`)}><Icon name="Store01Icon" size={18} /><span>{STORES[s].label}<small>{STORES[s].install}</small></span></a></li>)}</ul>
+    </section>
+
+    <section aria-labelledby="all">
+      <h2 id="all">All {all.length} {p.short} browsers</h2>
+      <ul class="mgrid">{all.map((b) => <MobileCard b={b} />)}</ul>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">More mobile guides</h2>
+      <ul class="linkgrid">{related.map((c) => <li><a href={mlink(`/best/${c.slug}`)}><span>{c.short}<small>{fillYear(c.title)}</small></span><Icon name="ArrowRight01Icon" size={14} /></a></li>)}</ul>
+    </section>
+  </article>
+</Mobile>
+
+<style>
+  .mgrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  .rk-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rk-privacy { font: 500 11.5px var(--mono); color: var(--faint); }
+  .linkgrid a { justify-content: space-between; }
+  .mnote-line { margin: 10px 0 0; font-size: 13px; }
+  .mnote-line a { color: var(--muted); }
+
+</style>

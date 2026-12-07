@@ -101,6 +101,7 @@ const popularAlt = ALTERNATIVE_IDS.slice(0, 6).map((id) => byId.get(id)!);
         <a href={localizedHref("/quiz", lang)} aria-current={base.startsWith("/quiz") ? "page" : undefined}>{ui.nav.quiz} <span class="soon">{ui.nav.beta}</span></a>
         <a href={localizedHref("/news", lang)} aria-current={base.startsWith("/news") ? "page" : undefined}>{ui.nav.news}</a>
         <a href={localizedHref("/contact", lang)} class="nav-contact" aria-current={base.startsWith("/contact") ? "page" : undefined}>{ui.nav.contact}</a>
+        <a href="https://mobile.browserwall.org" class="nav-mobile" title="browserwall mobile: phone browsers, English">Mobile<span aria-hidden="true"> ↗</span></a>
         {isLocalized && (
           <select class="lang-switch" id="lang-switch" aria-label={ui.langLabel}>
             {LOCALES.map((l) => <option value={localePath(base, l)} selected={l === lang}>{LOCALE_META[l].short}</option>)}
@@ -139,6 +140,7 @@ const popularAlt = ALTERNATIVE_IDS.slice(0, 6).map((id) => byId.get(id)!);
           <a href={localizedHref("/contact", lang)}>{ui.footer.contact}</a>
           <a href="/privacy">{ui.footer.privacy}</a>
           <a href="/image-license">{ui.footer.imageLicense}</a>
+          <a href="https://mobile.browserwall.org">browserwall mobile</a>
           <a href="#" data-cookie-settings>{ui.footer.cookies}</a>
         </div>
       </nav>

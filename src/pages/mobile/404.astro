@@ -1,0 +1,13 @@
+---
+import "../../styles/content.css";
+import Mobile from "../../layouts/Mobile.astro";
+import { mlink } from "../../lib/mobile";
+---
+<Mobile title="Page not found – browserwall mobile" description="That page doesn't exist on browserwall mobile. The wall of phone browsers is one tap away." noindex>
+  <div class="doc">
+    <p class="kicker">404</p>
+    <h1>That page isn't here</h1>
+    <p class="lede">The link may be old, or the browser may have left its store. The wall of phone browsers is still one tap away.</p>
+    <p><a class="raised-btn dark" href={mlink("/")}>Back to the wall</a></p>
+  </div>
+</Mobile>

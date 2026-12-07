@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { browsers, byId } from "../data/browsers";
 import { CATEGORIES, GUIDES, ALTERNATIVE_IDS, COMPARISONS, abs, fillYear, categoryResults, UPDATED } from "../lib/seo";
 import { NEWS } from "../lib/news";
+import { mobileBrowsers } from "../data/mobile";
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => abs(site, p);
@@ -24,6 +25,10 @@ Key facts:
 - [Browser quiz](${u("/quiz")}): five steps – OS, extension store (Chrome Web Store or Firefox add-ons), importance sliders, nice-to-have / must-have features (vertical tabs, workspaces, Vim keys, built-in ad blocker, VPN, Tor, AI assistant, AI agent), and dealbreakers. Returns a ranked shortlist with reasons.
 - [Browser wall](${u("/wall")}): all browsers, filterable by OS, engine and feature.
 - [Tier list maker](${u("/tiers")}): drag browsers into S–D tiers, filter by family (Chromium, Firefox, WebKit, own engine, terminal), share or save as an image.
+
+## Mobile
+
+- [browserwall mobile](https://mobile.browserwall.org/): ${mobileBrowsers.length} phone browsers for iOS, Android and Linux phones, scored on the same five axes, with the app stores each one installs from and the iOS WebKit rule explained. Every mobile page also has a Markdown copy.
 
 ## Guides
 

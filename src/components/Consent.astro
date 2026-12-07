@@ -3,13 +3,13 @@
 import type { Locale } from "../i18n";
 import { UI } from "../i18n/ui";
 
-interface Props { lang?: Locale }
-const { lang = "en" } = Astro.props;
+interface Props { lang?: Locale; /** Where the privacy policy lives: the mobile section links to the desktop copy. */ privacyHref?: string }
+const { lang = "en", privacyHref = "/privacy" } = Astro.props;
 const c = UI[lang].consent;
 const GTM_ID = "GTM-NC48G35M";
 ---
 <div class="consent" id="consent" role="dialog" aria-label={c.aria} hidden>
-  <p>{c.text} <a href="/privacy">{c.privacy}</a></p>
+  <p>{c.text} <a href={privacyHref}>{c.privacy}</a></p>
   <div class="btns">
     <button type="button" data-choice="denied">{c.decline}</button>
     <button type="button" data-choice="granted" class="yes">{c.accept}</button>

@@ -1,0 +1,68 @@
+---
+import "../../../styles/content.css";
+import Mobile from "../../../layouts/Mobile.astro";
+import Icon from "../../../components/Icon.astro";
+import { mobileBrowsers, PLATFORMS, STORES, STORE_ORDER, storesOf, type Platform } from "../../../data/mobile";
+import { mTitle, mlink, breadcrumbLd, itemListLd, UPDATED } from "../../../lib/mobile";
+
+const byPlatform = (["android", "ios", "linux"] as Platform[]).map((p) => ({
+  p,
+  stores: STORE_ORDER.filter((s) => STORES[s].platform === p).map((s) => ({ s, n: mobileBrowsers.filter((b) => storesOf(b).includes(s)).length, names: mobileBrowsers.filter((b) => storesOf(b).includes(s)).slice(0, 3).map((b) => b.name) })),
+}));
+const total = STORE_ORDER.filter((s) => mobileBrowsers.some((b) => storesOf(b).includes(s))).length;
+const title = mTitle("App stores: where to install a phone browser", "Mobile browser app stores");
+const description = `Which store has which browser: Google Play, F-Droid, IzzyOnDroid, the App Store, Galaxy Store, OpenStore, PureOS and the Linux phone package managers. ${total} stores covered.`;
+const crumbs = [{ name: "Stores", path: "/stores" }];
+const faq = [
+  { q: "Do all Android browsers come from Google Play?", a: "No. F-Droid, IzzyOnDroid, the Galaxy Store, Amazon's Appstore, Huawei's AppGallery and the GrapheneOS repository all carry browsers, and many open-source projects publish signed APKs on GitHub instead." },
+  { q: "Where do Linux phones install browsers?", a: "From the distribution: PureOS Store on the Librem 5, apk on postmarketOS, apt on Mobian, the OpenStore on Ubuntu Touch, and the Jolla Store plus OpenRepos on Sailfish OS. Flatpak works on most of them." },
+  { q: "Is F-Droid safer than Google Play?", a: "F-Droid builds apps from source and signs its own builds, so there is no proprietary code in the APK. Google Play scans apps but allows closed source and trackers. The trade-off is update speed: F-Droid rebuilds can lag weeks behind a security fix." },
+];
+---
+<Mobile title={title} description={description} jsonLd={[breadcrumbLd(crumbs), itemListLd("Mobile browser stores", mobileBrowsers, "/stores")]} active="/stores">
+  <article class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Stores</span></li></ol></nav>
+    <p class="kicker">Install guide</p>
+    <h1>Where each phone browser comes from</h1>
+    <p class="lede">A browser is only an option if you can install it. This is the store map behind the wall: {total} stores and package managers, and what each one offers.</p>
+    <p class="updated">Updated {UPDATED}</p>
+
+    {byPlatform.map(({ p, stores }) => (
+      <section aria-labelledby={`platform-${p}`}>
+        <h2 id={`platform-${p}`}><Icon name={PLATFORMS[p].icon} size={17} /> {PLATFORMS[p].label}</h2>
+        <p class="prose">{PLATFORMS[p].note}</p>
+        <ul class="storecards">
+          {stores.map(({ s, n, names }) => (
+            <li>
+              <a href={mlink(`/stores/${s}`)}>
+                <span class="sc-head"><strong>{STORES[s].label}</strong><span class="sc-n">{n} {n === 1 ? "browser" : "browsers"}</span></span>
+                <span class="sc-blurb">{STORES[s].blurb}</span>
+                {names.length > 0 && <span class="sc-names">{names.join(" · ")}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+    <p class="mmore"><a href={mlink("/")}>← Back to the wall</a> · <a href={mlink("/best")}>Best mobile browsers</a></p>
+  </article>
+</Mobile>
+
+<style>
+  .doc h2 svg { vertical-align: -3px; margin-right: 6px; }
+  .storecards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; }
+  .storecards a { display: flex; flex-direction: column; gap: 5px; height: 100%; padding: 12px 14px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; }
+  .storecards a:hover { border-color: var(--accent); }
+  .sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sc-head strong { font-size: 14px; font-weight: 600; }
+  .sc-n { font: 500 10.5px var(--mono); color: var(--faint); white-space: nowrap; }
+  .sc-blurb { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .sc-names { color: var(--faint); font-size: 11.5px; }
+  .mmore { color: var(--muted); font-size: 13px; margin-top: 28px; }
+  .mmore a { color: var(--muted); }
+</style>

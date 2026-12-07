@@ -1,0 +1,88 @@
+---
+import "../../../styles/content.css";
+import Mobile from "../../../layouts/Mobile.astro";
+import Icon from "../../../components/Icon.astro";
+import { AXES } from "../../../data/browsers";
+import { PLATFORMS, STORES, engineSummary, initials, storesOf } from "../../../data/mobile";
+import { mTitle, mlink, mobileCategories, fillYear, rankMobile, breadcrumbLd, faqLd, itemListLd, UPDATED } from "../../../lib/mobile";
+
+export function getStaticPaths() {
+  return mobileCategories.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: (typeof mobileCategories)[number] };
+const results = rankMobile(c).slice(0, 10);
+const h1 = fillYear(c.title);
+const answer = c.answer?.(results);
+const faq = [
+  ...(c.faq ?? []).map((f) => ({ q: fillYear(f.q), a: f.a(results) })),
+  { q: "How is this list ranked?", a: `With the mobile wall's editorial scores, weighted for this question: ${c.how} Browsers that are discontinued, beta-only or without security updates are left out.` },
+];
+const crumbs = [{ name: "Best", path: "/best" }, { name: h1, path: `/best/${c.slug}` }];
+const short = h1.replace(/^The /, "").replace(/^./, (ch) => ch.toUpperCase());
+const title = mTitle(`${short} (ranked)`, short);
+const description = `${answer ?? fillYear(c.intro)} Top picks: ${results.slice(0, 3).map((b) => b.name).join(", ")}.`.slice(0, 300);
+const jsonLd = [itemListLd(h1, results, `/best/${c.slug}`), breadcrumbLd(crumbs), faqLd(faq)];
+const weights = Object.entries(c.weights).map(([axis, w]) => `${AXES.find((a) => a.key === axis)!.label} ${w}`).join(" · ");
+const related = mobileCategories.filter((x) => x.slug !== c.slug);
+---
+<Mobile title={title} description={description} jsonLd={jsonLd} active="/best">
+  <article class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href={mlink("/best")}>Best</a></li>
+      <li><span aria-current="page">{h1}</span></li>
+    </ol></nav>
+    <p class="kicker">Ranked guide</p>
+    <h1>{h1}</h1>
+    <p class="lede">{answer ?? fillYear(c.intro)}</p>
+    {answer && <p class="prose">{fillYear(c.intro)}</p>}
+    <p class="updated">Updated {UPDATED} · {results.length} picks · weighted by the mobile wall's scores</p>
+
+    <ol class="ranked">
+      {results.map((b, i) => (
+        <li>
+          <span class="rk" aria-hidden="true">{i + 1}</span>
+          <div class="rk-logo" aria-hidden="true">{b.logo ? <img src={b.logo} alt="" width="48" height="48" loading="lazy" decoding="async" /> : <span class="mono">{initials(b.name)}</span>}</div>
+          <div class="rk-body">
+            <h3><a href={mlink(`/browsers/${b.id}`)}>{b.name}</a></h3>
+            <p class="rk-meta">{engineSummary(b)} · {b.platforms.map((p) => PLATFORMS[p].short).join(", ")} · {b.openSource ? "open source" : "closed source"}</p>
+            <p class="rk-desc">{b.description}</p>
+            <p class="rk-line"><b>Why:</b> {AXES.filter((ax) => c.weights[ax.key]).sort((x, y) => (b.scores[y.key] * (c.weights[y.key] ?? 0)) - (b.scores[x.key] * (c.weights[x.key] ?? 0))).slice(0, 2).map((ax) => `${ax.label.toLowerCase()} ${b.scores[ax.key]}/5`).join(", ")}{b.price ? ` · ${b.price.note}` : ""}</p>
+            {storesOf(b).length > 0 && <p class="rk-dl">{storesOf(b).map((s) => <a href={b.stores[s]} target="_blank" rel="noopener noreferrer">{STORES[s].short}</a>)}</p>}
+          </div>
+          <div class="rk-scores">
+            <div class="mscores">{AXES.map((ax) => <p><span>{ax.label}</span><b>{b.scores[ax.key]}/5</b></p>)}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How we ranked</h2>
+      <p class="prose">{c.how} The five editorial 1–5 scores are combined with these weights: {weights}. Discontinued, beta-only and unmaintained browsers are left out, and every browser page links to the sources behind its scores.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">More mobile guides</h2>
+      <ul class="linkgrid">{related.map((x) => <li><a href={mlink(`/best/${x.slug}`)}><span>{x.short}<small>{fillYear(x.title)}</small></span><Icon name="ArrowRight01Icon" size={14} /></a></li>)}</ul>
+    </section>
+
+    <p class="mmore"><a href={mlink("/")}>← The full mobile wall</a> · <a href={mlink("/stores")}>Browse by app store</a></p>
+  </article>
+</Mobile>
+
+<style>
+  .rk-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rk-dl a { color: var(--muted); }
+  .mscores { display: flex; flex-direction: column; gap: 1px; font-size: 11.5px; }
+  .mscores p { display: flex; justify-content: space-between; gap: 8px; margin: 0; }
+  .mscores span { color: var(--faint); }
+  .mscores b { font-weight: 500; font-family: var(--mono); color: var(--muted); }
+  .linkgrid a { justify-content: space-between; }
+  .mmore { color: var(--muted); font-size: 13px; margin: 28px 0 0; }
+  .mmore a { color: var(--muted); }
+</style>

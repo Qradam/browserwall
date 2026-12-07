@@ -1,0 +1,43 @@
+---
+// News: browserwall mobile, the phone-browser wall on its own subdomain.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "browserwall mobile – the wall of phone browsers", href: "https://mobile.browserwall.org/" },
+  { name: "App Store Review Guidelines, 2.5.6: only WebKit-based browsers may be offered", href: "https://developer.apple.com/app-store/review/guidelines/" },
+  { name: "F-Droid, the free-software app catalogue", href: "https://f-droid.org" },
+  { name: "IronFox FAQ: what the Mull fork changed and why it ships its own repository", href: "https://ironfoxoss.org/docs/faq/" },
+  { name: "GrapheneOS usage guide: Vanadium and the OS app repository", href: "https://grapheneos.org/usage" },
+  { name: "Ubuntu Touch OpenStore", href: "https://open-store.io" },
+];
+---
+<NewsArticle slug="browserwall-mobile-launch" titles={["browserwall now has a mobile site", "browserwall mobile is live"]} sources={sources}>
+  <p class="lede">The desktop wall tracks 86 browsers. Phones needed their own: different engines, different stores, and on iPhone, no engine choice at all. browserwall mobile is now live at <a href="https://mobile.browserwall.org/">mobile.browserwall.org</a>, with 42 browsers scored on the same five axes as the desktop wall, plus the store each one installs from.</p>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why a separate wall</h2>
+    <p class="prose">A phone browser is not a desktop browser with a smaller window. On iOS, Apple's App Store rules require every browser to use WebKit, so Chrome, Firefox, Edge and Brave are interfaces over Apple's engine and the real differences are privacy defaults, content blockers, sync and the tab bar. On Android, browsers can ship Blink or Gecko and support add-ons, which makes extension support and update lag the questions that matter. Linux phones are a third case again: PureOS, postmarketOS, Ubuntu Touch, Sailfish and Mobian each deliver browsers through their own package managers.</p>
+  </section>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What's on it</h2>
+    <ul class="prose">
+      <li><b>42 browser entries</b> for iOS, Android and Linux phones, with the same 1–5 editorial scores for privacy, out-of-box experience, customisation, lightness and minimalism.</li>
+      <li><b>Store data:</b> App Store, Google Play, F-Droid and the projects' own F-Droid repositories, direct APKs, Galaxy Store, AppGallery, the GrapheneOS repository, OpenStore, the PureOS Store, apk on postmarketOS, Jolla Store and OpenRepos, Flathub and apt. Each entry links to the listing it actually has.</li>
+      <li><b>Facts that decide it:</b> which engine each platform gets, whether add-ons work, whether it syncs with a desktop browser, and whether it can be a daily driver at all.</li>
+      <li><b>Ten ranked lists</b>, including best Android browsers, best iPhone browsers, the most private, the best on F-Droid and browsers for Linux phones.</li>
+      <li><b>Same rules as the desktop wall:</b> discontinued and unmaintained projects are kept but marked, scores are editorial and never paid for, and every profile links to its sources.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="finding">
+    <h2 id="finding">What the scores say</h2>
+    <p class="prose">On Android, <a href="https://mobile.browserwall.org/browsers/waterfox-mobile">Waterfox</a> and <a href="https://mobile.browserwall.org/browsers/firefox-mobile">Firefox</a> lead our overall ranking because they keep Gecko's add-on support while shipping fewer default connections than a stock Chromium build. <a href="https://mobile.browserwall.org/browsers/safari-ios">Safari</a> still takes the top spot for iPhone: Intelligent Tracking Prevention, no advertising business and the tightest memory use of any browser there. <a href="https://mobile.browserwall.org/browsers/ironfox">IronFox</a>, the fork that continued Mull after DivestOS shut down in December 2024, is the highest-scoring browser on F-Droid, and <a href="https://mobile.browserwall.org/browsers/mull">Mull</a> and <a href="https://mobile.browserwall.org/browsers/bromite">Bromite</a> sit in the retired section with a warning instead of a recommendation.</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">What's next</h2>
+    <p class="prose">The mobile wall launches without the quiz, the comparison tool, news and the Russian, French, Portuguese and Czech translations the desktop site has. Those come in that order, and the quiz will ask different questions: platform first, then whether add-ons matter, then how much data and battery you want to spend. The same Worker also serves the desktop site, so pages on both hosts answer <code>Accept: text/markdown</code> with a plain-text copy, and each host has its own sitemap, robots.txt and llms.txt.</p>
+    <p class="prose">One more subdomain is planned: email.browserwall.org, for mail clients rather than browsers.</p>
+  </section>
+</NewsArticle>

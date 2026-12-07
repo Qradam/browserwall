@@ -1,0 +1,266 @@
+---
+import "../../styles/content.css";
+import Mobile from "../../layouts/Mobile.astro";
+import Icon from "../../components/Icon.astro";
+import MobileCard from "../../components/MobileCard.astro";
+import { mobileBrowsers, PLATFORMS, STORES, TAGS, STORE_ORDER, storesOf, type Platform, type StoreId, type Tag } from "../../data/mobile";
+import { mTitle, mlink, mobileCategories, topPicks, itemListLd, faqLd, fillYear, UPDATED, rankMobile } from "../../lib/mobile";
+
+const alive = mobileBrowsers.filter((b) => b.status === "active");
+const retired = mobileBrowsers.filter((b) => b.status === "discontinued").length;
+const maintenance = mobileBrowsers.length - alive.length - retired;
+const overall = rankMobile(mobileCategories[0]).slice(0, 3);
+const platformChips: Platform[] = ["android", "ios", "linux"];
+
+// Only offer filters that actually match something, most-used first.
+const count = <T extends string>(fn: (b: (typeof mobileBrowsers)[number]) => T[]) => {
+  const m = new Map<T, number>();
+  for (const b of mobileBrowsers) for (const v of fn(b)) m.set(v, (m.get(v) ?? 0) + 1);
+  return m;
+};
+const storeCounts = count((b) => storesOf(b));
+const storeChips: StoreId[] = STORE_ORDER.filter((s) => storeCounts.has(s)).slice(0, 9);
+const tagCounts = count((b) => b.tags.filter((t) => t !== "rip"));
+const tagChips = (Object.keys(TAGS) as Tag[]).filter((t) => t !== "rip" && tagCounts.has(t)).sort((a, b) => tagCounts.get(b)! - tagCounts.get(a)!);
+
+const title = mTitle("Mobile browsers: iOS, Android & Linux phones", "Mobile browsers for iOS, Android & Linux");
+const description = `A scored wall of ${mobileBrowsers.length} phone browsers for iOS, Android, F-Droid and Linux phones. Every entry lists the store it comes from, its engine and what it does with your data.`;
+const faq = [
+  { q: "Is this the same data as browserwall.org?", a: "Same editorial standards, different dataset. The desktop wall tracks 86 desktop browsers; this one tracks phone browsers, their app stores and the platform rules that limit them." },
+  { q: "Why is every browser the same under the hood on iPhone?", a: "Apple's App Store rules require every browser to use WebKit, the engine behind Safari. On Android and Linux phones browsers can ship Blink, Gecko or their own engine." },
+  { q: "How are the scores decided?", a: "Five 1–5 editorial scores – privacy, out-of-box experience, customisation, lightness and minimalism – judged on business model and defaults rather than marketing. Every browser page links to the sources used." },
+];
+const jsonLd = [itemListLd("Mobile browsers", mobileBrowsers, "/"), faqLd(faq)];
+---
+<Mobile title={title} description={description} jsonLd={jsonLd}>
+  <section class="mhero">
+    <p class="kicker">browserwall mobile</p>
+    <h1>Every browser you can put on a phone, on one wall</h1>
+    <p class="lede">{mobileBrowsers.length} browsers for iOS, Android, F-Droid and Linux phones – scored on privacy, polish, customisation, lightness and minimalism. Each one lists the stores you can install it from.</p>
+    <p class="mhero-meta">Updated {UPDATED} · {alive.length} actively developed · {maintenance} in maintenance · {retired} retired</p>
+  </section>
+
+  <section class="mstart" aria-labelledby="start">
+    <h2 id="start">Start here</h2>
+    <ol class="picks">
+      {overall.map((b, i) => (
+        <li>
+          <a href={mlink(`/browsers/${b.id}`)}>
+            <span class="picks-n" aria-hidden="true">{i + 1}</span>
+            <span class="picks-logo" aria-hidden="true">{b.logo ? <img src={b.logo} alt="" width="28" height="28" loading="lazy" /> : <span class="mono">{b.name.slice(0, 2).toUpperCase()}</span>}</span>
+            <span class="picks-body"><strong>{b.name}</strong><small>{b.platforms.map((p) => PLATFORMS[p].short).join(" · ")}</small></span>
+            <Icon name="ArrowRight01Icon" size={15} />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="picks-note">Balanced ranking across Android, iOS and Linux. <a href={mlink("/best/browsers")}>See the full top 10</a>.</p>
+  </section>
+
+  <section class="mcontrols" aria-label="Filter the wall">
+    <label class="msearch">
+      <Icon name="Search01Icon" size={16} />
+      <input id="q" type="search" placeholder="Search browsers, features, stores" autocomplete="off" spellcheck="false" aria-label="Search mobile browsers" />
+    </label>
+
+    <div class="mchips" role="group" aria-label="Platform">
+      {platformChips.map((p) => <button type="button" class="chip" data-filter="platform" data-value={p} aria-pressed="false"><Icon name={PLATFORMS[p].icon} size={13} />{PLATFORMS[p].short}</button>)}
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="chip" id="oss" data-toggle="oss" aria-pressed="false">Open source</button>
+      <button type="button" class="chip" id="norip" data-toggle="norip" aria-pressed="false"><Icon name="SkullIcon" size={13} />Hide RIP</button>
+    </div>
+
+    <div class="mchips" role="group" aria-label="Store">
+      {storeChips.map((s) => <button type="button" class="chip" data-filter="store" data-value={s} aria-pressed="false">{STORES[s].short}<span class="n">{storeCounts.get(s)}</span></button>)}
+    </div>
+
+    <div class="mchips" role="group" aria-label="Features">
+      {tagChips.map((t) => <button type="button" class="chip" data-filter="tag" data-value={t} aria-pressed="false"><Icon name={TAGS[t].icon} size={13} />{TAGS[t].label}</button>)}
+    </div>
+
+    <div class="msummary">
+      <span id="count" aria-live="polite">{mobileBrowsers.length} browsers</span>
+      <button type="button" id="reset" class="reset" hidden><Icon name="Cancel01Icon" size={12} />Reset</button>
+      <div class="seg" role="group" aria-label="Sort">
+        <button type="button" class="chip" data-sort="popular" aria-pressed="true">Most used</button>
+        <button type="button" class="chip" data-sort="az" aria-pressed="false">A–Z</button>
+      </div>
+    </div>
+  </section>
+
+  <ul id="grid" class="mgrid">
+    {mobileBrowsers.map((b) => <MobileCard b={b} />)}
+  </ul>
+  <p id="empty" class="mempty" hidden>No browser matches those filters. <button type="button" id="empty-reset">Reset filters</button></p>
+
+  <section class="mblocks" aria-labelledby="platforms">
+    <h2 id="platforms">Browsers by platform</h2>
+    <ul class="mlinks">
+      {platformChips.map((p) => (
+        <li><a href={mlink(p === "android" ? "/android" : p === "ios" ? "/ios" : "/linux")}>
+          <Icon name={PLATFORMS[p].icon} size={18} />
+          <span>{PLATFORMS[p].label}<small>{mobileBrowsers.filter((b) => b.platforms.includes(p)).length} browsers · {topPicks({ ...mobileCategories[0], platforms: [p] }).slice(0, 2).map((b) => b.name).join(", ")}</small></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mblocks" aria-labelledby="lists">
+    <h2 id="lists">Best lists</h2>
+    <ul class="mlinks">
+      {mobileCategories.slice(1, 7).map((c) => <li><a href={mlink(`/best/${c.slug}`)}><span>{c.short}<small>{fillYear(c.title)}</small></span></a></li>)}
+    </ul>
+    <p class="mmore"><a href={mlink("/best")}>All mobile browser guides</a> · <a href={mlink("/stores")}>Browse by app store</a></p>
+  </section>
+
+  <section class="mblocks" aria-labelledby="why">
+    <h2 id="why">What makes phone browsers different</h2>
+    <div class="mnote">
+      <p><strong>iOS:</strong> every browser in the App Store must use WebKit, Apple's engine. Chrome, Firefox and Edge on iPhone are their own interfaces over Apple's rendering engine, with no alternative engine allowed outside the EU's new rules.</p>
+      <p><strong>Android:</strong> no such limit. Firefox brings Gecko and add-ons, Cromite and Ironfox are hardened Chromium builds, and F-Droid distributes them without Google's services.</p>
+      <p><strong>Linux phones:</strong> PureOS, postmarketOS, Ubuntu Touch and Sailfish ship browsers through their own stores. They are desktop browsers adapted to a touchscreen, so expect narrower feature support than on Android.</p>
+    </div>
+  </section>
+
+  <section class="mblocks" aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+</Mobile>
+
+<script>
+  const grid = document.querySelector<HTMLElement>("#grid")!;
+  const cards = [...grid.children] as HTMLElement[];
+  const q = document.querySelector<HTMLInputElement>("#q")!;
+  const countEl = document.querySelector<HTMLElement>("#count")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  const reset = document.querySelector<HTMLButtonElement>("#reset")!;
+  const sets = { platform: new Set<string>(), store: new Set<string>(), tag: new Set<string>() };
+  const toggles = { oss: false, norip: false };
+  const params = new URLSearchParams(location.search);
+
+  // State -> URL, so a filtered wall can be shared.
+  function sync() {
+    const u = new URL(location.href);
+    for (const key of Object.keys(sets) as (keyof typeof sets)[]) sets[key].size ? u.searchParams.set(key, [...sets[key]].join(",")) : u.searchParams.delete(key);
+    toggles.oss ? u.searchParams.set("oss", "1") : u.searchParams.delete("oss");
+    toggles.norip ? u.searchParams.set("norip", "1") : u.searchParams.delete("norip");
+    q.value.trim() ? u.searchParams.set("q", q.value.trim()) : u.searchParams.delete("q");
+    history.replaceState(null, "", u.search ? u.search : location.pathname);
+  }
+
+  function apply() {
+    const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const okTerms = terms.every((t) => d.search!.includes(t));
+      const okPlatform = !sets.platform.size || [...sets.platform].some((p) => d.platform!.split(" ").includes(p));
+      const okStore = !sets.store.size || [...sets.store].some((s) => d.store!.split(" ").includes(s));
+      const tags = d.tags!.split(" ");
+      const okTags = [...sets.tag].every((t) => tags.includes(t));
+      const okOss = !toggles.oss || d.oss === "1";
+      const okAlive = !toggles.norip || d.status !== "discontinued";
+      const show = okTerms && okPlatform && okStore && okTags && okOss && okAlive;
+      c.hidden = !show;
+      if (show) shown++;
+    }
+    countEl.textContent = `${shown} ${shown === 1 ? "browser" : "browsers"}`;
+    empty.hidden = shown > 0;
+    reset.hidden = !(shown !== cards.length);
+    document.querySelectorAll<HTMLElement>("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(sets[b.dataset.filter as keyof typeof sets]?.has(b.dataset.value!))));
+    document.querySelectorAll<HTMLElement>("[data-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(toggles[b.dataset.toggle as keyof typeof toggles])));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+    const set = sets[b.dataset.filter as keyof typeof sets];
+    set.has(b.dataset.value!) ? set.delete(b.dataset.value!) : set.add(b.dataset.value!);
+    apply(); sync();
+  }));
+  document.querySelectorAll<HTMLElement>("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+    const key = b.dataset.toggle as keyof typeof toggles;
+    toggles[key] = !toggles[key];
+    apply(); sync();
+  }));
+  function resetAll() {
+    q.value = "";
+    for (const s of Object.values(sets)) s.clear();
+    toggles.oss = false; toggles.norip = false;
+    apply(); sync();
+  }
+  reset.addEventListener("click", resetAll);
+  document.querySelector("#empty-reset")!.addEventListener("click", resetAll);
+  q.addEventListener("input", () => { apply(); sync(); });
+
+  // Sort: server order is editorial (most used first), A-Z reorders the same cards.
+  const popular = [...cards];
+  const az = [...cards].sort((a, b) => a.dataset.name!.localeCompare(b.dataset.name!));
+  function sort(mode: string) {
+    grid.append(...(mode === "az" ? az : popular));
+    document.querySelectorAll<HTMLElement>("[data-sort]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === mode)));
+    const u = new URL(location.href);
+    mode === "az" ? u.searchParams.set("sort", "az") : u.searchParams.delete("sort");
+    history.replaceState(null, "", u.search ? u.search : location.pathname);
+  }
+  document.querySelectorAll<HTMLElement>("[data-sort]").forEach((b) => b.addEventListener("click", () => sort(b.dataset.sort!)));
+
+  // Restore state from the URL.
+  for (const key of Object.keys(sets) as (keyof typeof sets)[]) for (const v of (params.get(key) ?? "").split(",").filter(Boolean)) sets[key].add(v);
+  toggles.oss = params.get("oss") === "1";
+  toggles.norip = params.get("norip") === "1";
+  q.value = params.get("q") ?? "";
+  apply();
+  if (params.get("sort") === "az") sort("az");
+</script>
+
+<style>
+  .mhero { max-width: 760px; margin: 26px 0 8px; }
+  .mhero h1 { font-size: clamp(27px, 7vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; }
+  .mhero .lede { color: var(--muted); font-size: 15.5px; line-height: 1.6; margin: 0 0 8px; }
+  .mhero-meta { color: var(--faint); font-size: 12px; margin: 0; }
+  .mstart { margin: 26px 0; }
+  .mstart h2, .mblocks h2 { font-size: 15px; letter-spacing: -0.01em; margin: 0 0 10px; }
+  .picks { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  .picks a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; }
+  .picks a:hover { border-color: var(--accent); }
+  .picks-n { font: 600 12px var(--mono); color: var(--faint); }
+  .picks-logo img { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 0 1px rgb(255 255 255 / .45)); }
+  .picks-logo .mono { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--bg-3); font: 600 11px var(--mono); color: var(--muted); }
+  .picks-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .picks-body strong { font-size: 14px; font-weight: 600; }
+  .picks-body small { color: var(--faint); font-size: 11.5px; }
+  .picks-note { color: var(--faint); font-size: 12px; margin: 8px 0 0; }
+  .picks-note a, .mmore a, .mnote a { color: var(--muted); }
+  .mcontrols { display: flex; flex-direction: column; gap: 8px; margin: 24px 0 12px; }
+  .msearch { display: flex; align-items: center; gap: 9px; padding: 0 12px; height: 44px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); color: var(--faint); }
+  .msearch:focus-within { border-color: var(--line-2); }
+  .msearch input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font-size: 14px; color: var(--text); }
+  .mchips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .mchips .sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 3px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease); }
+  .chip:hover { color: var(--text); border-color: var(--line-2); }
+  .chip[aria-pressed="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
+  .chip .n { font: 500 10px var(--mono); color: inherit; opacity: .65; }
+  .msummary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  #count { font-size: 12.5px; color: var(--faint); }
+  .reset { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; color: var(--muted); font-size: 12.5px; cursor: pointer; padding: 0; }
+  .reset[hidden] { display: none; }
+  .reset:hover { color: var(--text); }
+  .seg { display: flex; gap: 4px; margin-left: auto; }
+  .mgrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; }
+  .mempty { color: var(--muted); font-size: 13px; padding: 18px 0; }
+  .mempty button { background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+  .mblocks { margin: 34px 0 0; }
+  .mlinks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; padding: 0; }
+  .mlinks a { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; font-size: 13.5px; }
+  .mlinks a:hover { border-color: var(--accent); }
+  .mlinks small { display: block; color: var(--faint); font-size: 11.5px; margin-top: 2px; }
+  .mmore { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+  .mnote { display: grid; gap: 10px; max-width: 760px; }
+  .mnote p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .mnote strong { color: var(--text); }
+  @media (max-width: 520px) {
+    .mgrid { grid-template-columns: 1fr; }
+    .seg { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import "../../../styles/content.css";
+import Mobile from "../../../layouts/Mobile.astro";
+import Icon from "../../../components/Icon.astro";
+import { PLATFORMS, STORES, STORE_ORDER, mobileBrowsers, storesOf, type StoreId } from "../../../data/mobile";
+import { mTitle, mlink, mobileCategories, fillYear, rankMobile, UPDATED, breadcrumbLd, itemListLd } from "../../../lib/mobile";
+
+const cats = mobileCategories.map((c) => ({ c, top: rankMobile(c).slice(0, 3).map((b) => b.name).join(", ") }));
+const stores = STORE_ORDER.filter((s) => mobileBrowsers.some((b) => storesOf(b).includes(s as StoreId))).slice(0, 6);
+const crumbs = [{ name: "Best", path: "/best" }];
+const title = mTitle("Mobile browser guides: best for Android, iOS, privacy", "Mobile browser guides and rankings");
+const description = `Ranked guides to the best phone browsers for Android, iPhone, F-Droid, Linux phones, privacy, extensions and lightness, all from the browserwall mobile scores.`;
+---
+<Mobile title={title} description={description} jsonLd={[breadcrumbLd(crumbs), itemListLd("Mobile browser guides", rankMobile(mobileCategories[0]))]} active="/best">
+  <div class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><span aria-current="page">Best</span></li></ol></nav>
+    <p class="kicker">Guides</p>
+    <h1>Find the right browser for your phone</h1>
+    <p class="lede">Every list is ranked from the same mobile scores you see on the wall: privacy, out-of-box experience, customisation, lightness and minimalism. Updated {UPDATED}.</p>
+
+    <h2>Best by need</h2>
+    <ul class="linkgrid">
+      {cats.map(({ c, top }) => (
+        <li><a href={mlink(`/best/${c.slug}`)}>
+          <span>{fillYear(c.title)}<small>{top}</small></span>
+          <Icon name="ArrowRight01Icon" size={14} />
+        </a></li>
+      ))}
+    </ul>
+
+    <h2>By platform</h2>
+    <ul class="linkgrid">
+      {(["android", "ios", "linux"] as const).map((p) => (
+        <li><a href={mlink("/" + p)}>
+          <Icon name={PLATFORMS[p].icon} size={18} />
+          <span>{PLATFORMS[p].label}<small>{mobileBrowsers.filter((b) => b.platforms.includes(p)).length} browsers tracked</small></span>
+        </a></li>
+      ))}
+    </ul>
+
+    <h2>By store</h2>
+    <ul class="linkgrid">
+      {stores.map((s) => <li><a href={mlink(`/stores/${s}`)}><Icon name="Store01Icon" size={18} /><span>{STORES[s].label}<small>{mobileBrowsers.filter((b) => storesOf(b).includes(s)).length} browsers installable from here</small></span></a></li>)}
+    </ul>
+
+    <h2>Not sure where to start?</h2>
+    <p class="prose">The <a href={mlink("/best/browsers")}>overall mobile ranking</a> is the shortest path: it balances privacy against polish. If you already know what you want to fix – ads, tracking, slow downloads, a tiny screen or a missing add-on – pick the matching list above.</p>
+    <p class="mmore"><a href={mlink("/")}>← Back to the wall</a></p>
+  </div>
+</Mobile>
+
+<style>
+  .linkgrid a { justify-content: space-between; }
+  .mmore { color: var(--muted); font-size: 13px; margin-top: 28px; }
+  .mmore a { color: var(--muted); }
+</style>

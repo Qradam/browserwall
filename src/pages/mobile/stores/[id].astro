@@ -1,0 +1,80 @@
+---
+import "../../../styles/content.css";
+import Mobile from "../../../layouts/Mobile.astro";
+import Icon from "../../../components/Icon.astro";
+import MobileCard from "../../../components/MobileCard.astro";
+import { mobileBrowsers, PLATFORMS, STORES, STORE_ORDER, storesOf, type StoreId } from "../../../data/mobile";
+import { mTitle, mlink, breadcrumbLd, faqLd, itemListLd, UPDATED } from "../../../lib/mobile";
+
+export function getStaticPaths() {
+  return STORE_ORDER.filter((s) => mobileBrowsers.some((b) => storesOf(b).includes(s))).map((s) => ({ params: { id: s }, props: { s } }));
+}
+const { s } = Astro.props as { s: StoreId };
+const store = STORES[s];
+const browsers = mobileBrowsers.filter((b) => storesOf(b).includes(s));
+const platform = store.platform;
+const path = `/stores/${s}`;
+const h1 = `Browsers on ${store.label}`;
+const crumbs = [{ name: "Stores", path: "/stores" }, { name: store.label, path }];
+const title = mTitle(`${store.label}: ${browsers.length} mobile browsers`, `${store.label} browsers`);
+const description = `${browsers.length} phone browsers you can install from ${store.label} (${store.install}). ${store.blurb}`.slice(0, 300);
+const steps = platform === "ios"
+  ? [`Open the App Store and search for the browser by name.`, `Check the developer name matches the official one before installing.`, `To make it the default, open Settings → Apps → Default Apps → Browser.`]
+  : platform === "android"
+    ? [`Open ${store.label}${s === "github" ? " and download the APK from the release page" : ""}, or add it as a repository to the F-Droid client first.`, `Install, then open the browser once so it registers as a browser.`, `Settings → Apps → Default apps → Browser to make it the default.`]
+    : [`Install ${store.label === "postmarketOS (apk)" ? "with apk from the terminal" : `from ${store.label}`}.`, `Launch it once so the desktop environment registers it as the default handler.`, `Most distributions set the default under Settings → Default applications.`];
+const faq = [
+  { q: `What browsers are available on ${store.label}?`, a: `${browsers.map((b) => b.name).join(", ") || "None yet"}.` },
+  { q: `Is ${store.label} free to use?`, a: s === "jolla" ? "The Jolla Store is free on Sailfish OS; some apps are paid." : s === "app-store" ? "The App Store itself is free; some browsers offer paid tiers inside the app." : "Yes. The store client is free, and every browser listed here installs without payment." },
+  { q: `How do I install a browser from ${store.label}?`, a: steps.join(" ") },
+];
+const jsonLd = [itemListLd(h1, browsers, path), breadcrumbLd(crumbs), faqLd(faq)];
+const siblings = STORE_ORDER.filter((x) => x !== s && STORES[x].platform === platform).slice(0, 6);
+---
+<Mobile title={title} description={description} jsonLd={jsonLd} active="/stores">
+  <article class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href={mlink("/stores")}>Stores</a></li>
+      <li><span aria-current="page">{store.label}</span></li>
+    </ol></nav>
+    <p class="kicker">Store</p>
+    <h1>{h1}</h1>
+    <p class="lede">{store.blurb}</p>
+    <p class="updated">{browsers.length} {browsers.length === 1 ? "browser" : "browsers"} tracked · {PLATFORMS[platform].label} · updated {UPDATED}</p>
+
+    {store.home && <p class="store-home"><a href={store.home} target="_blank" rel="noopener noreferrer">Open {store.label}<Icon name="ArrowUpRight01Icon" size={13} /></a></p>}
+
+    <h2>Browsers from {store.label}</h2>
+    {browsers.length
+      ? <ul class="mgrid">{browsers.map((b) => <MobileCard b={b} />)}</ul>
+      : <p class="prose">No browser from this store is tracked yet. <a href="https://browserwall.org/contact">Tell us about one</a>.</p>}
+
+    <section aria-labelledby="install">
+      <h2 id="install">Installing from {store.label}</h2>
+      <ol class="steps">{steps.map((t) => <li>{t}</li>)}</ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Other {PLATFORMS[platform].short} stores</h2>
+      <ul class="linkgrid">{siblings.map((x) => <li><a href={mlink(`/stores/${x}`)}><Icon name="Store01Icon" size={18} /><span>{STORES[x].label}<small>{STORES[x].install}</small></span></a></li>)}</ul>
+    </section>
+    <p class="mmore"><a href={mlink("/stores")}>← All stores</a> · <a href={mlink("/")}>The mobile wall</a></p>
+  </article>
+</Mobile>
+
+<style>
+  .store-home { margin: 0 0 20px; }
+  .store-home a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 13px; text-decoration: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 11px; }
+  .store-home a:hover { border-color: var(--accent); }
+  .mgrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; }
+  .steps { color: var(--muted); font-size: 13.5px; line-height: 1.6; padding-left: 20px; margin: 0; }
+  .steps li { margin: 4px 0; }
+  .linkgrid a { justify-content: space-between; }
+  .mmore { color: var(--muted); font-size: 13px; margin-top: 28px; }
+  .mmore a { color: var(--muted); }
+</style>

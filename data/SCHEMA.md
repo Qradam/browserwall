@@ -70,3 +70,51 @@ the browser for you), `agent`, `agentPaid`, `models`, `onByDefault`, `canDisable
 `quality` 1-5 (how capable and well-regarded, from reviews) and `sources`. Channels in `data/channels.json` inherit from their
 parent. `merge.mjs` sets the `ai` tag for level ≥ 2. AI only counts against minimalism when it's on by default and can't be
 fully switched off. Raw research: `data/research/ai-*.json`.
+
+## Mobile dataset (`src/data/mobile-browsers.json`)
+
+mobile.browserwall.org has its own hand-maintained dataset, consumed by `src/data/mobile.ts` and ranked by
+`src/lib/mobile.ts`. It is not produced by `merge.mjs`: phone facts (stores, engines per platform, platform rules)
+don't fit the desktop pipeline. One object per browser:
+
+```json
+{
+  "id": "firefox-mobile",
+  "name": "Firefox",
+  "platforms": ["android", "ios"],              // android | ios | linux
+  "engines": { "android": "gecko", "ios": "webkit" },  // blink | gecko | webkit | other, per platform
+  "engineNote": "Gecko on Android; WebKit on iOS because Apple requires it.",
+  "basedOn": null,
+  "status": "active",                           // active | maintenance | discontinued
+  "openSource": true,
+  "description": "One factual sentence, max ~140 chars.",
+  "tags": ["privacy", "extensions", "sync"],    // see mobile.ts TAGS
+  "stores": { "play": "https://…", "app-store": "https://…" },  // store id -> listing URL
+  "price": null,                                // null = free; or { model: "freemium" | "paid", note }
+  "scores": { "privacy": 4, "experience": 4, "customisation": 5, "lightness": 3, "minimalism": 3 },
+  "sync": "yes",                                // yes | partial | no
+  "extensions": "full",                         // full | limited | none
+  "adblock": "extension",                       // built-in | extension | none
+  "dailyDriver": false,                         // optional: single-purpose browsers (Tor, one-tab Focus, no-JS)
+  "website": "https://…", "repo": null,
+  "logo": "firefox",                            // desktop id in src/data/logos.json, or null for a monogram
+  "note": "Good to know, one fact.",
+  "scoreWhy": "Why the scores are what they are.",
+  "sources": ["https://…"]
+}
+```
+
+- **Order** in the file is the wall order (most-used first); arrays are written by hand, so insert new entries near
+  their peers rather than appending.
+- **Scores** reuse the desktop rubric in this file, adapted where the phone changes the answer: "experience" also covers
+  touch usability, and a fork that lags upstream Chromium or Firefox loses a point there.
+- **iOS**: every entry that runs on iOS gets `"ios": "webkit"` and says so in `engineNote`. Do not credit an iOS build
+  with Gecko or Blink; the interface may be Mozilla's or Google's, the engine is Apple's.
+- **Stores** are the source of truth for "where can I install this": App Store, Google Play, F-Droid, `fdroid-repo`
+  (the project's own repository), `direct` (signed APK), Amazon, Galaxy Store, AppGallery, GrapheneOS, Accrescent,
+  OpenStore, PureOS Store, postmarketOS (Nura) apk, Jolla Store, OpenRepos, Flathub, Debian/Mobian. Only list a store
+  after checking the official download page, and point the URL at the actual listing.
+- **`dailyDriver: false`** keeps a browser out of the general "best overall / best Android / best iPhone" lists while
+  letting it win the niche ones (privacy, Tor, lightness). Use it for browsers that can't be your only browser.
+- Discontinued browsers stay in the dataset with `"status": "discontinued"` and a `rip` tag, and the notes say when
+  support ended. They are excluded from every ranking.

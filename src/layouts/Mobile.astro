@@ -1,0 +1,139 @@
+---
+// Layout for mobile.browserwall.org: the same brand, a phone-first shell and its own canonical origin.
+// Pages are built under /mobile/* and served at the root of the subdomain by worker/index.js.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/geist";
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import IconSprite from "../components/IconSprite.astro";
+import Consent from "../components/Consent.astro";
+import { DESKTOP_ORIGIN, mlink, mAbs, mobileCategories, siteLd, webpageLd } from "../lib/mobile";
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+  /** Which nav item to mark as current, e.g. "/best". */
+  active?: string;
+}
+
+const { title, description, jsonLd = [], noindex = false, active } = Astro.props;
+const raw = Astro.url.pathname;
+const path = (raw.startsWith("/mobile") ? raw.slice("/mobile".length) : raw).replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const canonical = mAbs(path);
+const ogImage = mAbs("/og.png");
+const orgId = `${DESKTOP_ORIGIN}/#org`;
+const graph = [
+  siteLd(),
+  { "@type": "Organization", "@id": orgId, name: "browserwall", url: `${DESKTOP_ORIGIN}/`, logo: mAbs("/icon-512.png") },
+  ...(noindex ? [] : [webpageLd(path, title, description)]),
+  ...jsonLd,
+];
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+const nav = [
+  { href: "/", label: "Wall" },
+  { href: "/best", label: "Best" },
+  { href: "/android", label: "Android" },
+  { href: "/ios", label: "iOS" },
+  { href: "/linux", label: "Linux" },
+  { href: "/stores", label: "Stores" },
+];
+const isActive = (href: string) => href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+const bestLinks = mobileCategories.slice(0, 6);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="max-image-preview:large, max-snippet:-1" /></>}
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+    {!noindex && <link rel="alternate" type="text/markdown" title="This page as Markdown" href={`${path === "/" ? "/index" : path}.md`} />}
+    <meta property="og:site_name" content="browserwall mobile" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="browserwall – mobile browsers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={ld} />
+  </head>
+  <body>
+    <IconSprite />
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar m-top">
+      <a href={mlink("/")} class="brand" aria-label="browserwall mobile, home"><Logo size={24} /> <span>browserwall</span> <em class="m-tag">mobile</em></a>
+      <a class="m-desktop" href={`${DESKTOP_ORIGIN}/`}>Desktop site<span aria-hidden="true"> ↗</span></a>
+    </header>
+    <nav class="m-nav" aria-label="Mobile sections">
+      {nav.map((n) => <a href={mlink(n.href)} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <nav class="foot-links" aria-label="Footer">
+        <div>
+          <p class="fh">Phones</p>
+          <a href={mlink("/android")}>Android browsers</a>
+          <a href={mlink("/ios")}>iPhone and iPad browsers</a>
+          <a href={mlink("/linux")}>Linux phone browsers</a>
+          <a href={mlink("/stores")}>App stores</a>
+        </div>
+        <div>
+          <p class="fh">Best lists</p>
+          {bestLinks.map((c) => <a href={mlink(`/best/${c.slug}`)}>{c.short}</a>)}
+        </div>
+        <div>
+          <p class="fh">Desktop</p>
+          <a href={`${DESKTOP_ORIGIN}/`}>browserwall.org</a>
+          <a href={`${DESKTOP_ORIGIN}/wall`}>The desktop wall</a>
+          <a href={`${DESKTOP_ORIGIN}/quiz`}>Desktop browser quiz</a>
+          <a href={mlink("/llms.txt")}>llms.txt</a>
+        </div>
+        <div>
+          <p class="fh">browserwall</p>
+          <a href={`${DESKTOP_ORIGIN}/privacy`}>Privacy</a>
+          <a href={`${DESKTOP_ORIGIN}/image-license`}>Image license</a>
+          <a href="#" data-cookie-settings>Cookies</a>
+        </div>
+      </nav>
+      <p class="fine">Scores are editorial, re-checked {new Date().getFullYear()}. Facts link to their sources on every browser page. <a href={`${DESKTOP_ORIGIN}/contact`}>Corrections welcome</a>.</p>
+    </footer>
+    <Consent lang="en" privacyHref={`${DESKTOP_ORIGIN}/privacy`} />
+  </body>
+</html>
+
+<style>
+  .m-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  /* global.css hides the wordmark under 480px to fit the desktop nav; this site has room for it. */
+  .topbar .brand { font-size: 18px; }
+  .topbar .brand span { display: inline; }
+  .m-tag { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 7px; margin-left: 2px; }
+  .m-desktop { color: var(--faint); font-size: 12.5px; text-decoration: none; white-space: nowrap; }
+  .m-desktop:hover { color: var(--text); }
+  /* One scrollable row of sections: phone screens can't fit six nav items. */
+  /* width:100% keeps the row at the viewport width; without it the flex row is as wide as its items
+     (auto margins stop cross-axis stretching) and the page scrolls sideways. */
+  .m-nav { display: flex; gap: 4px; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px 4px; overflow-x: auto; scrollbar-width: none; }
+  .m-nav::-webkit-scrollbar { display: none; }
+  .m-nav a { flex: none; padding: 7px 11px; border-radius: 999px; font-size: 13px; color: var(--muted); text-decoration: none; border: 1px solid transparent; }
+  .m-nav a:hover { background: var(--bg-3); color: var(--text); }
+  .m-nav a[aria-current="page"] { color: var(--text); background: var(--bg-3); border-color: var(--line-2); }
+  @media (max-width: 700px) {
+    .foot-links { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

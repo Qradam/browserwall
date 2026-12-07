@@ -1,0 +1,74 @@
+---
+// One browser on the mobile wall. Filters read the data-* attributes; the whole card links to the profile.
+import Icon from "./Icon.astro";
+import { STORES, TAGS, initials, engineSummary, storesOf, type MobileBrowser } from "../data/mobile";
+
+interface Props { b: MobileBrowser }
+const { b } = Astro.props;
+const stores = storesOf(b);
+const search = [b.name, b.basedOn, b.description, b.engineNote, ...b.tags.map((t) => `${TAGS[t].label} ${TAGS[t].hint}`), ...stores.map((s) => STORES[s].label)].join(" ").toLowerCase();
+const meta = [engineSummary(b), b.platforms.map((p) => ({ android: "Android", ios: "iOS", linux: "Linux" })[p]).join(" · ")];
+---
+<li
+  class="mcard"
+  data-id={b.id}
+  data-name={b.name.toLowerCase()}
+  data-search={search}
+  data-platform={b.platforms.join(" ")}
+  data-store={stores.join(" ")}
+  data-tags={b.tags.join(" ")}
+  data-oss={b.openSource ? "1" : "0"}
+  data-status={b.status}
+>
+  <a class="mcard-link" href={`/browsers/${b.id}`}>
+    <div class="mcard-head">
+      <div class="mlogo" aria-hidden="true">
+        {b.logo ? <img src={b.logo} alt="" width="36" height="36" loading="lazy" decoding="async" /> : <span class="mono">{initials(b.name)}</span>}
+      </div>
+      <div class="mtitle">
+        <h3>{b.name}</h3>
+        <p class="mmeta">{meta[0]}</p>
+      </div>
+      {b.status !== "active" && (
+        <span class={`mstatus ${b.status}`} title={b.status === "discontinued" ? "Discontinued" : "Few updates"}>
+          <Icon name={b.status === "discontinued" ? "SkullIcon" : "Clock01Icon"} size={12} />
+          {b.status === "discontinued" ? "RIP" : "Few updates"}
+        </span>
+      )}
+    </div>
+    <p class="mdesc">{b.description}</p>
+    <ul class="mtags" aria-label="Features">
+      {b.tags.filter((t) => t !== "rip").map((t) => <li><Icon name={TAGS[t].icon} size={11} />{TAGS[t].label}</li>)}
+    </ul>
+    <div class="mcard-foot">
+      <span class="mstores">
+        {stores.map((s) => <span class={`mstore s-${s}`}>{STORES[s].short}</span>)}
+      </span>
+      {b.price && <span class="mprice" title={b.price.note}>{b.price.model}</span>}
+    </div>
+  </a>
+</li>
+
+<style>
+  .mcard { list-style: none; }
+  .mcard-link { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+  .mcard-link:hover { border-color: var(--line-2); transform: translateY(-1px); }
+  .mcard-link:hover h3 { color: var(--accent); }
+  .mcard-head { display: flex; align-items: flex-start; gap: 10px; }
+  .mlogo { width: 36px; height: 36px; flex: none; display: grid; place-items: center; }
+  .mlogo img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 1px rgb(255 255 255 / .45)); }
+  .mlogo .mono { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: var(--bg-3); font: 600 12px var(--mono); color: var(--muted); }
+  .mtitle { min-width: 0; flex: 1; }
+  .mtitle h3 { margin: 0; font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .mmeta { margin: 2px 0 0; font-size: 11.5px; color: var(--faint); }
+  .mstatus { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 7px; flex: none; }
+  .mstatus.discontinued { color: var(--dead); border-color: rgb(248 113 113 / .3); }
+  .mdesc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mtags { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; }
+  .mtags li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); background: var(--bg-3); border-radius: 5px; padding: 2px 6px; }
+  .mcard-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 2px; }
+  .mstores { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mstore { font: 500 10px var(--mono); color: var(--faint); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; }
+  .mstore.s-f-droid { color: var(--ok); border-color: rgb(74 222 128 / .25); }
+  .mprice { font-size: 10.5px; color: var(--warn); text-transform: uppercase; letter-spacing: .04em; }
+</style>

@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "chrome-mobile",
+    "name": "Google Chrome",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS, where Apple requires it.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "Google's browser, with sync across devices, Google Lens and built-in Safety Check, but no support for extensions on either phone platform.",
+    "tags": [
+      "mainstream",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.android.chrome",
+      "app-store": "https://apps.apple.com/us/app/google-chrome/id535886823"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 5,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://www.google.com/chrome/",
+    "repo": null,
+    "logo": "google-chrome",
+    "note": "Chrome extensions are desktop-only; on Android and iOS there is no extension support at all.",
+    "scoreWhy": "Nothing to set up and every site works, which is why it scores top for experience. Privacy is its weak point: Google's advertising business, an on-by-default Discover feed and no tracker blocking.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.android.chrome",
+      "https://apps.apple.com/us/app/google-chrome/id535886823"
+    ]
+  },
+  {
+    "id": "safari-ios",
+    "name": "Safari",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit, the engine Apple requires on iOS.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "The browser that ships with iOS: fast, efficient and the only one that can be tied to a Home Screen web app, with App Store extensions for ad blocking.",
+    "tags": [
+      "mainstream",
+      "sync",
+      "privacy",
+      "minimal"
+    ],
+    "stores": {},
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 5,
+      "customisation": 2,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "sync": "yes",
+    "extensions": "limited",
+    "adblock": "extension",
+    "website": "https://www.apple.com/safari/",
+    "repo": null,
+    "logo": "safari",
+    "note": "No App Store listing: it is preinstalled with iOS. Ad blockers and other Safari extensions come from the App Store.",
+    "scoreWhy": "Intelligent Tracking Prevention and no advertising business make it the best default on iPhone, and it is the most efficient browser there. Limited to content blockers for customisation, and tied to an iCloud account for sync.",
+    "sources": [
+      "https://www.apple.com/safari/"
+    ]
+  },
+  {
+    "id": "firefox-mobile",
+    "name": "Firefox",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "gecko",
+      "ios": "webkit"
+    },
+    "engineNote": "Gecko on Android; WebKit on iOS because Apple requires it.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "The only mainstream phone browser that still runs add-ons: 1,000+ extensions on Android, with Enhanced Tracking Protection and Firefox Sync.",
+    "tags": [
+      "mainstream",
+      "privacy",
+      "extensions",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=org.mozilla.firefox",
+      "app-store": "https://apps.apple.com/us/app/id1055677337"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 5,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://www.mozilla.org/firefox/browsers/mobile/",
+    "repo": "https://github.com/mozilla-mobile/firefox-android",
+    "logo": "firefox",
+    "note": "Add-ons work on Android only. On iOS, Firefox cannot install any extension, because every iOS browser is WebKit.",
+    "scoreWhy": "Gecko on Android and full add-on support make it the most customisable phone browser by a wide margin. Mozilla's nonprofit structure keeps privacy at 4. Slower than Chromium on mid-range Android hardware and tied to a Mozilla account for sync.",
+    "sources": [
+      "https://www.mozilla.org/en-US/firefox/browsers/mobile/android/",
+      "https://www.mozilla.org/en-US/firefox/browsers/mobile/ios/"
+    ]
+  },
+  {
+    "id": "firefox-focus",
+    "name": "Firefox Focus",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "gecko",
+      "ios": "webkit"
+    },
+    "engineNote": "GeckoView on Android; WebKit on iOS.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "A single-tab browser that blocks trackers by default and wipes everything with one tap. Called Klar in German-speaking stores.",
+    "tags": [
+      "privacy",
+      "ad-blocking",
+      "minimal",
+      "lightweight"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=org.mozilla.focus",
+      "app-store": "https://apps.apple.com/us/app/id1055677337"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 5,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 5,
+      "minimalism": 5
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.mozilla.org/firefox/browsers/mobile/focus/",
+    "repo": "https://github.com/mozilla-mobile/firefox-android",
+    "logo": null,
+    "note": "Deliberately single-tab and history-free, with no sync. The Klar build is the same app under its German name.",
+    "scoreWhy": "The simplest browser here: no tabs, no history, no account, trackers blocked before the page loads. That also means no sync and no room for extensions, and some sites that rely on cookies or logins behave badly.",
+    "sources": [
+      "https://www.mozilla.org/en-US/firefox/browsers/mobile/focus/",
+      "https://support.mozilla.org/kb/difference-between-firefox-focus-and-firefox-klar"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "brave-mobile",
+    "name": "Brave",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": true,
+    "description": "Chromium with Shields blocking ads and trackers by default, optional private ads with BAT rewards, a VPN, and Leo, its built-in assistant.",
+    "tags": [
+      "privacy",
+      "ad-blocking",
+      "sync",
+      "ai"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.brave.browser",
+      "app-store": "https://apps.apple.com/us/app/brave-private-web-browser-vpn/id1052879175",
+      "direct": "https://github.com/brave/brave-browser/releases"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; Brave VPN and Leo Premium are subscriptions"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://brave.com/download/",
+    "repo": "https://github.com/brave/brave-browser",
+    "logo": "brave",
+    "note": "Brave publishes signed Android APKs on GitHub as well as Play, and no mobile extensions are supported on either platform.",
+    "scoreWhy": "Shields block ads and trackers with no setup, and the business model does not depend on profiling you. It still bundles crypto rewards, a VPN upsell and an AI assistant, which costs it on minimalism and makes it busier than Apple or Mozilla's defaults.",
+    "sources": [
+      "https://brave.com/download/",
+      "https://github.com/brave/brave-browser"
+    ]
+  },
+  {
+    "id": "edge-mobile",
+    "name": "Microsoft Edge",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Microsoft's Chromium browser with Copilot built into the toolbar, InPrivate browsing, a built-in ad blocker on Android and sync with Edge on the desktop.",
+    "tags": [
+      "mainstream",
+      "sync",
+      "ai",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.microsoft.emmx",
+      "app-store": "https://apps.apple.com/us/app/microsoft-edge/id1288723196"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.microsoft.com/edge/mobile",
+    "repo": null,
+    "logo": "microsoft-edge",
+    "note": "The Android build includes an ad blocker; the iOS build cannot, because content blocking there works through Safari extensions.",
+    "scoreWhy": "Fast, well integrated with Windows and Microsoft 365, and its ad blocker is a real convenience on Android. Privacy scores 2: telemetry, a Microsoft account for sync and Copilot promoted in the toolbar.",
+    "sources": [
+      "https://www.microsoft.com/edge/mobile",
+      "https://apps.apple.com/us/app/microsoft-edge/id1288723196"
+    ]
+  },
+  {
+    "id": "opera-mobile",
+    "name": "Opera",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Chromium with a free built-in VPN, an ad blocker, Aria AI and Flow for sending links between phone and desktop \u2013 a lot of features in one app.",
+    "tags": [
+      "mainstream",
+      "vpn",
+      "ad-blocking",
+      "sync",
+      "ai"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.opera.browser",
+      "app-store": "https://apps.apple.com/us/app/opera-browser-with-vpn/id1411869974"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; the VPN is capped and VPN Pro is a subscription"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.opera.com/mobile",
+    "repo": null,
+    "logo": "opera",
+    "note": "The free VPN is a proxy operated by Opera, with a bandwidth cap; VPN Pro is a paid upgrade.",
+    "scoreWhy": "Generous features for free and a polished, fast interface. Privacy stays at 2: Opera's ad and search revenue, a proxy VPN that sees your traffic and default content feeds in the start page.",
+    "sources": [
+      "https://www.opera.com/mobile",
+      "https://www.opera.com/download"
+    ]
+  },
+  {
+    "id": "opera-mini",
+    "name": "Opera Mini",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "other"
+    },
+    "engineNote": "Pages are rendered on Opera's servers and sent as compressed pictures and markup, not rendered locally.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A server-rendered browser built for expensive data and slow networks: pages are compressed before they reach the phone, cutting data use dramatically.",
+    "tags": [
+      "low-data",
+      "lightweight"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.opera.mini.native",
+      "appgallery": "https://appgallery.huawei.com/app/C101318625"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 5,
+      "minimalism": 3
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.opera.com/mobile/mini",
+    "repo": null,
+    "logo": "opera",
+    "note": "Because Opera's servers render the page, they can also read it. The iOS version was discontinued in 2019.",
+    "scoreWhy": "The best data saver on Android, and one of the few browsers that stays usable on a 2G connection. Server-side rendering puts Opera between you and every site, and the interface is ad-supported, so privacy is low.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.opera.mini.native",
+      "https://blogs.opera.com/mobile/2019/11/opera-touch-will-replace-opera-mini-on-ios/"
+    ]
+  },
+  {
+    "id": "opera-gx-mobile",
+    "name": "Opera GX",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Opera's gaming-themed browser: GX Corner deals and release dates, themes, a floating action button, an ad blocker and a free VPN.",
+    "tags": [
+      "mainstream",
+      "vpn",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.opera.gx",
+      "app-store": "https://apps.apple.com/us/app/id1559740799"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; VPN Pro is a subscription"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.opera.com/gx",
+    "repo": null,
+    "logo": "opera-gx",
+    "note": "GX Corner is a feed of game deals and news built into the browser, and it cannot be removed.",
+    "scoreWhy": "A fast Chromium build with a good ad blocker and a free VPN, aimed at gamers. The gaming feed, themes and upsells make it the least minimal browser here, and it shares Opera's privacy profile.",
+    "sources": [
+      "https://www.opera.com/gx"
+    ]
+  },
+  {
+    "id": "vivaldi-mobile",
+    "name": "Vivaldi",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "The power-user's phone browser: a real tab bar, desktop-style tab stacks, a built-in tracker and ad blocker, and extensions on Android.",
+    "tags": [
+      "extensions",
+      "ad-blocking",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.vivaldi.browser",
+      "app-store": "https://apps.apple.com/us/app/id1633234600",
+      "galaxy": "https://galaxy.store/vivaldi",
+      "appgallery": "https://appgallery.huawei.com/app/C104106833"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 5,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "built-in",
+    "website": "https://vivaldi.com/android/",
+    "repo": null,
+    "logo": "vivaldi",
+    "note": "Chrome extensions work on the Android build only; the iOS build cannot load them.",
+    "scoreWhy": "The deepest customisation on a phone: tab bar, tab stacks, panels, gestures and extensions. Vivaldi's own interface is proprietary and the app is heavy on RAM, so lightness and minimalism score low.",
+    "sources": [
+      "https://vivaldi.com/android/",
+      "https://vivaldi.com/ios/"
+    ]
+  },
+  {
+    "id": "samsung-browser",
+    "name": "Samsung Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium's Blink, with Samsung's own features on top.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Samsung's Chromium browser, preinstalled on Galaxy phones: secret mode, content-blocking extensions, PC sync and Ask AI page summaries.",
+    "tags": [
+      "mainstream",
+      "ad-blocking",
+      "sync",
+      "ai"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser",
+      "galaxy": "https://www.samsung.com/us/apps/samsung-browser/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "limited",
+    "adblock": "extension",
+    "website": "https://www.samsung.com/us/apps/samsung-browser/",
+    "repo": null,
+    "logo": null,
+    "note": "Renamed from Samsung Internet to Samsung Browser in 2026. Ad blocking works through installable content-blocking extensions.",
+    "scoreWhy": "A capable, well-tuned Chromium with proper content blockers and no Google Play Services dependency for updates on Galaxy devices. Samsung's telemetry and Bixby integration keep privacy and minimalism at 3 and 2.",
+    "sources": [
+      "https://www.samsung.com/us/apps/samsung-browser/",
+      "https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser"
+    ]
+  },
+  {
+    "id": "duckduckgo-mobile",
+    "name": "DuckDuckGo Private Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Android System WebView on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": true,
+    "description": "A minimal browser from the search company: the Fire button erases everything, trackers are blocked by default and Duck.ai is optional.",
+    "tags": [
+      "privacy",
+      "ad-blocking",
+      "minimal"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android",
+      "app-store": "https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361",
+      "f-droid": "https://f-droid.org/packages/com.duckduckgo.mobile.android/"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; Privacy Pro adds a VPN and personal-information removal"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 1,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://duckduckgo.com/app",
+    "repo": null,
+    "logo": "duckduckgo",
+    "note": "One of the few mainstream browsers with an official F-Droid listing, alongside Play and the App Store.",
+    "scoreWhy": "Search is the business, so the browser itself is quiet: tracker blocking on by default, no account required, no sync to set up. Almost nothing can be customised, and tab handling is deliberately basic.",
+    "sources": [
+      "https://duckduckgo.com/app",
+      "https://f-droid.org/packages/com.duckduckgo.mobile.android/"
+    ]
+  },
+  {
+    "id": "ecosia-mobile",
+    "name": "Ecosia",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": true,
+    "description": "A Chromium browser from the search company that spends its ad revenue on tree planting, with a privacy panel and cookie prompts handled for you.",
+    "tags": [
+      "mainstream",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.ecosia.android",
+      "app-store": "https://apps.apple.com/us/app/id670881887"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://www.ecosia.org/browser",
+    "repo": "https://github.com/ecosia/chromium-android-browser",
+    "logo": "ecosia-browser",
+    "note": "The Android app's Chromium fork is published on GitHub. Ecosia is a not-for-profit foundation owned by its own trust.",
+    "scoreWhy": "Comfortable and unremarkable: a Chromium build with search ads funding climate projects. Privacy sits at 3 \u2013 better than ad-tech browsers, but history and cookies still go to Ecosia's search partner by default.",
+    "sources": [
+      "https://www.ecosia.org/browser",
+      "https://github.com/ecosia/chromium-android-browser"
+    ]
+  },
+  {
+    "id": "aloha-mobile",
+    "name": "Aloha Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "A Chromium browser with a free VPN, an ad blocker, a private file vault and video downloads, sold on privacy but with a paid tier.",
+    "tags": [
+      "vpn",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.aloha.browser",
+      "app-store": "https://apps.apple.com/us/app/id1105317682"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; Premium is about $8 a month or $70 a year for unlimited VPN and file vaults"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://alohabrowser.com/download",
+    "repo": null,
+    "logo": "aloha-browser",
+    "note": "Aloha open-sourced parts of its engine under BSD-3, but the browser itself stays proprietary and the VPN is capped without Premium.",
+    "scoreWhy": "Feature-rich for free, with a working ad blocker and VPN. The privacy pitch is undermined by the subscription funnel and a proprietary core, and the interface packs in downloads, vaults and a start page full of extras.",
+    "sources": [
+      "https://alohabrowser.com/download",
+      "https://alohabrowser.com/premium"
+    ]
+  },
+  {
+    "id": "puffin",
+    "name": "Puffin",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "other",
+      "ios": "other"
+    },
+    "engineNote": "Pages render on CloudMosa's servers; the app only displays the result.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A cloud browser: pages render on CloudMosa's servers and arrive as compressed streams, which saves data and battery but sends every page through a third party.",
+    "tags": [
+      "low-data",
+      "lightweight"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.cloudmosa.puffinCloudBrowser",
+      "app-store": "https://apps.apple.com/us/app/puffin-cloud-browser/id472937654"
+    },
+    "price": {
+      "model": "paid",
+      "note": "Subscription unless preinstalled: about $1 a month"
+    },
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 4,
+      "minimalism": 3
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.puffin.com/",
+    "repo": null,
+    "logo": null,
+    "note": "Cloud rendering means CloudMosa can read every page you visit, including logins. The old free Flash build is retired.",
+    "scoreWhy": "Fully cloud-rendered, so the phone does very little work and data use drops sharply. The same feature is the privacy problem: no end-to-end encryption between you and the renderer, and no local storage you control.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.cloudmosa.puffinCloudBrowser",
+      "https://apps.apple.com/us/app/puffin-cloud-browser/id472937654"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "uc-browser",
+    "name": "UC Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium-based U4 engine on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "A popular browser in South and Southeast Asia with data compression, a video downloader, cloud drive and news feed, free but ad-supported.",
+    "tags": [
+      "low-data",
+      "regional",
+      "vpn"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.UCMobile.intl",
+      "app-store": "https://apps.apple.com/us/app/id1048518592"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 1,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.ucweb.com/",
+    "repo": null,
+    "logo": null,
+    "note": "UC Browser has been removed from Google Play in the past over ad fraud and data practices; it is owned by Alibaba's UCWeb.",
+    "scoreWhy": "Fast on slow networks and full of extras, but the business is ads and content feeds. The third-party proxies, news feed and past Play Store removals make this the least private entry on the wall.",
+    "sources": [
+      "https://www.ucweb.com/",
+      "https://play.google.com/store/apps/details?id=com.UCMobile.intl"
+    ]
+  },
+  {
+    "id": "yandex-mobile",
+    "name": "Yandex Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Blink on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Yandex's Chromium browser, popular in Russia and Central Asia, with Alice AI, data compression and its Protect security system.",
+    "tags": [
+      "regional",
+      "ai",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.yandex.browser",
+      "app-store": "https://apps.apple.com/us/app/yandex-browser/id483693909"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 1,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "website": "https://browser.yandex.com/",
+    "repo": null,
+    "logo": "yandex-browser",
+    "note": "Data goes to a company under Russian jurisdiction and its data-access laws. The Android app is not on Google Play in some regions.",
+    "scoreWhy": "Polished and fast with a strong built-in ad blocker. Privacy is 1: Yandex is an ad company under a jurisdiction that can compel data access, and the browser ships a news feed and AI assistant by default.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.yandex.browser",
+      "https://apps.apple.com/us/app/yandex-browser/id483693909"
+    ]
+  },
+  {
+    "id": "arc-search",
+    "name": "Arc Search",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit, as on every iOS browser.",
+    "basedOn": null,
+    "status": "discontinued",
+    "openSource": false,
+    "description": "The Browser Company's iPhone browser with auto-archiving tabs and 'Browse for Me' AI summaries, wound down in late 2026 in favour of Dia.",
+    "tags": [
+      "ai",
+      "rip",
+      "ad-blocking"
+    ],
+    "stores": {
+      "app-store": "https://apps.apple.com/us/app/arc-search-find-it-faster/id6472513080"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://arc.net/",
+    "repo": null,
+    "logo": "arc",
+    "note": "Arc's AI features were switched off on 23 November 2026 and the Android build was delisted on 22 December 2026. The iOS app continues as a basic browser without updates.",
+    "scoreWhy": "A tidy interface with automatic tab archiving and aggressive pop-up blocking. Its differentiator, Browse for Me, is gone, and the company has moved on to Dia, so treat it as an app on the way out.",
+    "sources": [
+      "https://arc.net/",
+      "https://resources.arc.net/hc/en-us/articles/25482329571479-Arc-for-iOS-Android-Arc-Search"
+    ]
+  },
+  {
+    "id": "orion-ios",
+    "name": "Orion",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit, as on every iOS browser.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "Kagi's iPhone browser: it runs Safari, Chrome and Firefox extensions on iOS, blocks ads and trackers, and sends no telemetry.",
+    "tags": [
+      "privacy",
+      "extensions",
+      "ad-blocking",
+      "sync"
+    ],
+    "stores": {
+      "app-store": "https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; Orion+ is about $5 a month or $150 lifetime for sync and extra features"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 3,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "sync": "partial",
+    "extensions": "full",
+    "adblock": "built-in",
+    "website": "https://kagi.com/orion/",
+    "repo": null,
+    "logo": "orion",
+    "note": "Extension support on iOS is unusual: Orion can load a curated set of Chrome and Firefox extensions. Sync needs a paid Orion+ subscription.",
+    "scoreWhy": "The most private browser with real extension support on iPhone. Kagi is paid by subscriptions rather than ads, telemetry is off by default and the interface stays quiet. Sync sits behind a paid tier and the app is closed source.",
+    "sources": [
+      "https://kagi.com/orion/",
+      "https://help.kagi.com/orion/orion-plus/orion-plus.html"
+    ]
+  },
+  {
+    "id": "onion-browser",
+    "name": "Onion Browser",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit with a Tor transport, the closest iOS can get to the Tor Browser.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "The Guardian Project's Tor browser for iOS: traffic is routed over Tor, trackers are blocked and nothing is stored between sessions.",
+    "tags": [
+      "tor",
+      "privacy",
+      "minimal"
+    ],
+    "stores": {
+      "app-store": "https://apps.apple.com/us/app/onion-browser/id519296448"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 5,
+      "experience": 2,
+      "customisation": 1,
+      "lightness": 4,
+      "minimalism": 5
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://onionbrowser.com/",
+    "repo": "https://github.com/OnionBrowser/OnionBrowser",
+    "logo": null,
+    "note": "Apple does not allow non-WebKit engines, so Onion Browser cannot provide the same fingerprinting protection as Tor Browser on desktop; its own documentation warns about this.",
+    "scoreWhy": "The strongest privacy option on iOS: Tor routing, no history, tracker blocking, open source. Awkward for daily browsing \u2013 slow, no tabs in the usual sense, and WebKit's fingerprinting means it is not as anonymous as desktop Tor Browser.",
+    "sources": [
+      "https://onionbrowser.com/",
+      "https://github.com/OnionBrowser/OnionBrowser"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "tor-android",
+    "name": "Tor Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Firefox ESR with Tor and security patches.",
+    "basedOn": "Firefox ESR",
+    "status": "active",
+    "openSource": true,
+    "description": "The Tor Project's Android browser: traffic over three Tor relays, fingerprint randomisation, anti-censorship bridges and .onion support.",
+    "tags": [
+      "tor",
+      "privacy",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=org.torproject.torbrowser",
+      "direct": "https://www.torproject.org/download/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 5,
+      "experience": 2,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "website": "https://www.torproject.org/download/",
+    "repo": null,
+    "logo": "tor-browser",
+    "note": "Designed for anonymity, not everyday browsing: slow on purpose, and some sites block Tor exits or demand a phone number.",
+    "scoreWhy": "Tor routing and fingerprinting defence make it the most private browser on Android, and it is built on Firefox ESR with real, if restricted, add-on support. Speed and convenience are the price, and it deliberately keeps no history or sync.",
+    "sources": [
+      "https://www.torproject.org/download/",
+      "https://support.torproject.org/tor-browser/getting-started/installing/"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "dolphin",
+    "name": "Dolphin Browser",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "maintenance",
+    "openSource": false,
+    "description": "One of the oldest Android browsers, still updated occasionally: gesture navigation, a sonar voice search and an ad blocker.",
+    "tags": [
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=mobi.mgeek.TunnyBrowser"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 2,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 2
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.dolphin.com/",
+    "repo": null,
+    "logo": null,
+    "note": "The Android app still gets occasional updates; the iOS version has not been updated since 2020.",
+    "scoreWhy": "A capable browser a decade ago. Its gestures and voice control are still unusual, but the interface feels dated, updates are rare and there is nothing here a modern Chromium build does not do better.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=mobi.mgeek.TunnyBrowser",
+      "https://www.dolphin.com/"
+    ]
+  },
+  {
+    "id": "whale-mobile",
+    "name": "Whale",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Naver's Chromium browser, popular in South Korea: a QuickSearch panel, CleanWeb ad blocking, a scrapbook and Whale ON for remote desktop.",
+    "tags": [
+      "regional",
+      "ad-blocking",
+      "sync",
+      "ai"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.naver.whale",
+      "app-store": "https://apps.apple.com/us/app/whale-naver-whale-browser/id1374073304"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "sync": "yes",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "website": "https://whale.naver.com/",
+    "repo": null,
+    "logo": "naver-whale",
+    "note": "Naver is South Korea's largest search and advertising company; the browser is built around its services.",
+    "scoreWhy": "Well designed and genuinely useful if you live in Naver's ecosystem, with dual-pane browsing and CleanWeb blocking. Outside Korea the integrations get in the way, and the ad-funded owner caps privacy at 2.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.naver.whale",
+      "https://apps.apple.com/us/app/whale-naver-whale-browser/id1374073304"
+    ]
+  },
+  {
+    "id": "ironfox",
+    "name": "IronFox",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, built from Mozilla's source and hardened like Mull before it.",
+    "basedOn": "Firefox (via Mull)",
+    "status": "active",
+    "openSource": true,
+    "description": "The privacy-hardened Firefox fork that replaced Mull after DivestOS shut down: tracking protection, no proprietary blobs and its own F-Droid repository.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "ad-blocking",
+      "extensions"
+    ],
+    "stores": {
+      "fdroid-repo": "https://fdroid.ironfoxoss.org/fdroid/repo",
+      "direct": "https://releases.ironfoxoss.org/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 5,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "partial",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "website": "https://ironfoxoss.org/",
+    "repo": "https://gitlab.com/ironfox-oss/IronFox",
+    "logo": null,
+    "note": "IronFox refuses F-Droid's main repository on purpose and ships its own instead. Its FAQ says add-on installation is restricted, so the wider Firefox catalogue is not fully available.",
+    "scoreWhy": "The most hardened Firefox on Android: telemetry and proprietary libraries are stripped, tracking protection is on by default and updates arrive from the project itself. F-Droid builds can't be installed from Mozilla, so update discipline is on you.",
+    "sources": [
+      "https://ironfoxoss.org/docs/faq/",
+      "https://gitlab.com/ironfox-oss/IronFox"
+    ]
+  },
+  {
+    "id": "cromite",
+    "name": "Cromite",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Blink, with privacy and ad-blocking patches on top of Chromium.",
+    "basedOn": "Chromium (Bromite fork)",
+    "status": "active",
+    "openSource": true,
+    "description": "A hardened Chromium build with a built-in ad blocker, filter lists you control and no Google services, distributed as signed APKs and from its own F-Droid repo.",
+    "tags": [
+      "privacy",
+      "ad-blocking",
+      "de-googled"
+    ],
+    "stores": {
+      "fdroid-repo": "https://www.cromite.org/fdroid/repo",
+      "direct": "https://github.com/uazo/cromite/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.cromite.org/",
+    "repo": "https://github.com/uazo/cromite",
+    "logo": "cromite",
+    "note": "Built for Android 10 and newer. The project warns that its anti-fingerprinting is not comprehensive and that Chromium patches can lag upstream by months.",
+    "scoreWhy": "Chromium with the Google services removed, a proper filter-list ad blocker and no telemetry. Its README is honest that fingerprinting protection is partial, and the update lag against Chromium is the main risk.",
+    "sources": [
+      "https://github.com/uazo/cromite",
+      "https://github.com/uazo/cromite/releases"
+    ]
+  },
+  {
+    "id": "fennec-fdroid",
+    "name": "Fennec F-Droid",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, rebuilt from Mozilla's source with proprietary blobs removed.",
+    "basedOn": "Firefox for Android",
+    "status": "active",
+    "openSource": true,
+    "description": "Firefox for Android rebuilt by F-Droid without proprietary libraries, so it updates from the free-software catalogue instead of Google Play.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "extensions",
+      "sync"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/org.mozilla.fennec_fdroid/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://f-droid.org/packages/org.mozilla.fennec_fdroid/",
+    "repo": "https://gitlab.com/relan/fennecbuild",
+    "logo": "firefox",
+    "note": "F-Droid rebuilds usually land after Mozilla's Play Store release, so a security fix can reach you days or weeks later.",
+    "scoreWhy": "The cleanest way to run Firefox without Google's services: same Gecko engine, add-ons and sync, no Play Store. The trade-off is update timing and the occasional site that depends on Google Play Services.",
+    "sources": [
+      "https://f-droid.org/packages/org.mozilla.fennec_fdroid/"
+    ]
+  },
+  {
+    "id": "mull",
+    "name": "Mull",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Hardened Gecko, from DivestOS.",
+    "basedOn": "Firefox for Android",
+    "status": "discontinued",
+    "openSource": true,
+    "description": "DivestOS's privacy-hardened Firefox, for years the default de-googled recommendation for Android. Discontinued in December 2024 with the rest of DivestOS.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "ad-blocking",
+      "rip"
+    ],
+    "stores": {
+      "direct": "https://github.com/Divested-Mobile/Mull-Fenix"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 5,
+      "experience": 2,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "partial",
+    "extensions": "full",
+    "adblock": "built-in",
+    "website": "https://divestos.org/",
+    "repo": "https://github.com/Divested-Mobile/Mull-Fenix",
+    "logo": null,
+    "note": "Last build was Firefox 133. DivestOS ended in December 2024 and its repositories were archived; IronFox is the fork that continues the work.",
+    "scoreWhy": "When it shipped, Mull was the strongest privacy build on Android. With no updates since Firefox 133 it is a security risk now: keep it only as history, not as a daily browser.",
+    "sources": [
+      "https://github.com/Divested-Mobile/Mull-Fenix",
+      "https://gitlab.com/fdroid/fdroiddata/-/issues/3449"
+    ]
+  },
+  {
+    "id": "iceraven",
+    "name": "Iceraven",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, from a Fenix fork that exposes about:config.",
+    "basedOn": "Firefox for Android",
+    "status": "active",
+    "openSource": true,
+    "description": "A community Fenix fork that unlocks about:config and a wider add-on set than stock Firefox, published as signed APKs on GitHub only.",
+    "tags": [
+      "extensions"
+    ],
+    "stores": {
+      "direct": "https://github.com/fork-maintainers/iceraven-browser/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://github.com/fork-maintainers/iceraven-browser",
+    "repo": "https://github.com/fork-maintainers/iceraven-browser",
+    "logo": null,
+    "note": "No store at all: you install and update it from GitHub, so update checks are manual. Version numbers (2.x) track Fenix releases rather than Firefox.",
+    "scoreWhy": "Everything Firefox for Android leaves locked away is available here, from about:config to the full add-on catalogue. Being a one-team fork outside any store means slower fixes and manual updates.",
+    "sources": [
+      "https://github.com/fork-maintainers/iceraven-browser",
+      "https://github.com/fork-maintainers/iceraven-browser/releases"
+    ]
+  },
+  {
+    "id": "privacy-browser",
+    "name": "Privacy Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Uses Android's System WebView: the engine comes from the OS, not the app.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "Stoutner's deliberately spartan browser: JavaScript, cookies, DOM storage and form data are off by default and enabled per site.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "minimal"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/com.stoutner.privacybrowser.standard/",
+      "play": "https://play.google.com/store/apps/details?id=com.stoutner.privacybrowser.standard",
+      "amazon": "https://www.amazon.com/dp/B0B9SPX4ZP"
+    },
+    "price": {
+      "model": "paid",
+      "note": "Free on F-Droid; the Play Store build is paid"
+    },
+    "scores": {
+      "privacy": 5,
+      "experience": 2,
+      "customisation": 3,
+      "lightness": 4,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.stoutner.com/privacy-browser-android/",
+    "repo": null,
+    "logo": null,
+    "note": "Its engine is the phone's WebView, so security updates depend on the ROM's WebView, not on the app. Most sites break until you enable JavaScript for them.",
+    "scoreWhy": "Nothing is allowed to run unless you say so, which is the strongest default privacy on Android. It is slow and fiddly to browse with, and the WebView engine decision belongs to the ROM.",
+    "sources": [
+      "https://www.stoutner.com/privacy-browser-android/"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "vanadium",
+    "name": "Vanadium",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Hardened Chromium that also provides GrapheneOS's WebView.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": true,
+    "description": "GrapheneOS's hardened Chromium: it ships with the OS, provides the WebView every app uses, and has no separate build for other Android ROMs.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "ad-blocking"
+    ],
+    "stores": {
+      "grapheneos": "https://grapheneos.org/usage"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://grapheneos.org/features",
+    "repo": "https://github.com/GrapheneOS/Vanadium",
+    "logo": null,
+    "note": "Vanadium only exists on GrapheneOS and is updated with the OS. The usage guide lists always-incognito and state partitioning as planned, not shipped.",
+    "scoreWhy": "A Chromium that is patched harder than any store browser and is the only engine on the phone. You get security and stability, not features: few customisation options and no extensions.",
+    "sources": [
+      "https://grapheneos.org/usage",
+      "https://github.com/GrapheneOS/Vanadium"
+    ]
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium, with desktop Chrome extension support bolted on.",
+    "basedOn": "Chromium",
+    "status": "discontinued",
+    "openSource": true,
+    "description": "The browser that brought desktop Chrome extensions to Android, archived in 2025 after its developer moved to Microsoft Edge.",
+    "tags": [
+      "extensions",
+      "rip"
+    ],
+    "stores": {
+      "direct": "https://github.com/kiwibrowser/src.next/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 2,
+      "lowConfidence": true
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://kiwibrowser.com/",
+    "repo": "https://github.com/kiwibrowser/src.next",
+    "logo": null,
+    "note": "The final release was Chromium 137 in April 2025, and its notes say Kiwi will get no further engine updates. The developer now works on Edge.",
+    "scoreWhy": "For years the only sane way to run Chrome extensions on a phone. Without engine updates it accumulates Chromium vulnerabilities, so it belongs in the retired section, not on your home screen.",
+    "sources": [
+      "https://github.com/kiwibrowser/src.next/releases"
+    ]
+  },
+  {
+    "id": "lemur",
+    "name": "Lemur Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium, with a desktop-style extension sidebar.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "A Chromium browser that loads Chrome Web Store and Edge extensions with resizable pop-up panels, sold as an extension-first phone browser.",
+    "tags": [
+      "extensions"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.lemurbrowser.ext"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 2,
+      "lowConfidence": true
+    },
+    "sync": "partial",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://www.lemurbrowser.com/",
+    "repo": null,
+    "logo": null,
+    "note": "Closed source with no published repository, and no F-Droid or direct-APK channel: Google Play is the only install route.",
+    "scoreWhy": "Extension support on Android without Kiwi's abandonment, with panels that actually work on a phone. There is no public code or independent audit, so trust rests on the listings alone.",
+    "sources": [
+      "https://www.lemurbrowser.com/"
+    ]
+  },
+  {
+    "id": "mises",
+    "name": "Mises Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium, with Chrome extensions and Web3 wallets built in.",
+    "basedOn": "Chromium",
+    "status": "maintenance",
+    "openSource": true,
+    "description": "A Web3-flavoured Chromium browser that runs Chrome extensions and connects to wallets; the project has not shipped a commit since October 2025.",
+    "tags": [
+      "extensions"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=site.mises.browser_stable",
+      "direct": "https://mises.site/download"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 1,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://mises.site/",
+    "repo": "https://github.com/mises-id/mises-browser-core",
+    "logo": null,
+    "note": "The Android package was renamed in September 2025, so updates may need a reinstall. No commits since October 2025.",
+    "scoreWhy": "Extensions plus crypto wallets in one app, aimed at a specific audience. Bundled wallet features and a dormant repository keep it well down the list.",
+    "sources": [
+      "https://mises.site/download",
+      "https://github.com/mises-id/mises-browser-core"
+    ]
+  },
+  {
+    "id": "waterfox-mobile",
+    "name": "Waterfox",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, from the Waterfox fork of Firefox.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "BrowserWorks' Firefox derivative, back on Android: sync, add-ons and Firefox's engine with Waterfox's own privacy defaults and telemetry choices.",
+    "tags": [
+      "privacy",
+      "extensions",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=net.waterfox.android.release"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 4,
+      "customisation": 5,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://www.waterfox.net/download/",
+    "repo": "https://github.com/BrowserWorks/Waterfox",
+    "logo": "waterfox",
+    "note": "The Android build is Play-only: there is no F-Droid or direct APK channel, which is unusual for a Firefox fork.",
+    "scoreWhy": "Gecko and add-ons with fewer default connections than Firefox, and a slightly calmer interface. It is a small team chasing Mozilla's release train, and the missing APK channel limits who can use it.",
+    "sources": [
+      "https://www.waterfox.net/download/",
+      "https://github.com/BrowserWorks/Waterfox"
+    ]
+  },
+  {
+    "id": "bromite",
+    "name": "Bromite",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Blink, with ad-blocking and privacy patches.",
+    "basedOn": "Chromium",
+    "status": "discontinued",
+    "openSource": true,
+    "description": "The original de-googled Chromium for Android and the ancestor of Cromite, frozen at Chromium 108 since December 2022.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "rip"
+    ],
+    "stores": {
+      "direct": "https://www.bromite.org/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 2,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.bromite.org/",
+    "repo": "https://github.com/bromite/bromite",
+    "logo": null,
+    "note": "No release since December 2022 and its F-Droid repository is gone. Every Chromium vulnerability since then is unpatched.",
+    "scoreWhy": "Historically important: Bromite proved a de-googled Chromium with an ad blocker could work. Today it is four years of unpatched engine, so it is listed for reference only.",
+    "sources": [
+      "https://www.bromite.org/",
+      "https://github.com/bromite/bromite"
+    ]
+  },
+  {
+    "id": "firefox-esr",
+    "name": "Firefox ESR",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "gecko"
+    },
+    "engineNote": "Gecko, the desktop build, running on a phone screen.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "The desktop Firefox that Debian, Mobian, PureOS and postmarketOS package: the full add-on catalogue on a phone, with a desktop interface.",
+    "tags": [
+      "privacy",
+      "extensions",
+      "sync",
+      "mainstream"
+    ],
+    "stores": {
+      "postmarketos": "https://pkgs.alpinelinux.org/packages?name=firefox",
+      "debian": "https://packages.debian.org/stable/firefox-esr",
+      "flathub": "https://flathub.org/apps/org.mozilla.firefox"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 5,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "website": "https://www.mozilla.org/firefox/",
+    "repo": null,
+    "logo": "firefox",
+    "note": "There is no touch-optimised mobile build: you get the desktop UI, desktop add-ons and a title bar. Mobian and PureOS ship the ESR branch, which is older than release Firefox.",
+    "scoreWhy": "The only browser on a Linux phone with the full desktop add-on catalogue and real sync. It is a desktop interface on a 6-inch screen, and the versions packaged by distributions trail Mozilla.",
+    "sources": [
+      "https://pkgs.alpinelinux.org/packages?name=firefox",
+      "https://packages.debian.org/stable/firefox-esr"
+    ]
+  },
+  {
+    "id": "epiphany",
+    "name": "GNOME Web",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "webkit"
+    },
+    "engineNote": "WebKitGTK, the same engine family as Safari.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "GNOME's Epiphany browser: WebKitGTK, a touch-friendly interface, Web Apps and support for WebExtensions on a Linux phone.",
+    "tags": [
+      "privacy",
+      "minimal",
+      "lightweight"
+    ],
+    "stores": {
+      "flathub": "https://flathub.org/apps/org.gnome.Epiphany",
+      "debian": "https://apps.gnome.org/Epiphany/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 4,
+      "minimalism": 5
+    },
+    "sync": "no",
+    "extensions": "limited",
+    "adblock": "extension",
+    "website": "https://apps.gnome.org/Epiphany/",
+    "repo": "https://gitlab.gnome.org/GNOME/epiphany",
+    "logo": "epiphany",
+    "note": "WebKitGTK means some sites behave differently than on Chromium or Gecko. WebExtensions can be installed from files, but not from a store.",
+    "scoreWhy": "The lightest real browser on a Linux phone and the one most comfortable with a touchscreen. WebKit compatibility is the weak spot, and there is no sync or profile system.",
+    "sources": [
+      "https://apps.gnome.org/Epiphany/",
+      "https://flathub.org/apps/org.gnome.Epiphany"
+    ]
+  },
+  {
+    "id": "angelfish",
+    "name": "Angelfish",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "blink"
+    },
+    "engineNote": "QtWebEngine, which is Chromium under the hood.",
+    "basedOn": "Chromium (QtWebEngine)",
+    "status": "active",
+    "openSource": true,
+    "description": "KDE's mobile browser for Plasma Mobile: tabs adapted to a small screen, a touch-friendly address bar and settings that respect the desktop.",
+    "tags": [
+      "minimal"
+    ],
+    "stores": {
+      "flathub": "https://flathub.org/apps/org.kde.angelfish",
+      "postmarketos": "https://pkgs.alpinelinux.org/packages?name=angelfish"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://apps.kde.org/angelfish/",
+    "repo": "https://invent.kde.org/plasma-mobile/angelfish",
+    "logo": null,
+    "note": "Engine updates follow Qt releases, so Chromium security fixes arrive when KDE's Qt is rebuilt, not when Chromium ships.",
+    "scoreWhy": "The best touch experience on Plasma Mobile: proper tab strip, sensible defaults, no clutter. Chromium via QtWebEngine means both good site compatibility and a slower security cadence.",
+    "sources": [
+      "https://apps.kde.org/angelfish/",
+      "https://flathub.org/apps/org.kde.angelfish"
+    ]
+  },
+  {
+    "id": "sailfish-browser",
+    "name": "Sailfish Browser",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "gecko"
+    },
+    "engineNote": "Gecko with Sailfish's Silica interface on top.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "The browser built into Sailfish OS: a Gecko engine behind a native Qt interface, updated through Jolla's store and system updates.",
+    "tags": [
+      "privacy",
+      "minimal"
+    ],
+    "stores": {
+      "jolla": "https://jolla.com/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://sailfishos.org/",
+    "repo": "https://github.com/sailfishos/sailfish-browser",
+    "logo": null,
+    "note": "Not installable on other systems: it ships with Sailfish and updates with the OS. Add-ons from Mozilla's store are not supported.",
+    "scoreWhy": "A coherent phone browser with real Gecko rendering and no tracking business behind it. No add-ons, no sync and slow updates through Jolla's release cycle.",
+    "sources": [
+      "https://github.com/sailfishos/sailfish-browser",
+      "https://sailfishos.org/"
+    ]
+  },
+  {
+    "id": "morph-browser",
+    "name": "Morph Browser",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "blink"
+    },
+    "engineNote": "QtWebEngine, recently moved to Chromium 134 and then 140.",
+    "basedOn": "Chromium (QtWebEngine)",
+    "status": "active",
+    "openSource": true,
+    "description": "The default browser of Ubuntu Touch, rebuilt around a current Chromium after years on an old engine: tabs, bookmarks, history and a touch-first interface.",
+    "tags": [
+      "minimal"
+    ],
+    "stores": {
+      "openstore": "https://open-store.io/app/morph-browser"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 1,
+      "lightness": 3,
+      "minimalism": 3
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://ubports.com/",
+    "repo": "https://gitlab.com/ubports/development/core/morph-browser",
+    "logo": null,
+    "note": "It spent years on Chromium 87 before the jump to 134 in Ubuntu Touch 24.04; hardware video decoding was reported broken afterwards.",
+    "scoreWhy": "Ubuntu Touch's browser is finally current, and it is usable one-handed. Nothing can be customised and there is no tracker blocking or sync.",
+    "sources": [
+      "https://gitlab.com/ubports/development/core/morph-browser",
+      "https://ubports.com/blog/ubports-news-1/ubuntu-touch-24-04-2-0-and-24-04-1-4-release-4007"
+    ]
+  },
+  {
+    "id": "qutebrowser-mobile",
+    "name": "qutebrowser",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "blink"
+    },
+    "engineNote": "QtWebEngine, driven by keyboard commands and a config file.",
+    "basedOn": "Chromium (QtWebEngine)",
+    "status": "active",
+    "openSource": true,
+    "description": "A keyboard-driven browser that happens to run on Linux phones: modal commands, a config file and host-based ad blocking, with no touch UI at all.",
+    "tags": [
+      "minimal",
+      "lightweight"
+    ],
+    "stores": {
+      "debian": "https://www.qutebrowser.org/",
+      "flathub": "https://flathub.org/apps/org.qutebrowser.qutebrowser"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 4,
+      "lightness": 4,
+      "minimalism": 5
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://www.qutebrowser.org/",
+    "repo": "https://github.com/qutebrowser/qutebrowser",
+    "logo": "qutebrowser",
+    "note": "Practical only with a physical keyboard, such as the PinePhone keyboard case. The Flathub listing is marked end-of-life; distribution packages are the live channel.",
+    "scoreWhy": "Unbeatable on memory and clutter if you have a keyboard, with scripting and keyboard commands no phone browser offers. Without one it is nearly unusable, and engine updates ride the distribution's Qt.",
+    "sources": [
+      "https://github.com/qutebrowser/qutebrowser",
+      "https://flathub.org/apps/org.qutebrowser.qutebrowser"
+    ],
+    "dailyDriver": false
+  },
+  {
+    "id": "netsurf-mobile",
+    "name": "NetSurf",
+    "platforms": [
+      "linux"
+    ],
+    "engines": {
+      "linux": "other"
+    },
+    "engineNote": "Its own layout engine, for HTML 4 and CSS 2-era pages.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "A browser with its own tiny engine, built for machines with almost no RAM. It will fail on most modern JavaScript-heavy sites, and that is the point.",
+    "tags": [
+      "lightweight",
+      "minimal",
+      "experimental"
+    ],
+    "stores": {
+      "debian": "https://www.netsurf-browser.org/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 1,
+      "customisation": 1,
+      "lightness": 5,
+      "minimalism": 5
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://www.netsurf-browser.org/",
+    "repo": "https://github.com/netsurf-browser/netsurf",
+    "logo": null,
+    "note": "Not a replacement for a daily browser: no modern JavaScript, no WebExtensions and limited CSS. Useful for documentation and static pages on very old hardware.",
+    "scoreWhy": "The lightest thing on this wall by an order of magnitude, and the only entry with its own engine. Most of the modern web simply won't render, so it is a curiosity rather than a daily driver.",
+    "sources": [
+      "https://www.netsurf-browser.org/"
+    ],
+    "dailyDriver": false
+  }
+]

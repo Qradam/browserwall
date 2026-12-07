@@ -241,6 +241,44 @@ for (const p of ["/quiz", "/browsers/firefox", "/best/privacy-browsers", "/alter
   const h1 = await page.locator("h1").count();
   check(canon === `https://browserwall.org${p}` && h1 === 1 && ld.includes("WebSite"), `${p}: canonical, one h1, JSON-LD (${ld.join(",")})`);
 }
+// mobile.browserwall.org: built under /mobile/, served at the root of the subdomain (worker/index.js).
+// Uses its own page so the desktop checks below keep their state.
+const mp = await browser.newPage({ viewport: { width: 390, height: 844 } });
+mp.on("pageerror", (e) => errors.push(String(e)));
+await mp.goto("http://localhost:4399/mobile/", { waitUntil: "networkidle" });
+const mtotal = await mp.locator("#grid > .mcard").count();
+check(mtotal === 42, `mobile wall renders all cards (${mtotal})`);
+check((await mp.getAttribute('link[rel="canonical"]', "href")) === "https://mobile.browserwall.org/", "mobile canonical is the subdomain root");
+await mp.fill("#q", "ironfox");
+check((await mp.locator("#grid > .mcard:not([hidden])").count()) === 1, "mobile search 'ironfox' -> 1");
+await mp.fill("#q", "");
+await mp.click('[data-filter="platform"][data-value="android"]');
+const androidCount = await mp.locator("#grid > .mcard:not([hidden])").count();
+check(androidCount > 20 && androidCount < mtotal, `mobile Android filter narrows (${androidCount})`);
+check(mp.url().includes("platform=android"), "mobile filters in URL");
+await mp.click('[data-filter="store"][data-value="f-droid"]');
+const fdroidCount = await mp.locator("#grid > .mcard:not([hidden])").count();
+check(fdroidCount >= 1 && fdroidCount < androidCount, `mobile F-Droid filter narrows further (${fdroidCount})`);
+await mp.click("#reset");
+check((await mp.locator("#grid > .mcard:not([hidden])").count()) === mtotal, "mobile reset restores all");
+await mp.click('[data-toggle="norip"]');
+const mAlive = await mp.locator("#grid > .mcard:not([hidden])").count();
+check(mAlive === mtotal - 4, `mobile 'hide RIP' drops the four discontinued browsers (${mAlive})`);
+await mp.reload({ waitUntil: "networkidle" });
+check((await mp.locator("#grid > .mcard:not([hidden])").count()) === mAlive, "mobile filter state survives a reload");
+await mp.screenshot({ path: "data/screens/mobile-wall.png", fullPage: true });
+await mp.close();
+
+for (const [width, path] of [[390, "/mobile/"], [360, "/mobile/browsers/firefox-mobile"], [360, "/mobile/best/f-droid"], [360, "/mobile/stores"]]) {
+  const mp = await browser.newPage({ viewport: { width, height: 820 } });
+  const merrs = [];
+  mp.on("pageerror", (e) => merrs.push(String(e)));
+  await mp.goto(`http://localhost:4399${path}`, { waitUntil: "networkidle" });
+  const overflow = await mp.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  check(!overflow && merrs.length === 0, `mobile: no overflow or JS errors at ${width}px on ${path}`);
+  await mp.close();
+}
+
 const rankedLinks = await page.$$eval(".ranked h3 a", (as) => as.map((a) => a.getAttribute("href")));
 check(rankedLinks.length >= 5 && rankedLinks.every((h) => h.startsWith("/browsers/")), "alternatives link to browser pages");
 

@@ -3,7 +3,8 @@
 {
   "name": "browserwall",
   "compatibility_date": "2026-11-17",
-  // Only browserwall.org serves the site: no *.workers.dev URL or preview URLs (avoids duplicate copies for search engines).
+  // Only browserwall.org and mobile.browserwall.org serve the site: no *.workers.dev URL or preview URLs
+  // (avoids duplicate copies for search engines). Both hostnames point at this Worker as custom domains.
   "workers_dev": false,
   "preview_urls": false,
   // Tiny Worker for Markdown content negotiation ("Accept: text/markdown" -> the page's .md copy).
@@ -15,7 +16,8 @@
     "not_found_handling": "404-page",
     // quiz.html is served at /quiz; /quiz.html and /quiz/ redirect there (matches our canonical URLs).
     "html_handling": "auto-trailing-slash",
-    // Pages go through the Worker; static files are served directly.
-    "run_worker_first": ["/*", "!/_astro/*", "!/logos/*", "!/*.png", "!/*.svg", "!/*.ico", "!/*.txt", "!/*.xml"]
+    // Pages (and .txt/.xml, which differ per host: robots.txt, sitemap.xml, llms.txt) go through the Worker;
+    // static files are served directly.
+    "run_worker_first": ["/*", "!/_astro/*", "!/logos/*", "!/*.png", "!/*.svg", "!/*.ico"]
   }
 }

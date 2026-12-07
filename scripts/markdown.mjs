@@ -51,9 +51,12 @@ for (const file of files) {
   if (!main) continue;
   const title = attr(html, /<title>([^<]*)<\/title>/);
   const description = attr(html, /<meta name="description" content="([^"]*)"/);
-  const url = attr(html, /<link rel="canonical" href="([^"]*)"/) || `${SITE}/${rel.replace(/(index)?\.html$/, "")}`;
+  const canonical = attr(html, /<link rel="canonical" href="([^"]*)"/);
+  // Links inside one page belong to that page's own site: mobile.browserwall.org pages must not point at the desktop host.
+  const origin = canonical ? new URL(canonical).origin : SITE;
+  const url = canonical || `${SITE}/${rel.replace(/(index)?\.html$/, "")}`;
   // Absolute links so the Markdown still works when an agent reads it out of context.
-  const body = td.turndown(main.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE}/`).replace(/<small([^>]*)>/g, "<small$1> – ").replace(/<\/a><a /g, "</a> · <a ").replace(/<\/span>\s*<span/g, "</span> · <span"))
+  const body = td.turndown(main.replace(/(href|src)="\/(?!\/)/g, `$1="${origin}/`).replace(/<small([^>]*)>/g, "<small$1> – ").replace(/<\/a><a /g, "</a> · <a ").replace(/<\/span>\s*<span/g, "</span> · <span"))
     .replace(/^(\s*)-\s{2,}/gm, "$1- ").replace(/^(\s*\d+\.)\s{2,}/gm, "$1 ").replace(/\n{3,}/g, "\n\n").trim();
   const md = `---\ntitle: ${yaml(title)}\ndescription: ${yaml(description)}\nurl: ${url}\n---\n\n${body}\n`;
   writeFileSync(file.replace(/\.html$/, ".md"), md);
