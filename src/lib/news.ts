@@ -18,6 +18,22 @@ export interface NewsPost {
 export const NEWS_KINDS: Record<NewsKind, string> = { release: "Release", industry: "Industry", site: "Site update" };
 
 export const NEWS: NewsPost[] = [
+  { slug: "zen-1-26b-locked-spaces", kind: "release", date: "2026-12-14", browsers: ["zen-browser", "arc", "firefox"],
+    title: "Zen 1.26b adds Touch ID and Windows Hello space locks, plus per-pane split toolbars",
+    short: "Zen 1.26b: locked spaces and split toolbars",
+    description: "Zen Browser 1.26b (December 10, 2026) moves to Firefox 162, lets you lock workspaces with Touch ID or Windows Hello, gives every split-view pane its own address bar, and adds a localhost developer bar." },
+  { slug: "opera-webmcp", kind: "release", date: "2026-12-14", browsers: ["opera", "opera-gx", "opera-air", "opera-neon"],
+    title: "Opera becomes the first browser to support WebMCP, letting sites hand tools to its AI",
+    short: "Opera ships WebMCP for site AI tools",
+    description: "Announced on December 10, 2026 across Opera One, GX, Air and Neon: websites can declare actions via the draft WebMCP standard so Opera AI and Neon Chat call them directly instead of scraping the page." },
+  { slug: "helium-0-23-widevine", kind: "release", date: "2026-12-14", browsers: ["helium"],
+    title: "Helium 0.23.1 moves to Chromium 159 and finally adds opt-in Widevine DRM",
+    short: "Helium 0.23.1: Chromium 159 and opt-in Widevine",
+    description: "Helium 0.23.0 and 0.23.1 (December 7–9, 2026) upgrade to Chromium 159, strip more Google services and dead web APIs, and add an opt-in Widevine prompt so Netflix and Spotify work if you allow them." },
+  { slug: "firefox-162-arc-import", kind: "release", date: "2026-12-14", browsers: ["firefox", "arc", "zen-browser", "floorp", "waterfox", "librewolf"],
+    title: "Firefox 162 locks out the Nova opt-out, strips copied link trackers and imports Arc",
+    short: "Firefox 162: Arc import and Nova locked",
+    description: "Firefox 162 (December 8, 2026) adds an Arc importer two weeks before Arc shuts down, strips tracking parameters on copy-URL shortcuts, locks the browser.nova.enabled toggle and fixes 114 security flaws." },
   { slug: "browserwall-mobile-launch", kind: "site", date: "2026-12-07", browsers: [],
     title: "browserwall mobile is live: phone browsers, scored and mapped to their stores",
     short: "browserwall mobile is live",

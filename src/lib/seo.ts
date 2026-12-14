@@ -123,7 +123,7 @@ export const CATEGORIES: Category[] = [
     intro: "Clean browsers without a wallet, VPN upsell, news feed or AI sidebar you didn't ask for. Minimal is about what's built in and on screen, not memory use – for that, see the lightweight list.", how: "Minimal at \"Top priority\".", state: state({ sliders: { minimal: 4 } }),
     answer: (t) => `${t[0]?.browser.name} is the cleanest everyday browser right now: ungoogled Chromium with uBlock Origin built in and no account, sync, AI or news feed. On Linux, GNOME Web is the minimal default. If you want Firefox add-ons, Mullvad Browser and LibreWolf strip Firefox down the furthest.`,
     picks: {
-      helium: { why: "No account, sync, AI, news feed or telemetry – just tabs, uBlock Origin and Chrome extensions. Still in beta, and without Widevine some DRM video won't play.", who: "Chrome users who want Chrome without the extras." },
+      helium: { why: "No account, sync, AI, news feed or telemetry – just tabs, uBlock Origin and Chrome extensions. Still in beta, with Widevine DRM now available as an opt-in prompt for streaming.", who: "Chrome users who want Chrome without the extras." },
       epiphany: { why: "One clean GNOME interface with no extension store to manage and nothing to rearrange.", who: "GNOME users who want the browser to stay out of the way." },
       "mullvad-browser": { why: "Nothing to set up and nothing remembered: always in private mode, no sync, Tor Browser's anti-fingerprinting.", who: "People who want a clean, forgetful browser for searching and research." },
       min: { why: "A sparse interface built around search, with ad blocking and tasks instead of piles of windows.", who: "People who want something simpler than Chrome on Windows, Mac or Linux." },
@@ -159,7 +159,7 @@ export const CATEGORIES: Category[] = [
       firefox: { why: "Uses slightly less RAM than Chromium browsers in tests, and runs the full uBlock Origin, which strips heavy ads from wiki and streaming sites.", who: "Anyone who wants a mainstream browser with a strong ad blocker." },
       librewolf: { why: "uBlock Origin built in and no telemetry. Its fingerprinting protection can break some sites and video players.", who: "Privacy-minded gamers who don't mind adjusting settings." },
       floorp: { why: "Workspaces, split view and web panels let you dock Discord or a stream next to a guide.", who: "Multitaskers on a single monitor." },
-      helium: { why: "Ungoogled Chromium with uBlock Origin built in and no account, sync or AI. Without Widevine, DRM video such as Netflix won't play.", who: "Gamers who need Chrome extensions but not Chrome." },
+      helium: { why: "Ungoogled Chromium with uBlock Origin built in and no account, sync or AI. Widevine DRM is opt-in if you need streaming sites such as Netflix.", who: "Gamers who need Chrome extensions but not Chrome." },
       "brave-origin": { why: "Brave's ad blocking without the crypto wallet, AI, VPN and news feed. Costs $59.99 once on Windows.", who: "People who want Brave minus its extras and are happy to pay once." },
     },
     faq: [

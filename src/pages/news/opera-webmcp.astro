@@ -1,0 +1,34 @@
+---
+// News: Opera ships native WebMCP support (December 10, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Opera is the first browser company to let its built-in AI work with websites' AI tools through WebMCP – Opera blog", href: "https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/" },
+];
+---
+<NewsArticle slug="opera-webmcp" titles={["Opera ships WebMCP so websites can give AI structured tools", "Opera ships WebMCP for site AI tools"]} sources={sources}>
+  <p class="lede">On December 10, 2026, Opera became the first browser maker to implement WebMCP – a draft W3C standard that lets websites expose explicit actions to a browser's built-in AI. It is live across Opera One, Opera GX, Opera Air and Opera Neon.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How WebMCP differs from regular AI agents</h2>
+    <ul class="prose">
+      <li><b>Site-declared tools instead of screen scraping:</b> instead of an agent clicking around fragile buttons or reading raw DOM text, a participating site declares specific functions (such as searching products, booking a table or adding items to a cart) for Opera AI and Neon Chat to call.</li>
+      <li><b>Works with cloud and local models:</b> Opera supports WebMCP both through its cloud assistants and its on-device Local AI models.</li>
+      <li><b>Follow-up to Browser Connector:</b> a week earlier Opera shipped <a href="/news/opera-browser-connector">Browser Connector</a> to wire external ChatGPT and Claude accounts into your open tabs via MCP. WebMCP puts the standard on the website side for Opera's own AI.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Permissions and privacy boundaries</h2>
+    <ul class="prose">
+      <li><b>Opt-in per site:</b> site-declared tools are off or gated so you can inspect what a page exposes and toggle WebMCP off per site or globally.</li>
+      <li><b>Confirmation on state changes:</b> actions that modify something – like adding an item to a cart – ask for user confirmation by default.</li>
+      <li><b>Credentials stay local:</b> Opera says WebMCP runs locally in the browser and does not pass your cookies or login credentials to external AI backends.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">WebMCP is still a draft standard and only works on sites that implement it, so this does not change scores for <a href="/browsers/opera">Opera</a>, <a href="/browsers/opera-gx">Opera GX</a>, <a href="/browsers/opera-air">Opera Air</a> or <a href="/browsers/opera-neon">Opera Neon</a>. It is worth watching, though, because Chrome 160 is already testing WebMCP plumbing too. See <a href="/best/agentic-ai-browsers">our AI agent browser list</a> or <a href="/guides/ai-browsers">our guide to AI browsers</a>.</p>
+  </section>
+</NewsArticle>

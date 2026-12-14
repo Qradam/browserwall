@@ -1,0 +1,38 @@
+---
+// News: Firefox 162 (December 8, 2026) – Arc importer, Nova lock, tracker-free URL copy, 114 security fixes.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Firefox 162.0 release notes – firefox.com", href: "https://www.firefox.com/en-US/firefox/162.0/releasenotes/" },
+  { name: "Firefox 162 release notes for developers – MDN", href: "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162" },
+  { name: "Security Vulnerabilities fixed in Firefox 162 (MFSA 2026-136) – Mozilla", href: "https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/" },
+  { name: "Nova UI can't be disabled in Firefox 162 and later – AskVG", href: "https://www.askvg.com/nova-ui-cant-be-disabled-in-mozilla-firefox-162-and-later-versions/" },
+];
+---
+<NewsArticle slug="firefox-162-arc-import" titles={["Firefox 162: Arc import, cleaner links and Nova locked", "Firefox 162: Arc import and Nova locked"]} sources={sources}>
+  <p class="lede">Firefox 162 shipped on December 8, 2026. Following through on what Mozilla warned during <a href="/news/firefox-161-nova">Firefox 161</a>, the toggle that turned off the Nova redesign is now locked in <code>about:config</code>. The update also adds an Arc importer two weeks before Arc stops working, strips tracking parameters when you copy a URL by shortcut, and fixes 114 security flaws.</p>
+
+  <section aria-labelledby="users">
+    <h2 id="users">What changed for everyday use</h2>
+    <ul class="prose">
+      <li><b>Arc browser import:</b> Firefox can now pull in Arc data – including Spaces and favorites – as bookmarks. With <a href="/news/arc-shutdown-december-22">Arc shutting down on December 22</a>, this lands right before the deadline.</li>
+      <li><b>Nova is locked on:</b> <code>browser.nova.enabled</code> is now locked to true inside <code>about:config</code>. Advanced users can still unlock it with an enterprise <code>autoconfig.js</code> and <code>firefox.cfg</code> file for now, until Mozilla removes the old interface code entirely.</li>
+      <li><b>Clean copy-URL shortcuts:</b> using a keyboard shortcut to copy the current tab's URL now strips common tracking parameters automatically. No shortcut is bound by default, so set one in <code>about:keyboard</code> if you want it.</li>
+      <li><b>Desktop fixes:</b> adds the <code>--start-maximized</code> command-line flag, restores window positions properly on GNOME 51+ under Wayland, adds macOS native right-click word selection and Edit-menu Find selection, and rolls out Firefox Suggest in Canada.</li>
+      <li><b>Android ETP &amp; tab groups:</b> Standard Enhanced Tracking Protection on Android adds stronger fingerprinting protection, and long-pressing a link lets you save it straight into a tab group.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="dev">
+    <h2 id="dev">Security and web platform updates</h2>
+    <ul class="prose">
+      <li><b>114 security fixes:</b> Mozilla's MFSA 2026-136 advisory lists 114 CVE fixes across Firefox 162 (including sandbox-escape and use-after-free bugs in IPC, Places and Networking).</li>
+      <li><b>Web platform:</b> adds <code>ReadableStream</code> streaming uploads in Fetch, Declarative Web Push (notifications without requiring an active service worker), multiple import maps, CSS <code>background-clip: border-area</code>, and <code>headingoffset</code> / <code>headingreset</code>.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">No score changes for <a href="/browsers/firefox">Firefox</a>. If you want Firefox's engine and add-ons without Mozilla's Nova layout, <a href="/browsers/floorp">Floorp</a>, <a href="/browsers/waterfox">Waterfox</a> and <a href="/browsers/zen-browser">Zen Browser</a> are still the cleanest routes – see <a href="/best/firefox-based-browsers">all Firefox-based browsers</a> or <a href="/alternatives/arc">our Arc alternatives</a>.</p>
+  </section>
+</NewsArticle>
