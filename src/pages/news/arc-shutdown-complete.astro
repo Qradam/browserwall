@@ -1,0 +1,39 @@
+---
+// News: Arc shut down on December 22, 2026.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Arc sunset: key dates and what to expect – Arc Help Center", href: "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect" },
+  { name: "Arc Browser for Mac and Windows shuts down today – MacRumors", href: "https://www.macrumors.com/2026/12/22/arc-browser-shuts-down-today/" },
+  { name: "The Arc browser is dead. It's also everywhere – The Verge", href: "https://www.theverge.com/tech/1060746/arc-browser-shutdown-alternatives-legacy" },
+  { name: "A farewell to Arc – The Browser Company", href: "https://arc.net/farewell" },
+];
+---
+<NewsArticle slug="arc-shutdown-complete" titles={["Arc is gone: desktop Arc no longer opens", "Arc has shut down"]} sources={sources}>
+  <p class="lede">On December 22, 2026, Arc for Mac and Windows stopped working. Accounts were deactivated, Arc services went offline, and Arc Search for Android left the Play Store. The Browser Company is putting its security work into Dia. If you still have Arc data on disk, you can still export it or import it into Dia; the company says it can no longer retrieve account data from its servers.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What actually stopped</h2>
+    <ul class="prose">
+      <li><b>Desktop Arc:</b> opening the app now shows a thank-you note and a button to download Dia. You cannot sign in.</li>
+      <li><b>Accounts:</b> deactivated on December 22. Personal data tied to the account is deleted within 30 days. Local data on your computer stays until you delete it.</li>
+      <li><b>Arc Search for Android:</b> removed from Google Play. An already-installed copy keeps working as a basic browser, without sync or the old AI features.</li>
+      <li><b>Arc Search for iPhone:</b> still opens as a basic browser. Sync and Browse for Me already ended on November 23.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why they pulled the plug</h2>
+    <p class="prose">The Browser Company says keeping Arc secure became unsustainable as vulnerability volume rose. Open-sourcing Arc or selling it was ruled out because the Arc Development Kit is part of Dia. That is their account. The practical result is the same: an unmaintained Chromium browser is not a safe daily driver, even if a leftover copy still launches a farewell screen.</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">Where to go</h2>
+    <p class="prose">Dia is the official successor and can still import Arc data from a machine that has Arc installed. If you wanted Arc's sidebar rather than Dia's assistant, <a href="/browsers/zen-browser">Zen</a>, <a href="/browsers/cra">Cra</a> and <a href="/browsers/dew">Dew</a> are the closer matches. Cra 1.0 shipped a week before the shutdown and has an iPhone app. The older <a href="/news/arc-shutdown-december-22">export checklist</a> still applies to files left on disk.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/arc">Arc</a> stays on the desktop wall as discontinued. <a href="https://mobile.browserwall.org/browsers/arc-search">Arc Search</a> stays on the mobile wall as a leftover iOS app. We added <a href="/browsers/cra">Cra</a> earlier this month and now list <a href="https://mobile.browserwall.org/browsers/cra-ios">Cra for iPhone</a> on the phone wall.</p>
+  </section>
+</NewsArticle>

@@ -34,7 +34,8 @@ const faq = [
   { q: `Is ${b.name} open source?`, a: b.openSource ? "Yes, the source code is public, so the build can be audited and, on Android, rebuilt by F-Droid." : "No, it is proprietary software. Trust comes from the developer's privacy policy and independent audits, if any." },
 ];
 const crumbs = [{ name: "Wall", path: "/" }, { name: b.name, path: `/browsers/${b.id}` }];
-const title = mTitle(`${b.name} for iOS & Android: scores & stores`, `${b.name}: mobile browser scores`);
+const platLabel = b.platforms.map((p) => (p === "ios" ? "iOS" : p === "android" ? "Android" : "Linux")).join(" & ");
+const title = mTitle(`${b.name} for ${platLabel}: scores & stores`, `${b.name}: mobile browser scores`);
 const description = `${b.description} ${platforms.map((p) => p.label).join(", ")}. Scores: privacy ${b.scores.privacy}/5, experience ${b.scores.experience}/5, customisation ${b.scores.customisation}/5.`.slice(0, 300);
 const jsonLd = [softwareLd(b), breadcrumbLd(crumbs), faqLd(faq)];
 const relatedLists = mobileCategories.filter((c) => rankMobile(c).slice(0, 10).some((x) => x.id === b.id)).slice(0, 4);

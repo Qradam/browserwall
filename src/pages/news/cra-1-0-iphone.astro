@@ -1,0 +1,33 @@
+---
+// News: Cra 1.0 and Cra for iPhone (December 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Cra 1.0 release notes", href: "https://crabrowser.app/release-notes/1-0-0-cra-1-0" },
+  { name: "Cra changelog", href: "https://crabrowser.app/changelog" },
+  { name: "Cra for iPhone", href: "https://crabrowser.app/iphone" },
+  { name: "Cra Browser on the App Store", href: "https://apps.apple.com/us/app/cra-browser/id6834101298" },
+];
+---
+<NewsArticle slug="cra-1-0-iphone" titles={["Cra 1.0 and Cra for iPhone", "Cra hits 1.0"]} sources={sources}>
+  <p class="lede">Cra 1.0 shipped on December 15, 2026, a week before Arc stopped working. It is the stable open-source Arc clone for macOS: Spaces, pinned tabs, Peek, Little Windows and a one-step Arc import, on Chromium. The iPhone app is a separate browser, already on the App Store, with ad blocking and on-device Browse for Me.</p>
+
+  <section aria-labelledby="mac">
+    <h2 id="mac">What 1.0 added on the Mac</h2>
+    <ul class="prose">
+      <li><b>Tab containers</b> for Personal, Work, Banking and Shopping, so two accounts on one site can sit in the same Space.</li>
+      <li><b>Arc import</b> for spaces, pinned tabs, folders and passwords. The developer says import from disk still works after Arc's shutdown.</li>
+      <li><b>Follow-up patches</b> 1.0.2 and 1.0.3 brought Chrome security fixes, custom search engines and containers per profile.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="phone">
+    <h2 id="phone">The iPhone app is a real browser</h2>
+    <p class="prose">Cra for iPhone is not a remote control for the Mac app. It has tabs, a search sheet, reader mode, downloads and a built-in blocker. Browse for Me and Summarize run on Apple Intelligence when the phone has it; nothing is sent to an AI service. Spaces can sync from Cra for Mac through iCloud. It is still 0.1.x, with a handful of App Store ratings, so treat it as a young daily driver.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/cra">Cra</a> stays on the desktop wall with estimated scores. <a href="https://mobile.browserwall.org/browsers/cra-ios">Cra for iPhone</a> is now on the mobile wall. If you are leaving Arc, also see <a href="/news/arc-shutdown-complete">what shut down on December 22</a>.</p>
+  </section>
+</NewsArticle>

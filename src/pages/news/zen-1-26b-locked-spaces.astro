@@ -1,0 +1,28 @@
+---
+// News: Zen Browser 1.26b (December 10, 2026) – Firefox 162 base, locked spaces, split-view toolbars, Developer Mode.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Zen Browser 1.26b release notes – GitHub", href: "https://github.com/zen-browser/desktop/releases/tag/1.26b" },
+  { name: "Zen Browser release notes", href: "https://zen-browser.app/release-notes/" },
+  { name: "Security Vulnerabilities fixed in Firefox 162 (MFSA 2026-136) – Mozilla", href: "https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/" },
+];
+---
+<NewsArticle slug="zen-1-26b-locked-spaces" titles={["Zen 1.26b adds locked spaces, split toolbars and Firefox 162", "Zen 1.26b: locked spaces and split toolbars"]} sources={sources}>
+  <p class="lede">Zen Browser released 1.26b on December 10, 2026, two weeks before <a href="/news/arc-shutdown-december-22">Arc shuts down</a>. Built on Firefox 162, the update overhauls split views, lets you lock workspaces with Touch ID or Windows Hello, and adds a dedicated toolbar for local development.</p>
+
+  <section aria-labelledby="new">
+    <h2 id="new">What's new in 1.26b</h2>
+    <ul class="prose">
+      <li><b>Lockable Spaces:</b> right-clicking a workspace now lets you lock it so its tabs stay hidden until you verify with Touch ID or your password on macOS, or Windows Hello or your PIN on Windows. Locked spaces re-lock on sleep or after five minutes of inactivity.</li>
+      <li><b>Reworked split views:</b> every split pane now has its own toolbar with its URL, site info and a layout menu to move panes, add a split on any side, separate a tab or switch between stacked and side-by-side layouts. Pane toolbars can tint to match the page.</li>
+      <li><b>Localhost Developer Mode:</b> pages served from <code>localhost</code> automatically show a toolbar with the full URL and one-click shortcuts to the Inspector, Web Console and Network Monitor (toggleable per site).</li>
+      <li><b>Firefox 162 base and macOS fixes:</b> inherits Mozilla's MFSA 2026-136 security patches, fixes empty bookmark menus on macOS Tahoe, speeds up the floating search bar, fixes 1Password autofill in Little Zen, and adds native macOS right-click word selection.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">No score changes for <a href="/browsers/zen-browser">Zen Browser</a>, which already sits near the top for privacy-minded Arc refugees. If you are moving off Arc before December 22, see <a href="/compare/zen-browser-vs-arc">Zen vs Arc</a> or <a href="/alternatives/arc">all Arc alternatives</a>.</p>
+  </section>
+</NewsArticle>

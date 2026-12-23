@@ -14,7 +14,9 @@
   "nyxt": "Nyxt 5.x can swap WebKitGTK for a Chromium (CEF) renderer; it runs on Linux and macOS, not Windows.",
   "tabbit": "Made by Meituan's GN06 team: free, closed source, with a paid tier for higher agent limits.",
   "vox": "Alpha: a Ladybird codebase ported to V, mostly one developer, a licence that is not OSI-standard, and speed and RAM claims that are the project's own benchmarks.",
-  "cra": "Free and MIT-licensed, on Chromium with a WebKit fallback that takes over when a site's Widevine copy fails, so DRM streaming still plays.",
+  "cra": "Reached 1.0 on December 15, 2026. Free and MIT-licensed, on Chromium with a WebKit fallback for DRM video. The iPhone app is a separate open-source browser.",
   "yalqen": "Open source under MIT. The site lists macOS; the repository also mentions an experimental Linux preview.",
-  "aster": "Free, about 15 MB, built by a solo developer; the source is on GitHub without a standard open-source licence."
+  "aster": "Free, about 15 MB, built by a solo developer; the source is on GitHub without a standard open-source licence.",
+  "mcafee-sentry": "Launched December 16, 2026 for Windows and macOS in the US. No McAfee account is required. McAfee has not published a Sentry-specific privacy notice; its general notice says products may collect device IDs, telemetry and domains visited for threat detection.",
+  "helium": "Helium 0.23.1 (December 9, 2026) added opt-in Widevine DRM, so Netflix, Spotify and similar sites can play if you allow the component."
 }

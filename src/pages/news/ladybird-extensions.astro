@@ -1,0 +1,33 @@
+---
+// News: Ladybird extensions (December 16–22, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Ladybird 2026.51.0 release notes", href: "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0" },
+  { name: "Ladybird 2026.52.0 release notes", href: "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0" },
+  { name: "Ladybird browser finally gets support for extensions – PiunikaWeb", href: "https://piunikaweb.com/2026/12/17/ladybird-browser-finally-gets-support-extensions-theres-a-catch/" },
+];
+---
+<NewsArticle slug="ladybird-extensions" titles={["Ladybird can install extensions now", "Ladybird gets extensions"]} sources={sources}>
+  <p class="lede">On December 16, 2026, Ladybird 2026.51.0 added browser extensions. You install a Firefox-style <code>.xpi</code> or a <code>.zip</code> from a file, not from a store. uBlock Origin works. Six days later, 2026.52.0 added extension sidebars, native messaging and keyboard shortcuts. It is still an alpha: sites break, and the extension API is incomplete.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What works today</h2>
+    <ul class="prose">
+      <li><b>Install from a file:</b> Ladybird menu → Extensions. There is no add-on store.</li>
+      <li><b>Manifest V2:</b> the full uBlock Origin package is the one outside testers have confirmed.</li>
+      <li><b>Manifest V3:</b> partial. Extensions whose background is only a service worker do not work yet.</li>
+      <li><b>Permissions:</b> Ladybird explains what an extension may do before you add it. Later alphas added signature checks and private-window opt-in, off by default.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The catch</h2>
+    <p class="prose">Early 2026.51.0 builds did not verify extension signatures, so the file you pick matters. There is still no automatic update channel for add-ons. Ladybird remains macOS and Linux only, with no Windows build. None of that makes extensions unimportant: ad blocking was one of the reasons the November alpha could not be a daily browser.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/ladybird">Ladybird</a> stays an experimental independent engine. Customisation goes from 1 to 2 because extensions now exist; experience stays 2 because this is still an alpha. The November <a href="/news/ladybird-alpha">alpha launch note</a> is the background.</p>
+  </section>
+</NewsArticle>

@@ -41,7 +41,7 @@ ${mobileBrowsers.map((b) => `- [${b.name}](${u(`/browsers/${b.id}`)}): ${b.descr
 ## Optional
 
 - [Wall](${u("/")}): every mobile browser, filterable by platform, store, open source and feature.
-- [Desktop site](${u("https://browserwall.org/")}): 86 desktop browsers, a tier-list maker and a browser quiz.
+- [Desktop site](${u("https://browserwall.org/")}): the desktop wall, a tier-list maker and a browser quiz.
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

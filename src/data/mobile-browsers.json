@@ -58,7 +58,7 @@
     "basedOn": null,
     "status": "active",
     "openSource": false,
-    "description": "The browser that ships with iOS: fast, efficient and the only one that can be tied to a Home Screen web app, with App Store extensions for ad blocking.",
+    "description": "The iOS browser: efficient, with App Store ad blockers and, since 27.3, Vertical Tabs on iPad and iPhone Duo.",
     "tags": [
       "mainstream",
       "sync",
@@ -82,7 +82,7 @@
     "website": "https://www.apple.com/safari/",
     "repo": null,
     "logo": "safari",
-    "note": "No App Store listing: it is preinstalled with iOS. Ad blockers and other Safari extensions come from the App Store.",
+    "note": "No App Store listing: it is preinstalled with iOS. Safari 27.3 (December 14, 2026) added Vertical Tabs on iPad and iPhone Duo, plus Adaptive Dark Mode.",
     "scoreWhy": "Intelligent Tracking Prevention and no advertising business make it the best default on iPhone, and it is the most efficient browser there. Limited to content blockers for customisation, and tied to an iCloud account for sync.",
     "sources": [
       "https://www.apple.com/safari/"
@@ -296,7 +296,7 @@
     "basedOn": "Chromium",
     "status": "active",
     "openSource": false,
-    "description": "Chromium with a free built-in VPN, an ad blocker, Aria AI and Flow for sending links between phone and desktop \u2013 a lot of features in one app.",
+    "description": "Chromium with a free built-in VPN, an ad blocker, Aria AI and Flow for sending links between phone and desktop – a lot of features in one app.",
     "tags": [
       "mainstream",
       "vpn",
@@ -656,6 +656,140 @@
     ]
   },
   {
+    "id": "via",
+    "name": "Via",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Android System WebView on Android; WebKit on iOS.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A tiny, quiet phone browser: ad blocking, userscripts, per-site settings and a custom homepage, on Android and iPhone.",
+    "tags": [
+      "lightweight",
+      "minimal",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=mark.via.gp",
+      "app-store": "https://apps.apple.com/us/app/via-browser/id1639085829"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 2,
+      "experience": 4,
+      "customisation": 4,
+      "lightness": 5,
+      "minimalism": 4
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://viayoo.com/",
+    "repo": null,
+    "logo": null,
+    "note": "The Android APK is about 4 MB because it uses the phone's WebView. Play's data-safety label says it shares app activity and device IDs with third parties. Userscripts are supported; Chrome and Firefox extensions are not.",
+    "scoreWhy": "Fast, small and unusually configurable for a WebView browser, which is why people keep it on old phones. Privacy is 2: closed source, a Chinese developer, and store labels that admit sharing usage data.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=mark.via.gp",
+      "https://apps.apple.com/us/app/via-browser/id1639085829",
+      "https://viayoo.com/en/docs/privacy-policy.html"
+    ]
+  },
+  {
+    "id": "soul-browser",
+    "name": "Soul Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Android System WebView.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A highly customizable Android browser with ad blocking, video tools, gestures and a layout you can rearrange.",
+    "tags": [
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.mycompany.app.soulbrowser"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free with ads and in-app purchases"
+    },
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 4,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": null,
+    "repo": null,
+    "logo": null,
+    "note": "Closed source, WebView-based, and the Play listing shows ads. Last Play update seen: November 1, 2026.",
+    "scoreWhy": "Users praise the ad blocker and the depth of UI controls. It is not open source, ships ads, and cannot install Chrome extensions, so it sits below Firefox and Brave as a daily driver.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=com.mycompany.app.soulbrowser"
+    ]
+  },
+  {
+    "id": "berry-browser",
+    "name": "Berry Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Android System WebView.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A small Android browser built around remappable toolbars, gestures, per-site controls and a content blocker.",
+    "tags": [
+      "ad-blocking",
+      "lightweight"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=jp.ejimax.berrybrowser"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 4,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://berrybrowser.pages.dev",
+    "repo": null,
+    "logo": null,
+    "note": "About 8–12 MB, updated through December 2026. Play's data-safety label says it collects app activity, diagnostics and device IDs.",
+    "scoreWhy": "The customisation is the point: almost every control can move. It is a one-developer WebView browser, so site compatibility and security updates follow Android's WebView rather than a bundled engine.",
+    "sources": [
+      "https://play.google.com/store/apps/details?id=jp.ejimax.berrybrowser",
+      "https://berrybrowser.pages.dev"
+    ]
+  },
+  {
     "id": "ecosia-mobile",
     "name": "Ecosia",
     "platforms": [
@@ -694,7 +828,7 @@
     "repo": "https://github.com/ecosia/chromium-android-browser",
     "logo": "ecosia-browser",
     "note": "The Android app's Chromium fork is published on GitHub. Ecosia is a not-for-profit foundation owned by its own trust.",
-    "scoreWhy": "Comfortable and unremarkable: a Chromium build with search ads funding climate projects. Privacy sits at 3 \u2013 better than ad-tech browsers, but history and cookies still go to Ecosia's search partner by default.",
+    "scoreWhy": "Comfortable and unremarkable: a Chromium build with search ads funding climate projects. Privacy sits at 3 – better than ad-tech browsers, but history and cookies still go to Ecosia's search partner by default.",
     "sources": [
       "https://www.ecosia.org/browser",
       "https://github.com/ecosia/chromium-android-browser"
@@ -988,6 +1122,58 @@
     ]
   },
   {
+    "id": "norton-neo-mobile",
+    "name": "Norton Neo",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android; WebKit on iOS.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Gen Digital's AI browser on phones: page summaries, a built-in VPN, ad blocking and sync with Neo on the desktop.",
+    "tags": [
+      "ai",
+      "vpn",
+      "ad-blocking",
+      "sync"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=com.norton.neo",
+      "app-store": "https://apps.apple.com/us/app/norton-neo/id6749630719"
+    },
+    "price": {
+      "model": "freemium",
+      "note": "Free; VPN is 5 GB a month unless Neo is the default browser"
+    },
+    "scores": {
+      "privacy": 2,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 1
+    },
+    "sync": "yes",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://neobrowser.ai/",
+    "repo": null,
+    "logo": "norton-neo",
+    "note": "Android shipped in March 2026; iOS followed. Play reviews still mention bookmark crashes. Separate from Norton Private Browser.",
+    "scoreWhy": "A real browser with AI, VPN and blocking in one app. Privacy is 2 because it is a Gen Digital product with an always-present assistant, and early mobile reviews say it is still rough.",
+    "sources": [
+      "https://neobrowser.ai/download",
+      "https://play.google.com/store/apps/details?id=com.norton.neo",
+      "https://apps.apple.com/us/app/norton-neo/id6749630719",
+      "https://us.norton.com/blog/ai/neo-mobile"
+    ]
+  },
+  {
     "id": "avast-browser",
     "name": "Avast Secure Browser",
     "platforms": [
@@ -1167,10 +1353,56 @@
     "repo": null,
     "logo": "arc",
     "note": "Arc's AI features were switched off on 23 November 2026 and the Android build was delisted on 22 December 2026. The iOS app continues as a basic browser without updates.",
-    "scoreWhy": "A tidy interface with automatic tab archiving and aggressive pop-up blocking. Its differentiator, Browse for Me, is gone, and the company has moved on to Dia, so treat it as an app on the way out.",
+    "scoreWhy": "A tidy interface with automatic tab archiving and aggressive pop-up blocking. Its differentiator, Browse for Me, is gone, Arc itself shut down on December 22, 2026, and the iOS app is a leftover without updates.",
     "sources": [
       "https://arc.net/",
       "https://resources.arc.net/hc/en-us/articles/25482329571479-Arc-for-iOS-Android-Arc-Search"
+    ]
+  },
+  {
+    "id": "cra-ios",
+    "name": "Cra",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit, as on every iOS browser.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source Arc Search-style iPhone browser: search-first home, ad blocking, and on-device Browse for Me with Apple Intelligence.",
+    "tags": [
+      "ad-blocking",
+      "ai",
+      "sync",
+      "privacy"
+    ],
+    "stores": {
+      "app-store": "https://apps.apple.com/us/app/cra-browser/id6834101298"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://crabrowser.app/iphone",
+    "repo": "https://github.com/VictorKildahl/cra",
+    "logo": "cra",
+    "note": "On the App Store since late November 2026. Browse for Me and Summarize need Apple Intelligence on iOS 26. Spaces sync from Cra for Mac through iCloud.",
+    "scoreWhy": "No account and no analytics, with blocking on by default. Experience is 3: it is a real browser, but the iPhone app is still 0.1.x and has only a handful of ratings.",
+    "sources": [
+      "https://crabrowser.app/iphone",
+      "https://apps.apple.com/us/app/cra-browser/id6834101298",
+      "https://github.com/VictorKildahl/cra"
     ]
   },
   {
@@ -1270,6 +1502,50 @@
     ]
   },
   {
+    "id": "icab-mobile",
+    "name": "iCab Mobile",
+    "platforms": [
+      "ios"
+    ],
+    "engines": {
+      "ios": "webkit"
+    },
+    "engineNote": "WebKit, as on every iOS browser.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": false,
+    "description": "A long-running paid iPhone browser with profiles, filter lists, download tools and a UI you can rearrange.",
+    "tags": [
+      "ad-blocking"
+    ],
+    "stores": {
+      "app-store": "https://apps.apple.com/us/app/icab-mobile-web-browser/id308111628"
+    },
+    "price": {
+      "model": "paid",
+      "note": "$3.99 on the App Store; tips unlock an icon change"
+    },
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 5,
+      "lightness": 4,
+      "minimalism": 2
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "http://www.icab-mobile.de/",
+    "repo": null,
+    "logo": null,
+    "note": "Updated through November 2026, including iPhone Duo layout fixes. Filters accept EasyList, Adblock Plus and uBlock-style lists.",
+    "scoreWhy": "One of the few iPhone browsers that still treats customisation as the product: profiles, filters, user agents and menus. The interface is dense, which is why minimalism is 2, and it is paid rather than ad-funded.",
+    "sources": [
+      "https://apps.apple.com/us/app/icab-mobile-web-browser/id308111628",
+      "http://www.icab-mobile.de/history.html"
+    ]
+  },
+  {
     "id": "onion-browser",
     "name": "Onion Browser",
     "platforms": [
@@ -1306,7 +1582,7 @@
     "repo": "https://github.com/OnionBrowser/OnionBrowser",
     "logo": null,
     "note": "Apple does not allow non-WebKit engines, so Onion Browser cannot provide the same fingerprinting protection as Tor Browser on desktop; its own documentation warns about this.",
-    "scoreWhy": "The strongest privacy option on iOS: Tor routing, no history, tracker blocking, open source. Awkward for daily browsing \u2013 slow, no tabs in the usual sense, and WebKit's fingerprinting means it is not as anonymous as desktop Tor Browser.",
+    "scoreWhy": "The strongest privacy option on iOS: Tor routing, no history, tracker blocking, open source. Awkward for daily browsing – slow, no tabs in the usual sense, and WebKit's fingerprinting means it is not as anonymous as desktop Tor Browser.",
     "sources": [
       "https://onionbrowser.com/",
       "https://github.com/OnionBrowser/OnionBrowser"
@@ -1357,6 +1633,53 @@
       "https://support.torproject.org/tor-browser/getting-started/installing/"
     ],
     "dailyDriver": false
+  },
+  {
+    "id": "ceno",
+    "name": "Ceno",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, with a peer-to-peer cache for censored or offline networks.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "A Gecko browser from eQualitie that can fetch and share pages peer-to-peer when the normal internet is blocked.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "ad-blocking"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/ie.equalit.ceno/",
+      "play": "https://play.google.com/store/apps/details?id=ie.equalit.ceno",
+      "direct": "https://github.com/ceno-app/ceno-android/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 2,
+      "lightness": 2,
+      "minimalism": 3
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "dailyDriver": false,
+    "website": "https://ceno.app/",
+    "repo": "https://github.com/ceno-app/ceno-android",
+    "logo": null,
+    "note": "Built for censorship circumvention. GitHub released 2.13.2 on December 15, 2026; F-Droid was still on 2.12.2 in November. Optional anonymized metrics are on by default.",
+    "scoreWhy": "A real browser you can use every day, but it is built for blocked networks rather than polish. Privacy 4: nonprofit, open source, no account. Not a general 'best Android' pick.",
+    "sources": [
+      "https://ceno.app/",
+      "https://f-droid.org/packages/ie.equalit.ceno/",
+      "https://github.com/ceno-app/ceno-android/releases/tag/v2.13.2"
+    ]
   },
   {
     "id": "dolphin",
@@ -1491,6 +1814,50 @@
     "sources": [
       "https://ironfoxoss.org/docs/faq/",
       "https://gitlab.com/ironfox-oss/IronFox"
+    ]
+  },
+  {
+    "id": "weblibre",
+    "name": "WebLibre",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, via Mozilla Android Components.",
+    "basedOn": "Firefox",
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source Gecko browser with containers, add-ons, optional Tor routing and on-device AI that stays off until you enable it.",
+    "tags": [
+      "privacy",
+      "extensions",
+      "tor"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/eu.weblibre.gecko/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 2,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "full",
+    "adblock": "built-in",
+    "website": "https://docs.weblibre.eu/",
+    "repo": "https://github.com/FaFre/WebLibre",
+    "logo": null,
+    "note": "F-Droid shipped 0.40.0 on November 17, 2026. Local AI is opt-in. Still pre-1.0.",
+    "scoreWhy": "A real Gecko browser with containers and extensions, not a WebView shell. Privacy 4 for no telemetry and open source; experience 3 because it is young and the F-Droid build is large.",
+    "sources": [
+      "https://f-droid.org/packages/eu.weblibre.gecko/",
+      "https://github.com/FaFre/WebLibre"
     ]
   },
   {
@@ -1712,6 +2079,93 @@
     "dailyDriver": false
   },
   {
+    "id": "foss-browser",
+    "name": "FOSS Browser",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Uses Android's System WebView: the engine comes from the OS, not the app.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source WebView browser with ad blocking, per-site rules, cookie-banner blocking and a one-handed layout.",
+    "tags": [
+      "privacy",
+      "de-googled",
+      "ad-blocking",
+      "lightweight"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/de.baumann.browser/"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 5,
+      "minimalism": 4
+    },
+    "sync": "no",
+    "extensions": "none",
+    "adblock": "built-in",
+    "website": "https://codeberg.org/Gaukler_Faun/FOSS_Browser",
+    "repo": "https://codeberg.org/Gaukler_Faun/FOSS_Browser",
+    "logo": null,
+    "note": "F-Droid 25.2 landed on December 10, 2026. Zero telemetry, according to the project. Security updates depend on the phone's WebView.",
+    "scoreWhy": "A maintained, open-source daily browser for people who want F-Droid and no Google services. Light and quiet, with more per-site control than Chrome. WebView limits process isolation.",
+    "sources": [
+      "https://f-droid.org/packages/de.baumann.browser/",
+      "https://codeberg.org/Gaukler_Faun/FOSS_Browser/releases"
+    ]
+  },
+  {
+    "id": "fulguris",
+    "name": "Fulguris",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Uses Android's System WebView.",
+    "basedOn": null,
+    "status": "active",
+    "openSource": true,
+    "description": "Open-source WebView browser with named sessions, vertical tabs, userscripts and an Adblock Plus-style blocker.",
+    "tags": [
+      "ad-blocking",
+      "de-googled"
+    ],
+    "stores": {
+      "f-droid": "https://f-droid.org/packages/net.slions.fulguris.full.fdroid/",
+      "play": "https://play.google.com/store/apps/details?id=net.slions.fulguris.full.play"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 4,
+      "experience": 3,
+      "customisation": 4,
+      "lightness": 4,
+      "minimalism": 3
+    },
+    "sync": "no",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "website": "https://slions.net/resources/fulguris.10/",
+    "repo": null,
+    "logo": null,
+    "note": "F-Droid 2.1.3 arrived in November 2026, including Android TV tweaks. Userscripts, not Chrome extensions.",
+    "scoreWhy": "Sessions and a real tab panel make it more of a power-user browser than Lightning or Privacy Browser. Open source and on F-Droid; still a WebView app.",
+    "sources": [
+      "https://f-droid.org/packages/net.slions.fulguris.full.fdroid/",
+      "https://slions.net/resources/fulguris.10/updates"
+    ]
+  },
+  {
     "id": "vanadium",
     "name": "Vanadium",
     "platforms": [
@@ -1839,6 +2293,53 @@
     ]
   },
   {
+    "id": "quetta",
+    "name": "Quetta",
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "engines": {
+      "android": "blink",
+      "ios": "webkit"
+    },
+    "engineNote": "Chromium on Android, with Chrome and Edge extensions; WebKit on iOS, without extensions.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": false,
+    "description": "Chromium phone browser with ad blocking, video tools and, on Android, Chrome Web Store and Edge extensions.",
+    "tags": [
+      "extensions",
+      "ad-blocking"
+    ],
+    "stores": {
+      "play": "https://play.google.com/store/apps/details?id=net.quetta.browser",
+      "app-store": "https://apps.apple.com/us/app/quetta-video-private-browser/id6504077999"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 4,
+      "customisation": 4,
+      "lightness": 2,
+      "minimalism": 2
+    },
+    "sync": "partial",
+    "extensions": "full",
+    "adblock": "built-in",
+    "website": "https://www.quetta.net/",
+    "repo": null,
+    "logo": null,
+    "note": "Where many Kiwi users went after Kiwi stopped. Closed source. Desktop Windows and Mac builds are still beta, so this entry is the phone apps only.",
+    "scoreWhy": "Android extensions and a built-in blocker make it a practical Kiwi replacement. Privacy is 3: closed source, opaque team, and analytics you have to turn off. The video tools make the UI busier than Chrome.",
+    "sources": [
+      "https://www.quetta.net/",
+      "https://play.google.com/store/apps/details?id=net.quetta.browser",
+      "https://apps.apple.com/us/app/quetta-video-private-browser/id6504077999",
+      "https://www.quetta.net/features/extensions"
+    ]
+  },
+  {
     "id": "mises",
     "name": "Mises Browser",
     "platforms": [
@@ -1924,6 +2425,49 @@
     "sources": [
       "https://github.com/jqssun/android-titanium-browser",
       "https://play.google.com/store/apps/details?id=io.github.jqssun.helium"
+    ]
+  },
+  {
+    "id": "thorium-android",
+    "name": "Thorium",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "blink"
+    },
+    "engineNote": "Chromium (Blink), Thorium's Android builds.",
+    "basedOn": "Chromium",
+    "status": "active",
+    "openSource": true,
+    "description": "Thorium's Chromium browser for Android, sideloaded as an APK, with the project's performance patches.",
+    "tags": [
+      "experimental"
+    ],
+    "stores": {
+      "direct": "https://github.com/Alex313031/Thorium-Android/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 3,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "partial",
+    "extensions": "none",
+    "adblock": "none",
+    "website": "https://thorium.rocks",
+    "repo": "https://github.com/Alex313031/Thorium-Android",
+    "logo": "thorium",
+    "note": "Not on Play. M159 Android builds appeared in December 2026 from a collaborator while the original maintainer was unavailable. Treat the beta label seriously.",
+    "scoreWhy": "A real Chromium browser, not a WebView wrapper, matching the desktop Thorium project. Sideloading, beta-labelled releases and a maintainer gap keep experience and confidence down.",
+    "sources": [
+      "https://github.com/Alex313031/Thorium-Android/releases",
+      "https://github.com/Alex313031/Thorium-Android",
+      "https://thorium.rocks"
     ]
   },
   {

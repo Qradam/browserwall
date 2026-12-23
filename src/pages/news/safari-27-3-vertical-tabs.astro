@@ -1,0 +1,28 @@
+---
+// News: Safari 27.3 (December 14, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "WebKit Features for Safari 27.3", href: "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/" },
+  { name: "Safari 27.3 Release Notes – Apple", href: "https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes" },
+  { name: "Apple 27.3 software updates – Apple Newsroom", href: "https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/" },
+];
+---
+<NewsArticle slug="safari-27-3-vertical-tabs" titles={["Safari 27.3 adds Vertical Tabs", "Safari 27.3: Vertical Tabs"]} sources={sources}>
+  <p class="lede">Safari 27.3 shipped on December 14, 2026 with Vertical Tabs, Adaptive Dark Mode, and Siri actions that can read a page and manage tabs. Vertical Tabs are on Mac, iPad and iPhone Duo, not on every iPhone. The same release also lands a large WebKit batch, including JavaScript Temporal.</p>
+
+  <section aria-labelledby="tabs">
+    <h2 id="tabs">Vertical Tabs</h2>
+    <p class="prose">Tabs can sit in a sidebar instead of a strip across the top. By default they show as icons; you can widen the bar to see titles. On Mac: Safari → Settings → Tabs. On iPad and iPhone Duo: Settings → Apps → Safari. This is Safari catching up with a layout Arc, Edge and Chrome already offered, not a new engine.</p>
+  </section>
+
+  <section aria-labelledby="dark">
+    <h2 id="dark">Adaptive Dark Mode and Siri</h2>
+    <p class="prose">Adaptive Dark Mode restyles pages that have no dark theme of their own, and leaves sites that already support dark mode alone. Sites can opt out with <code>color-scheme: only light</code>. Siri can answer questions about the whole page, including parts you have not scrolled to, and can move, sort or close tabs.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/safari">Safari</a> already carried a vertical-tabs tag from the 27.3 betas. The mobile Safari entry now notes Vertical Tabs on iPad and iPhone Duo. Scores stay the same: this is a layout and convenience release, not a privacy change.</p>
+  </section>
+</NewsArticle>

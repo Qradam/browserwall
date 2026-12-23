@@ -343,12 +343,13 @@
     ]
   },
   "ladybird": {
-    "why": "Ladybird's first alpha shipped on November 23, 2026 for macOS and Linux, with automatic updates, so you no longer have to build it from source. The team warns that sites break, it crashes and there are no security promises yet. Early testers say it feels fast and renders most sites. Installable, self-updating builds lift experience from 1 to 2; it stays low because sites still break and there are no extensions yet. A Trail of Bits audit found full exploit chains that are being fixed. The nonprofit, no-monetisation model justifies privacy 4.",
+    "why": "Ladybird's first alpha shipped on November 23, 2026 for macOS and Linux, with automatic updates. On December 16, 2026.51.0 added install-from-file extensions, including uBlock Origin, plus service workers and DNS over HTTPS. Customisation rises from 1 to 2 because extensions now exist, but there is still no store, the API is incomplete, and sites still break. Experience stays 2: it is an alpha with no security promises. The nonprofit, no-monetisation model justifies privacy 4.",
     "sources": [
       "https://ladybird.org/posts/alpha/",
+      "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0",
+      "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
       "https://simonwillison.net/2026/Nov/23/ladybird/",
-      "https://piunikaweb.com/2026/10/06/ladybird-browser-alpha-update/",
-      "https://piunikaweb.com/2026/08/06/ladybird-private-browsing-profiles/"
+      "https://piunikaweb.com/2026/12/17/ladybird-browser-finally-gets-support-extensions-theres-a-catch/"
     ]
   },
   "librewolf": {
@@ -736,8 +737,17 @@
       "https://github.com/vox-browser/vox/releases"
     ]
   },
+  "mcafee-sentry": {
+    "why": "A real Chromium browser with tracker blocking, download and checkout warnings, and no required account. Privacy stays 2: McAfee is a security-suite vendor, Sentry is a week old, and there is no Sentry-specific privacy notice explaining what the browser itself sends. Experience 3 with low confidence because it launched on December 16, 2026 and independent daily-driver reviews are thin. Customisation 3 for a Chromium shell with vertical tabs and split view reported by early testers. Lightness 3 and minimalism 3: no AI sidebar, but the safety UI is always present.",
+    "sources": [
+      "https://www.mcafee.com/en-us/safe-browser/mcafee-sentry-browser.html",
+      "https://www.mcafee.com/blogs/mcafee-news/mcafee-sentry-privacy-focused-browser/",
+      "https://piunikaweb.com/2026/12/17/mcafee-announces-free-sentry-browser-blocks-trackers-gives-warnings/",
+      "https://www.mcafee.com/en-us/consumer-support/policy/legal.html"
+    ]
+  },
   "cra": {
-    "why": "Privacy 4: MIT-licensed, no ad business, and the Arc Max-style features run on Apple Intelligence on the Mac, with only Instant Links' search queries leaving the device. Experience 3 rather than lower because it renders on Chrome's own framework, so sites and extensions behave, but the project is weeks old and backed by one developer. Customisation 4: Arc's shortcuts, Spaces and Little Windows are all there, plus the Chrome Web Store. Lightness 2 (a Chromium engine in a Mac shell) and minimalism 3: it reproduces Arc's furniture, including the AI features, rather than stripping the interface back.",
+    "why": "Privacy 4: MIT-licensed, no ad business, and the Arc Max-style features run on Apple Intelligence on the Mac, with only Instant Links' search queries leaving the device. Experience 3: 1.0 shipped on December 15, 2026 and sites render on Chrome's engine, but the project is still young and mostly one developer plus volunteers. Customisation 4: Arc's shortcuts, Spaces, containers and Little Windows are all there, plus the Chrome Web Store. Lightness 2 and minimalism 3: it reproduces Arc's furniture rather than stripping the interface back.",
     "sources": [
       "https://crabrowser.app/",
       "https://github.com/VictorKildahl/cra",

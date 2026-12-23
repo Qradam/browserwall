@@ -1,0 +1,32 @@
+---
+// News: Helium 0.23.0 & 0.23.1 (December 7–9, 2026) – Chromium 159 and opt-in Widevine DRM.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Helium 0.23.1 release notes – GitHub", href: "https://github.com/imputnet/helium/releases/tag/0.23.1" },
+  { name: "Helium 0.23.0 release notes – GitHub", href: "https://github.com/imputnet/helium/releases/tag/0.23.0" },
+  { name: "Helium website", href: "https://helium.computer/" },
+];
+---
+<NewsArticle slug="helium-0-23-widevine" titles={["Helium 0.23.1: Chromium 159 and opt-in Widevine DRM", "Helium 0.23.1: Chromium 159 and Widevine"]} sources={sources}>
+  <p class="lede">Helium shipped two quick releases – 0.23.0 on December 7 and 0.23.1 on December 9, 2026. The browser moves up to Chromium 159, strips a few more Google services, and finally adds Widevine DRM support on an explicit opt-in prompt.</p>
+
+  <section aria-labelledby="widevine">
+    <h2 id="widevine">Opt-in Widevine DRM (0.23.1)</h2>
+    <p class="prose">Up until now, the biggest practical catch with <a href="/browsers/helium">Helium</a> was that it shipped without Google's Widevine DRM module, so Netflix, Spotify, Amazon Prime Video and Apple TV wouldn't play. Version 0.23.1 adds Widevine support behind a permission prompt: Helium asks before downloading or using the proprietary DRM component, and leaves it off unless you choose to enable it.</p>
+  </section>
+
+  <section aria-labelledby="chromium">
+    <h2 id="chromium">Chromium 159 and polish (0.23.0–0.23.1)</h2>
+    <ul class="prose">
+      <li><b>Chromium 159.0.8154.58:</b> ships the same Chromium 159 build ahead of Chrome 159's December 8 general rollout, keeping Helium far closer to upstream than most independent builds.</li>
+      <li><b>More de-Googling:</b> disables additional Google features, dead web APIs and <code>depot_tools</code> telemetry.</li>
+      <li><b>Tab and UI fixes:</b> tab hibernation now skips protected tabs, closing focused tab groups works cleanly, and rounded frame compositing and progress-bar glow rendering were simplified.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Helium's scores stay where they are – privacy 4, minimalism 5 – and we updated our <a href="/best/minimal-browsers">minimal browsers</a> and <a href="/best/gaming-browsers">gaming browsers</a> notes to reflect that Widevine is now opt-in rather than missing. Compare it with other clean Chromium builds in <a href="/compare/helium-vs-brave">Helium vs Brave</a> or <a href="/best/chromium-browsers-without-google">de-Googled Chromium browsers</a>.</p>
+  </section>
+</NewsArticle>

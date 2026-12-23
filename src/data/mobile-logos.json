@@ -4,9 +4,19 @@
     "source": "https://dl.flathub.org/media/org/kde/angelfish/baf780e547ef3559e554509cea6e2a90/icons/128x128@2/org.kde.angelfish.png",
     "kind": "website"
   },
+  "berry-browser": {
+    "file": "/logos/berry-browser.png",
+    "source": "https://play-lh.googleusercontent.com/xDsHoPECThWSNxMXgLGLi-3MPkL_Rbzzuw5B8fwctHpYTZKeaoAKDpAXs-TA0gjXvhRD-zKJEQwg51ikF6dorw=s0-br30",
+    "kind": "website"
+  },
   "bromite": {
     "file": "/logos/bromite.png",
     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bromite_logo.svg/330px-Bromite_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kind": "website"
+  },
+  "ceno": {
+    "file": "/logos/ceno.png",
+    "source": "https://play-lh.googleusercontent.com/pJWTq3QqBotEgP2wBerLrymsg4VSTlDlGL__YMZko7K_D8PfBse0JIEcEOpn7r0spYQ5kjFrMctggFuhCw76=s0-br30",
     "kind": "website"
   },
   "dolphin": {
@@ -19,10 +29,25 @@
     "source": "https://www.firefox.com/media/img/favicons/firefox/browser/focus/favicon-196x196.67cc9657d337.png",
     "kind": "website"
   },
+  "foss-browser": {
+    "file": "/logos/foss-browser.png",
+    "source": "https://f-droid.org/packages/de.baumann.browser/",
+    "kind": "manual"
+  },
+  "fulguris": {
+    "file": "/logos/fulguris.png",
+    "source": "https://f-droid.org/repo/net.slions.fulguris.full.fdroid/en-US/icon_nTuj_79FXyGONUTqzF7wlZzLyKHJ7Qky6RJty9lpq_g=.png",
+    "kind": "manual"
+  },
   "huawei-browser": {
     "file": "/logos/huawei-browser.png",
     "source": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/huawei-logo.png",
     "kind": "website"
+  },
+  "icab-mobile": {
+    "file": "/logos/icab-mobile.jpg",
+    "source": "https://apps.apple.com/us/app/icab-mobile-web-browser/id308111628",
+    "kind": "manual"
   },
   "iceraven": {
     "file": "/logos/iceraven.webp",
@@ -84,6 +109,11 @@
     "source": "https://www.puffin.com/apple-touch-icon.png",
     "kind": "website"
   },
+  "quetta": {
+    "file": "/logos/quetta.png",
+    "source": "https://play-lh.googleusercontent.com/1FaZo6GiqZndJNiU13TRbwlE67BEK9HRoUGyY6tjEccrN6Tv_CguBTzMR_ANtuNXbeQDGQFP9unh-hWI1Rhw=s0-br30",
+    "kind": "website"
+  },
   "sailfish-browser": {
     "file": "/logos/sailfish-browser.png",
     "source": "https://sailfishos.org/content/uploads/fbrfg/android-chrome-256x256.png",
@@ -92,6 +122,11 @@
   "samsung-browser": {
     "file": "/logos/samsung-browser.svg",
     "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/Samsung_Internet_logo_2025.svg",
+    "kind": "website"
+  },
+  "soul-browser": {
+    "file": "/logos/soul-browser.png",
+    "source": "https://play-lh.googleusercontent.com/vf8oUFIyfRg0RKpC6L4eovRrD1h2js4Y-j3m_RJH81mS6YW4JzqYDYsJpTZK8vHSF8cTDuu3XrpcrK5NXRrx=s0-br30",
     "kind": "website"
   },
   "startpage": {
@@ -107,6 +142,16 @@
   "uc-browser": {
     "file": "/logos/uc-browser.png",
     "source": "https://play-lh.googleusercontent.com/afU1NqJY2fhNFsFs5PWZ6BdJ0Z0j6UWGLIDiXBu5fHQDySUWwMrvKP-oPXXlFFUUPOBCQsLBKaXy0dO0DE6INA=s0-br30",
+    "kind": "website"
+  },
+  "via": {
+    "file": "/logos/via.png",
+    "source": "https://play-lh.googleusercontent.com/E2alve60wLDFiJPr4dF0oYmXGvCDH4IaUIOQoxTHL3HW052jctGSSvpJLtVZmnrZ95tFonjZO0Rcki1YeTaR_-w=s0-br30",
+    "kind": "website"
+  },
+  "weblibre": {
+    "file": "/logos/weblibre.png",
+    "source": "https://raw.githubusercontent.com/FaFre/WebLibre/HEAD/apps/weblibre/android/app/src/alpha/res/drawable-xxxhdpi/ic_launcher_foreground.png",
     "kind": "website"
   }
 }

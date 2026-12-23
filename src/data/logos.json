@@ -244,6 +244,11 @@
     "source": "https://lynx.invisible-island.net/img/icons/lynx.ico",
     "kind": "favicon"
   },
+  "mcafee-sentry": {
+    "file": "/logos/mcafee-sentry.svg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cf/McAfee_logo.svg",
+    "kind": "manual"
+  },
   "microsoft-edge": {
     "file": "/logos/microsoft-edge.svg",
     "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/Microsoft_Edge_logo_%282019%29.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",

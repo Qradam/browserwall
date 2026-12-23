@@ -28,7 +28,7 @@ const tagChips = (Object.keys(TAGS) as Tag[]).filter((t) => t !== "rip" && tagCo
 const title = mTitle("Mobile browsers: iOS, Android & Linux phones", "Mobile browsers for iOS, Android & Linux");
 const description = `A scored wall of ${mobileBrowsers.length} phone browsers for iOS, Android, F-Droid and Linux phones. Every entry lists the store it comes from, its engine and what it does with your data.`;
 const faq = [
-  { q: "Is this the same data as browserwall.org?", a: "Same editorial standards, different dataset. The desktop wall tracks 86 desktop browsers; this one tracks phone browsers, their app stores and the platform rules that limit them." },
+  { q: "Is this the same data as browserwall.org?", a: `Same editorial standards, different dataset. The desktop wall tracks desktop browsers; this one tracks ${mobileBrowsers.length} phone browsers, their app stores and the platform rules that limit them.` },
   { q: "Why is every browser the same under the hood on iPhone?", a: "Apple's App Store rules require every browser to use WebKit, the engine behind Safari. On Android and Linux phones browsers can ship Blink, Gecko or their own engine." },
   { q: "How are the scores decided?", a: "Five 1–5 editorial scores – privacy, out-of-box experience, customisation, lightness and minimalism – judged on business model and defaults rather than marketing. Every browser page links to the sources used." },
 ];

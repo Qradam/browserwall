@@ -1,0 +1,34 @@
+---
+// News: McAfee Sentry launch (December 16, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "McAfee Sentry download page", href: "https://www.mcafee.com/en-us/safe-browser/mcafee-sentry-browser.html" },
+  { name: "Introducing McAfee Sentry – McAfee Blog", href: "https://www.mcafee.com/blogs/mcafee-news/mcafee-sentry-privacy-focused-browser/" },
+  { name: "McAfee launches McAfee Sentry – Business Wire", href: "https://www.businesswire.com/news/home/20261214155778/en/McAfee-Launches-McAfee-Sentry-A-Free-Safer-Browser-That-Puts-Online-Safety-First" },
+  { name: "McAfee announces free Sentry browser – PiunikaWeb", href: "https://piunikaweb.com/2026/12/17/mcafee-announces-free-sentry-browser-blocks-trackers-gives-warnings/" },
+];
+---
+<NewsArticle slug="mcafee-sentry-launch" titles={["McAfee launches the Sentry browser", "McAfee Sentry launches"]} sources={sources}>
+  <p class="lede">McAfee released Sentry on December 16, 2026: a free Chromium browser for Windows and macOS, currently offered in the US, with no account required. It blocks cross-site trackers, warns about risky downloads and checkout pages, and can stop extensions McAfee flags as suspicious. It is a real browser you can install today, not a toolbar.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it is</h2>
+    <ul class="prose">
+      <li><b>Engine:</b> Chromium, with McAfee's safety UI on top. Early testers report vertical tabs, split view and a built-in ad blocker.</li>
+      <li><b>No VPN in the browser:</b> McAfee's VPN stays a separate paid product.</li>
+      <li><b>No AI sidebar:</b> unlike Dia, Neo or Comet, Sentry is pitched as a quieter safety browser.</li>
+      <li><b>Platforms:</b> Windows and Mac only. There is no Linux or phone build.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">The privacy question</h2>
+    <p class="prose">McAfee has not published a Sentry-specific privacy notice. Its general notice says products may collect device IDs, telemetry, IP addresses and domains visited for threat detection. That is normal for a security vendor and a poor fit for a browser sold as private. Until Sentry documents what leaves the machine, treat the marketing as unverified.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/mcafee-sentry">McAfee Sentry</a> is on the desktop wall with estimated scores: privacy 2, experience 3. It sits with the other security-suite browsers rather than with Brave or Firefox.</p>
+  </section>
+</NewsArticle>

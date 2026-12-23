@@ -474,7 +474,7 @@
     ],
     "status": "active",
     "openSource": true,
-    "description": "Open-source Arc replacement for macOS: spaces, pinned tabs, split view and Little Windows on Chromium, with a one-click Arc import.",
+    "description": "Open-source Arc replacement for macOS, now at 1.0: spaces, pinned tabs, split view and Little Windows on Chromium, with Arc import.",
     "tags": [
       "vertical-tabs",
       "workspaces",
@@ -542,6 +542,31 @@
     "sources": [
       "https://aster.aryan.am/",
       "https://github.com/aryan-madan/Aster"
+    ]
+  },
+  {
+    "id": "mcafee-sentry",
+    "name": "McAfee Sentry",
+    "engine": "blink",
+    "basedOn": "Chromium",
+    "os": [
+      "windows",
+      "macos"
+    ],
+    "status": "active",
+    "openSource": false,
+    "description": "Free Chromium browser from McAfee that blocks cross-site trackers and warns about risky downloads, extensions and checkout pages.",
+    "tags": [
+      "ad-blocking",
+      "security-hardened"
+    ],
+    "website": "https://www.mcafee.com/en-us/safe-browser/mcafee-sentry-browser.html",
+    "repo": null,
+    "logo": null,
+    "sources": [
+      "https://www.mcafee.com/en-us/safe-browser/mcafee-sentry-browser.html",
+      "https://www.mcafee.com/blogs/mcafee-news/mcafee-sentry-privacy-focused-browser/",
+      "https://www.businesswire.com/news/home/20261214155778/en/McAfee-Launches-McAfee-Sentry-A-Free-Safer-Browser-That-Puts-Online-Safety-First"
     ]
   }
 ]

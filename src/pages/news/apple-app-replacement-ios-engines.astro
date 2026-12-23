@@ -1,0 +1,32 @@
+---
+// News: Apple App Replacement and iOS browser engines (December 14–15, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Apple makes it easier for EU browsers to move away from WebKit – Mac Observer", href: "https://www.macobserver.com/news/apple-makes-it-easier-for-eu-browsers-to-move-away-from-webkit/" },
+  { name: "Why there are still no non-WebKit browsers on iOS – Mozilla", href: "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/" },
+  { name: "1,000 days past the DMA deadline – Open Web Advocacy", href: "https://open-web-advocacy.org/blog/1000-days-past-the-dma-deadline-why-are-we-still-waiting-for-browser-competition/" },
+];
+---
+<NewsArticle slug="apple-app-replacement-ios-engines" titles={["Apple App Replacement and iPhone engines", "App Replacement and EU browsers"]} sources={sources}>
+  <p class="lede">On December 14, 2026, Apple added App Replacement in iOS 27.2 and iPadOS 27.2. A developer can ship a second app that takes over the first one's Home Screen slot and copies data and settings after the user agrees. That was the missing piece in Apple's EU rules for rival browser engines: Mozilla and Google had refused to make people reinstall Firefox or Chrome from scratch.</p>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How App Replacement works</h2>
+    <ul class="prose">
+      <li>Both apps must belong to the same developer account and do substantially the same job.</li>
+      <li>The user downloads the replacement, confirms the data transfer, and the original app is removed.</li>
+      <li>The replacement can keep the original icon and Home Screen position.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limit">
+    <h2 id="limit">What it does not do</h2>
+    <p class="prose">App Replacement does not put Blink or Gecko on an iPhone by itself. Apple still requires a separate EU or Japan build for a non-WebKit engine, and web apps remain WebKit-only. As of this week, no vendor has shipped a non-WebKit iPhone browser, and neither Mozilla nor Google has said it will use App Replacement. The European Commission is still in talks with Apple. Our earlier <a href="/news/ios-browser-engines-eu">engine-rules note</a> is the background.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Every iPhone browser on the <a href="https://mobile.browserwall.org/">mobile wall</a> is still WebKit. That does not change until someone actually ships another engine.</p>
+  </section>
+</NewsArticle>
