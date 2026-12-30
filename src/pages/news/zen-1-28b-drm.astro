@@ -1,0 +1,30 @@
+---
+// News: Zen Browser 1.28b (December 23, 2026) – DRM playback fixed, JavaScript in Boosts, Firefox 162.0.2.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Zen Browser release notes (1.28b)", href: "https://zen-browser.app/release-notes" },
+  { name: "Zen Browser 1.28b – GitHub", href: "https://github.com/zen-browser/desktop/releases/tag/1.28b" },
+  { name: "Split view pane toolbar hides the real domain (GHSA-p992-qpfc-x62r) – GitHub", href: "https://github.com/zen-browser/desktop/security/advisories/GHSA-p992-qpfc-x62r" },
+  { name: "Firefox 162.0.2 fixes reversed Hebrew and Arabic text – PiunikaWeb", href: "https://piunikaweb.com/2026/12/22/firefox-162-0-2-update/" },
+];
+---
+<NewsArticle slug="zen-1-28b-drm" titles={["Zen 1.28b: DRM streaming works, Boosts run JavaScript", "Zen 1.28b: DRM streaming works"]} sources={sources}>
+  <p class="lede">Zen Browser 1.28b shipped on December 23, 2026 and fixes the thing most often listed as Zen's catch: DRM-protected video and music on some streaming services would not play. The team calls it a huge milestone. The update also lets Boosts run your own JavaScript and moves Zen to Firefox 162.0.2.</p>
+
+  <section aria-labelledby="new">
+    <h2 id="new">What changed</h2>
+    <ul class="prose">
+      <li><b>DRM playback:</b> protected content on streaming services now plays, so Netflix- and Spotify-style sites work in Zen like they do in Firefox.</li>
+      <li><b>JavaScript in Boosts:</b> the Boosts editor has a new JS tab next to CSS. For security, Boosts with JavaScript cannot be shared, imported or exported, so they stay on your computer.</li>
+      <li><b>Security fix for split view:</b> the toolbar above each split pane cut long hostnames from the end, so a page could show a trusted-looking brand and hide its real domain (advisory GHSA-p992-qpfc-x62r). That toolbar arrived in <a href="/news/zen-1-26b-locked-spaces">1.26b</a>.</li>
+      <li><b>Firefox 162.0.2 and fixes:</b> reversed Hebrew and Arabic text on X and YouTube, failing WebRTC calls, SVG text crashes and blank pages after links are fixed, and startup and the address bar are faster with many tabs.</li>
+      <li><b>Copy URL</b> now copies plain text again, which pastes better into apps like Slack.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Scores for <a href="/browsers/zen-browser">Zen Browser</a> stay at experience 4. Streaming no longer needs a second browser, which matters most to people who moved from Arc after <a href="/news/arc-shutdown-complete">it shut down</a>. Helium closed the same gap earlier this month with <a href="/news/helium-0-23-widevine">opt-in Widevine</a>. Compare Zen with its peers in <a href="/compare/zen-browser-vs-arc">Zen vs Arc</a> or <a href="/alternatives/arc">all Arc alternatives</a>.</p>
+  </section>
+</NewsArticle>

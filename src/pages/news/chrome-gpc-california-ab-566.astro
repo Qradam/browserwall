@@ -1,0 +1,41 @@
+---
+// News: Chrome's opt-out request (Global Privacy Control) setting, California only, before AB 566 takes effect on January 1, 2027.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Send an opt-out request regarding use of your data – Chrome Help", href: "https://support.google.com/chrome/answer/18797212" },
+  { name: "California forces browsers to add a privacy opt-out switch from January 2027 – PPC Land", href: "https://ppc.land/california-forces-browsers-to-add-a-privacy-opt-out-switch-from-january-2027/" },
+  { name: "Chrome gets Global Privacy Control, but only in California – Droidfeats", href: "https://droidfeats.com/chrome-global-privacy-control-california-only/" },
+  { name: "Minor update (11) for Vivaldi Desktop 8.3 – Vivaldi", href: "https://vivaldi.com/blog/desktop/minor-update-eleven-8-3/" },
+  { name: "Minor update (7) for Vivaldi Android 8.3 – Vivaldi", href: "https://vivaldi.com/blog/android/minor-update7-android-8-3/" },
+  { name: "GPC in Chrome, Safari, Edge ahead of California AB 566 – MyPrivacy", href: "https://myprivacy.blog/global-privacy-control-browsers-california-ab-566-chrome-safari-edge/" },
+];
+---
+<NewsArticle slug="chrome-gpc-california-ab-566" titles={["Chrome's new privacy opt-out switch only shows up in California", "Chrome's GPC switch: California only"]} sources={sources}>
+  <p class="lede">From January 1, 2027, California's Opt Me Out Act (AB 566) requires every browser offered there to have an easy-to-find setting that tells websites not to sell or share your data. Chrome now has that setting, called an opt-out request and based on Global Privacy Control (GPC). As of late December, Google's help page lists California as the only eligible region, and the setting is off until you turn it on.</p>
+
+  <section aria-labelledby="chrome">
+    <h2 id="chrome">How Chrome does it</h2>
+    <ul class="prose">
+      <li><b>Region-gated:</b> Chrome decides per profile whether you are in California, so a VPN, a recent move or a new profile can hide the switch even from Californians.</li>
+      <li><b>Where it is:</b> on Android and iPhone, Settings → Privacy and security. On a computer, Privacy and security → Third-party cookies and site data, under site requests.</li>
+      <li><b>What it sends:</b> the <code>Sec-GPC: 1</code> header and <code>navigator.globalPrivacyControl</code>. Sites decide how to respond. In California and a dozen other US states, businesses must treat it as an opt-out of sale or sharing.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="others">
+    <h2 id="others">Other browsers already do more</h2>
+    <ul class="prose">
+      <li><b><a href="/browsers/brave">Brave</a> and <a href="/browsers/duckduckgo">DuckDuckGo</a></b> send GPC by default, with nothing to switch on.</li>
+      <li><b><a href="/browsers/firefox">Firefox</a></b> has had a switch for everyone for years, and it's on in private windows.</li>
+      <li><b><a href="/browsers/safari">Safari</a> 27.3</b> added a GPC toggle, off by default, with no region limit listed.</li>
+      <li><b><a href="/browsers/microsoft-edge">Edge</a></b> reportedly offers it across the US.</li>
+      <li><b><a href="/browsers/vivaldi">Vivaldi</a></b> added GPC to its Android and iOS apps on December 23 and to desktop on December 30, in 8.3 minor updates.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">This doesn't change any scores. GPC is a request, not a blocker: it doesn't stop fingerprinting, first-party tracking or ads, so it doesn't replace the ad and tracker blocking we score. If you want the signal without depending on where Google thinks you live, use a browser that sends it everywhere; see <a href="/best/privacy-browsers">privacy browsers</a>.</p>
+  </section>
+</NewsArticle>

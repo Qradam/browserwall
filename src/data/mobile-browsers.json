@@ -2032,6 +2032,51 @@
     ]
   },
   {
+    "id": "hinagi",
+    "name": "Hinagi",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "gecko"
+    },
+    "engineNote": "Gecko, through Mozilla's published GeckoView, in a fork of Firefox for Android 162.0.2.",
+    "basedOn": "Firefox for Android",
+    "status": "active",
+    "openSource": true,
+    "description": "A Zen-style Firefox fork for Android with a swipe-up tab sidebar, Spaces, Essentials, Peek link previews, split view and several windows.",
+    "tags": [
+      "extensions",
+      "experimental"
+    ],
+    "stores": {
+      "direct": "https://github.com/hakanviolet/Hinagi/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 4,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    },
+    "sync": "yes",
+    "extensions": "full",
+    "adblock": "extension",
+    "dailyDriver": false,
+    "website": "https://hakanviolet.github.io/Hinagi/",
+    "repo": "https://github.com/hakanviolet/Hinagi",
+    "logo": null,
+    "note": "Started on December 24, 2026 by one developer, with near-daily APKs on GitHub (or through Obtainium). It checks GitHub once a day for new versions; that can be turned off. An iOS version on WebKit is in private TestFlight testing only.",
+    "scoreWhy": "Firefox's engine, add-ons and sync with a Zen-like layout no other Android browser offers, so customisation is 4. It is a week old, pre-1.0 and one person's work, so experience is capped at 2 and privacy sits at 3 until someone outside the project reviews it.",
+    "sources": [
+      "https://github.com/hakanviolet/Hinagi",
+      "https://github.com/hakanviolet/Hinagi/releases",
+      "https://hakanviolet.github.io/Hinagi/"
+    ]
+  },
+  {
     "id": "privacy-browser",
     "name": "Privacy Browser",
     "platforms": [
@@ -2468,6 +2513,99 @@
       "https://github.com/Alex313031/Thorium-Android/releases",
       "https://github.com/Alex313031/Thorium-Android",
       "https://thorium.rocks"
+    ]
+  },
+  {
+    "id": "vedalia",
+    "name": "Vedalia",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "other"
+    },
+    "engineNote": "Ladybird's own LibWeb and LibJS engine, ported to Android outside the Ladybird project. No Chromium, WebView or WebKit.",
+    "basedOn": "Ladybird",
+    "status": "active",
+    "openSource": true,
+    "description": "An unofficial Android port of Ladybird's independent engine, with filter-list ad blocking, encrypted DNS and Firefox add-ons from .xpi files.",
+    "tags": [
+      "ad-blocking",
+      "extensions",
+      "experimental"
+    ],
+    "stores": {
+      "fdroid-repo": "https://kleops9.github.io/ladybird-android-fdroid/repo",
+      "direct": "https://github.com/kleops9/ladybird-android/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 4,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "dailyDriver": false,
+    "website": "https://vedalia.app",
+    "repo": "https://github.com/kleops9/ladybird-android",
+    "logo": null,
+    "note": "Needs Android 11 or later on a 64-bit ARM phone. Updates come from the project's own F-Droid repository (not the main catalogue), Obtainium or GitHub. The Ladybird team does not support it, so report bugs to the port.",
+    "scoreWhy": "The only way to try the Ladybird engine on a phone with an interface built for touch: tabs, bookmarks with import and export, a top or bottom address bar, GPC and encrypted DNS. It is an alpha hobby project, and its own tests show animation far slower than Chrome and about 15% more memory, so experience is 2 and lightness 2.",
+    "sources": [
+      "https://vedalia.app",
+      "https://github.com/kleops9/ladybird-android",
+      "https://github.com/kleops9/ladybird-android/releases/tag/v0.4.5"
+    ]
+  },
+  {
+    "id": "limes",
+    "name": "Limes",
+    "platforms": [
+      "android"
+    ],
+    "engines": {
+      "android": "other"
+    },
+    "engineNote": "Ladybird's own LibWeb and LibJS engine, in an unofficial TenLux build with its own Android interface. No Chromium, WebView or WebKit.",
+    "basedOn": "Ladybird",
+    "status": "active",
+    "openSource": true,
+    "description": "TenLux's experimental Android browser on the Ladybird engine, with built-in ad blocking, Secure DNS presets, per-site zoom and WebGPU tests.",
+    "tags": [
+      "ad-blocking",
+      "extensions",
+      "experimental"
+    ],
+    "stores": {
+      "direct": "https://github.com/TenLux-dev/ladybird-site/releases"
+    },
+    "price": null,
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 3,
+      "lightness": 2,
+      "minimalism": 2,
+      "lowConfidence": true
+    },
+    "sync": "no",
+    "extensions": "limited",
+    "adblock": "built-in",
+    "dailyDriver": false,
+    "website": "https://tenlux.tech/limes/en/",
+    "repo": "https://github.com/TenLux-dev/ladybird-android",
+    "logo": null,
+    "note": "Android 11+ on 64-bit ARM, as an APK from GitHub or tenlux.tech. Not on any app store. The published source tree is the 0.5.4 version, behind the 0.6.0 APK from December 29, 2026. Text translation uses Google Play Services.",
+    "scoreWhy": "A separate Ladybird port from a small studio in Khabarovsk that moves fast: filter-list blocking, DoH presets from AdGuard and HaGeZi, signed Firefox .xpi add-ons and per-site zoom. Experience is 2 for an alpha. Minimalism is 2 because it adds an internet radio player, home-screen widgets, a start page with modules and a password bridge on top of the browser.",
+    "sources": [
+      "https://tenlux.tech/limes/en/",
+      "https://github.com/TenLux-dev/ladybird-android",
+      "https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.0"
     ]
   },
   {

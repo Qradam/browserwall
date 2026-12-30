@@ -568,5 +568,64 @@
       "https://www.mcafee.com/blogs/mcafee-news/mcafee-sentry-privacy-focused-browser/",
       "https://www.businesswire.com/news/home/20261214155778/en/McAfee-Launches-McAfee-Sentry-A-Free-Safer-Browser-That-Puts-Online-Safety-First"
     ]
+  },
+  {
+    "id": "sanderling",
+    "name": "Sanderling",
+    "engine": "servo",
+    "basedOn": "Servo",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Early-preview Rust browser on Servo with its own JavaScript engine and WebGL, built-in ad blocking and Chromium extensions loaded from files.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "ad-blocking",
+      "vertical-tabs"
+    ],
+    "website": "https://sanderlingbrowser.com/",
+    "repo": "https://github.com/sanderlingbrowser/sanderling",
+    "logo": null,
+    "sources": [
+      "https://sanderlingbrowser.com/",
+      "https://github.com/sanderlingbrowser/sanderling",
+      "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.1",
+      "https://github.com/sanderlingbrowser/sanderling/releases"
+    ]
+  },
+  {
+    "id": "elaris",
+    "name": "Elaris",
+    "engine": "ladybird",
+    "basedOn": "Ladybird",
+    "os": [
+      "macos",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Arc-style public-beta browser on the Ladybird engine: Spaces, vertical tabs, Peek, Split View, containers and early Firefox add-ons.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "vertical-tabs",
+      "workspaces",
+      "split-view",
+      "ad-blocking"
+    ],
+    "website": "https://www.elarisbrowser.com/",
+    "repo": "https://github.com/obliqueco/elaris",
+    "logo": null,
+    "sources": [
+      "https://www.elarisbrowser.com/",
+      "https://github.com/obliqueco/elaris",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.1.0",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.4.0"
+    ]
   }
 ]

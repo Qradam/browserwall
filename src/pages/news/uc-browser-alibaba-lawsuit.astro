@@ -1,0 +1,32 @@
+---
+// News: Testori v. UCWeb USA LLC (N.D. Cal., filed December 23, 2026) – class action over desktop UC Browser copying requests.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Testori v. UCWeb USA LLC, 5:26-cv-16897 – CourtListener", href: "https://www.courtlistener.com/docket/75569858/testori-v-ucweb-usa-llc/" },
+  { name: "UC Browser promised privacy. A lawsuit says it sent Alibaba a copy – PPC Land", href: "https://ppc.land/uc-browser-promised-privacy-a-lawsuit-says-it-sent-alibaba-a-copy/" },
+];
+---
+<NewsArticle slug="uc-browser-alibaba-lawsuit" titles={["Lawsuit says desktop UC Browser sends Alibaba a copy of what you type", "UC Browser lawsuit: copies sent to Alibaba"]} sources={sources}>
+  <p class="lede">On December 23, 2026, a California user filed a proposed class action against UCWeb USA and Alibaba Cloud, alleging that the desktop UC Browser copies nearly every request its users send and passes that copy to an Alibaba server. The case is <i>Testori v. UCWeb USA LLC</i>, 5:26-cv-16897, in the Northern District of California. None of this has been tested in court.</p>
+
+  <section aria-labelledby="claim">
+    <h2 id="claim">What the complaint alleges</h2>
+    <ul class="prose">
+      <li><b>Before encryption:</b> as the browser builds each request, a separate routine supposedly copies the full address, the search terms and other text after the question mark, the method, selected headers and the first 256 bytes of whatever you submit.</li>
+      <li><b>A second request:</b> that copy is said to go to <code>sgp-unpm-upaas.ucweb.com</code> in the background, while the website gets the original and the padlock still shows.</li>
+      <li><b>Including Incognito:</b> the complaint says the copying also happens in private windows.</li>
+      <li><b>What 256 bytes holds:</b> the filing's examples are Gmail drafts, which are saved as you type, and the username and password on a sign-up form.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="scope">
+    <h2 id="scope">Who it covers</h2>
+    <p class="prose">The proposed class is US users of UC Browser on Windows and Mac. Phone users are not included. The suit asks for the copying to stop, the data to be deleted and damages, including $5,000 per violation under California's privacy law. Alibaba has not responded in court yet.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">The desktop UC Browser isn't on the wall, because we leave out region-specific browsers. The Android app is on <a href="https://mobile.browserwall.org/browsers/uc-browser">browserwall mobile</a>, but the lawsuit is about the desktop version. If you still use UC Browser on a computer, a browser with a public privacy model is the safer switch; see <a href="/best/privacy-browsers">privacy browsers</a>.</p>
+  </section>
+</NewsArticle>

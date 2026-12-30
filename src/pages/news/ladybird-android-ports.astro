@@ -1,0 +1,40 @@
+---
+// News: two unofficial Ladybird ports for Android, Vedalia and Limes (December 24–29, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Vedalia website", href: "https://vedalia.app" },
+  { name: "Vedalia (kleops9/ladybird-android) – GitHub", href: "https://github.com/kleops9/ladybird-android" },
+  { name: "Vedalia 0.4.5 release notes – GitHub", href: "https://github.com/kleops9/ladybird-android/releases/tag/v0.4.5" },
+  { name: "Limes – TenLux", href: "https://tenlux.tech/limes/en/" },
+  { name: "Limes source (TenLux-dev/ladybird-android) – GitHub", href: "https://github.com/TenLux-dev/ladybird-android" },
+  { name: "Limes 0.6.0 release – GitHub", href: "https://github.com/TenLux-dev/ladybird-site/releases/tag/v0.6.0" },
+];
+---
+<NewsArticle slug="ladybird-android-ports" titles={["Two unofficial Ladybird browsers already run on Android", "Ladybird on Android: Vedalia and Limes"]} sources={sources}>
+  <p class="lede">The Ladybird project has no phone app, but two unofficial Android browsers already run its independent LibWeb and LibJS engine: Vedalia, a hobby port, and Limes, from the small studio TenLux. Both are alphas for 64-bit ARM phones on Android 11 or later. Neither uses Chromium, Android WebView or WebKit, and the Ladybird team supports neither.</p>
+
+  <section aria-labelledby="vedalia">
+    <h2 id="vedalia">Vedalia</h2>
+    <ul class="prose">
+      <li><b>Latest:</b> 0.4.5 on December 28, 2026, with the Ladybird engine as of that day, crash reports you can read before sharing, and a GPU-free safe start. Earlier releases added bookmark import and export, a configurable bottom address bar and fixes for Android 11 and 12.</li>
+      <li><b>Features:</b> filter-list ad blocking, encrypted DNS with Cloudflare, Quad9, HaGeZi or your own server, Global Privacy Control, and Firefox add-ons from <code>.xpi</code> files (tested with uBlock Origin and Dark Reader).</li>
+      <li><b>Install:</b> APK on GitHub, or the project's own F-Droid repository (not the main catalogue), or Obtainium.</li>
+      <li><b>Honest numbers:</b> its own test on a Galaxy A15 shows less CPU time than Chrome and Firefox, about 15% more memory, and animation far slower.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limes">
+    <h2 id="limes">Limes</h2>
+    <ul class="prose">
+      <li><b>Latest:</b> 0.6.0 on December 29, 2026, rebuilt from the 0.5.4 base after the developers lost their build machine's data. 0.5.5 had added optional ad-blocking DNS presets from AdGuard and HaGeZi, and 0.5.10 smoother scrolling.</li>
+      <li><b>Features:</b> built-in filter-list blocking, signed Firefox add-ons from addons.mozilla.org, per-site zoom, a reader view and WebGPU experiments, plus extras like an internet radio player and home-screen widgets.</li>
+      <li><b>Caveats:</b> APKs only, on GitHub or tenlux.tech. The published source tree is the 0.5.4 version, behind the current APK, and text translation needs Google Play Services.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Both are now on <a href="https://mobile.browserwall.org/">browserwall mobile</a> as experimental, not-for-daily-use browsers: <a href="https://mobile.browserwall.org/browsers/vedalia">Vedalia</a> and <a href="https://mobile.browserwall.org/browsers/limes">Limes</a>. We also added <a href="https://mobile.browserwall.org/browsers/hinagi">Hinagi</a>, a week-old Firefox fork for Android with Zen-style Spaces, a tab sidebar, Peek and split view. On desktop, official <a href="/browsers/ladybird">Ladybird</a> just <a href="/news/ladybird-windows-alpha">reached Windows</a>.</p>
+  </section>
+</NewsArticle>

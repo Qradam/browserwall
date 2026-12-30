@@ -320,7 +320,7 @@
     ]
   },
   "helium": {
-    "why": "Helium is a GPL-3.0 browser built on ungoogled-chromium by imput (the two-person team behind cobalt). As of Nov 2026 it is still in beta (0.21.x, Chromium 157), ships its own uBlock Origin build, and has no sync, password manager or Widevine. It was widely praised in 2025-26 (Techlore, It's FOSS) as 'Brave without the baggage'.",
+    "why": "Helium is a GPL-3.0 browser built on ungoogled-chromium by imput (the two-person team behind cobalt). As of Nov 2026 it is still in beta (0.21.x, Chromium 157), ships its own uBlock Origin build, and has no sync or password manager. Widevine DRM arrived as an opt-in prompt in 0.23.1 (December 9, 2026). It was widely praised in 2025-26 (Techlore, It's FOSS) as 'Brave without the baggage'.",
     "sources": [
       "https://privacygear.nl/reviews/helium-browser-review/",
       "https://techlore.tech/helium-browser-review-a-truly-minimal-privacy-focused-chromium-browser/",
@@ -343,11 +343,13 @@
     ]
   },
   "ladybird": {
-    "why": "Ladybird's first alpha shipped on November 23, 2026 for macOS and Linux, with automatic updates. On December 16, 2026.51.0 added install-from-file extensions, including uBlock Origin, plus service workers and DNS over HTTPS. Customisation rises from 1 to 2 because extensions now exist, but there is still no store, the API is incomplete, and sites still break. Experience stays 2: it is an alpha with no security promises. The nonprofit, no-monetisation model justifies privacy 4.",
+    "why": "Ladybird's first alpha shipped on November 23, 2026 for macOS and Linux, with automatic updates, and a native x64 Windows build followed on December 30 with 2026.53.0. On December 16, 2026.51.0 added install-from-file extensions, including uBlock Origin, plus service workers and DNS over HTTPS. Customisation rises from 1 to 2 because extensions now exist, but there is still no store, the API is incomplete, and sites still break. Experience stays 2: it is an alpha with no security promises, and the team says the Windows build is the least mature of the three. The nonprofit, no-monetisation model justifies privacy 4.",
     "sources": [
       "https://ladybird.org/posts/alpha/",
+      "https://ladybird.org/posts/windows-alpha/",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+      "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.0",
       "https://simonwillison.net/2026/Nov/23/ladybird/",
       "https://piunikaweb.com/2026/12/17/ladybird-browser-finally-gets-support-extensions-theres-a-catch/"
     ]
@@ -766,6 +768,25 @@
     "sources": [
       "https://aster.aryan.am/",
       "https://github.com/aryan-madan/Aster"
+    ]
+  },
+  "sanderling": {
+    "why": "Privacy 3: MIT-licensed, ad and tracker blocking on by default and no account, but the project is days old, nobody outside it has reviewed its security, and it tells you not to use it for banking or passwords. Experience 1, low confidence: the first preview shipped on December 26, 2026, the sandbox reached macOS and Linux only in preview.5, protected video does not play, and fixes for big sites like YouTube Studio and CNN land almost daily. Customisation 2: Chromium extensions load from .crx or .zip files or move over from Chrome and Brave, but the Web Store button does not work and many extensions fail. Lightness 3 until independent tests exist, and minimalism 4: tabs, bookmarks, an ad blocker and an MCP server for local agents, no AI sidebar.",
+    "sources": [
+      "https://sanderlingbrowser.com/",
+      "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.1",
+      "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.5",
+      "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.10",
+      "https://runtimewire.com/article/sanderling-rust-browser-preview-testers"
+    ]
+  },
+  "elaris": {
+    "why": "Privacy 3: GPL-3.0, no account, no built-in AI, content blocking and Global Privacy Control on by default, but it is weeks into a public beta and nobody outside the project has reviewed it. Experience 2, low confidence: it inherits Ladybird's alpha-stage site compatibility, the 0.2.0 Linux AppImage could not update itself, and the project tells you to keep another browser installed. Customisation 3: Spaces with their own themes, search engines and containers, a configurable toolbar and early Firefox extensions, which are limited by Ladybird's young extension API. Lightness 3 until independent tests exist, and minimalism 3: it reproduces Arc's sidebar, Peek, Split View and media controls rather than stripping the interface back.",
+    "sources": [
+      "https://www.elarisbrowser.com/",
+      "https://github.com/obliqueco/elaris",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.3.0",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.4.0"
     ]
   }
 }

@@ -1,0 +1,42 @@
+---
+// News: Elaris, an Arc-style browser on the Ladybird engine (public beta December 22, 0.4.0 December 28, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Elaris website", href: "https://www.elarisbrowser.com/" },
+  { name: "Elaris – GitHub", href: "https://github.com/obliqueco/elaris" },
+  { name: "Elaris v0.1.0 public beta – GitHub", href: "https://github.com/obliqueco/elaris/releases/tag/v0.1.0" },
+  { name: "Elaris 0.3.0 – GitHub", href: "https://github.com/obliqueco/elaris/releases/tag/v0.3.0" },
+  { name: "Elaris v0.4.0 – GitHub", href: "https://github.com/obliqueco/elaris/releases/tag/v0.4.0" },
+  { name: "Ombrine releases – GitHub", href: "https://github.com/ombrine/ombrine/releases" },
+];
+---
+<NewsArticle slug="elaris-ladybird-arc-browser" titles={["Elaris: an Arc-style browser built on Ladybird", "Elaris: Arc's layout on Ladybird"]} sources={sources}>
+  <p class="lede">Elaris opened its public beta on December 22, 2026, the day Arc shut down, and shipped four more updates by December 28. It puts an Arc-style interface written in Rust on top of Ladybird, the independent engine that doesn't come from Chromium, WebKit or Gecko. It runs on Apple Silicon Macs and on 64-bit Linux, and it is free under GPL-3.0.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What it does</h2>
+    <ul class="prose">
+      <li><b>Arc's layout:</b> vertical tabs (horizontal tabs since 0.3.0), Spaces with their own theme and search engine, pinned tabs, folders, Peek link previews and Split View.</li>
+      <li><b>Arc import:</b> it reads Arc's sidebar and brings your favourites, folders and tabs over as bookmarks. Passwords and signed-in sessions don't transfer.</li>
+      <li><b>Separation:</b> 0.3.0 added site containers, so you can be signed in to two accounts on the same site, plus a profile per Space.</li>
+      <li><b>Blocking and privacy:</b> Elaris Shields with filter lists, per-site controls and an element blocker, and Global Privacy Control. The project says it will never build AI features into the browser.</li>
+      <li><b>0.4.0 (December 28):</b> docked developer tools, separate imports for profiles, workspaces and windows, a redesigned PDF reader and stacked media controls in the sidebar.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The catch</h2>
+    <p class="prose">Elaris can only render as well as Ladybird does, and Ladybird is still an alpha: some sites break, and Firefox extensions are early. The project itself says to keep another browser installed. Intel Macs and Windows aren't supported, even though <a href="/news/ladybird-windows-alpha">Ladybird itself reached Windows</a> on December 30. Linux users on 0.2.0 had to update to 0.3.0 by hand because the AppImage's built-in updater failed.</p>
+  </section>
+
+  <section aria-labelledby="also">
+    <h2 id="also">Also new this week: Ombrine</h2>
+    <p class="prose">Ombrine went further and wrote its own HTML, CSS and JavaScript engines in Go. Its first release came on December 24 and version 0.6.0 followed on December 30, adding experimental sandboxed tab processes. It has no DRM, extensions or sync yet, so we are watching it rather than adding it to the wall.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">We added <a href="/browsers/elaris">Elaris</a> as an experimental browser with low-confidence scores: privacy 3, experience 2, customisation 3, lightness 3 and minimalism 3. If you want Arc's layout on an engine that works everywhere today, <a href="/browsers/zen-browser">Zen</a> is still the safer pick, and it <a href="/news/zen-1-28b-drm">now plays DRM streams</a> too. See <a href="/alternatives/arc">all Arc alternatives</a>.</p>
+  </section>
+</NewsArticle>

@@ -1,0 +1,38 @@
+---
+// News: Ladybird 2026.53.0 (December 30, 2026) – first Windows alpha, screen sharing, more extension APIs.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Ladybird is now available for Windows – Ladybird", href: "https://ladybird.org/posts/windows-alpha/" },
+  { name: "Ladybird 2026.53.0 release notes – GitHub", href: "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.0" },
+  { name: "Ladybird 2026.52.1 release notes – GitHub", href: "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.1" },
+];
+---
+<NewsArticle slug="ladybird-windows-alpha" titles={["Ladybird alpha arrives on Windows", "Ladybird is on Windows"]} sources={sources}>
+  <p class="lede">Ladybird 2026.53.0 came out on December 30, 2026, and it is the first version for Windows. The project had planned Windows for much later, but moved it up because so many people asked. It is the same alpha as on macOS and Linux: expect broken sites and crashes, and no security promises yet.</p>
+
+  <section aria-labelledby="windows">
+    <h2 id="windows">What the Windows build is</h2>
+    <ul class="prose">
+      <li><b>Native, not a port layer:</b> it draws pages with Direct3D, decodes video on the GPU and runs web content in a sandbox.</li>
+      <li><b>Windows integration:</b> spell checking and media controls use the system's services, and the browser installs its own updates.</li>
+      <li><b>x64 only:</b> there is no ARM build for Windows yet.</li>
+      <li><b>The youngest of the three:</b> the team says Windows will have bugs that macOS and Linux don't. You can report a broken site from inside the browser, and after a crash you can read the report before deciding to send it.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="else">
+    <h2 id="else">Also in 2026.53.0</h2>
+    <ul class="prose">
+      <li><b>Screen sharing:</b> sites can ask to share a screen or window through <code>getDisplayMedia()</code>. Sound is not captured yet.</li>
+      <li><b>More for extensions:</b> <code>declarativeNetRequest</code> rules to block or redirect requests, user scripts for Manifest V3 extensions once you allow them, notifications, and items in tab and bookmark menus.</li>
+      <li><b>Linux AppImages</b> can now update themselves.</li>
+      <li>Two days earlier, 2026.52.1 fixed a long list of crashes and several address-bar spoofing and privacy issues.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose"><a href="/browsers/ladybird">Ladybird</a> now lists Windows next to macOS and Linux. Scores stay the same: experience 2 for an alpha, customisation 2 because extensions install from files but there is no store. On phones, two unofficial ports already run the same engine; see <a href="/news/ladybird-android-ports">Vedalia and Limes</a>. Background: the <a href="/news/ladybird-alpha">November alpha</a> and <a href="/news/ladybird-extensions">extension support</a>.</p>
+  </section>
+</NewsArticle>

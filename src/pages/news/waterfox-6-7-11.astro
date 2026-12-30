@@ -1,0 +1,37 @@
+---
+// News: Waterfox 6.7.11 (December 28, 2026) – custom shortcuts, history import range, DoH providers, Happy Eyeballs v3.
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Waterfox 6.7.11 release notes – Waterfox", href: "https://www.waterfox.com/releases/6.7.11/" },
+  { name: "Waterfox 6.7.11 – GitHub", href: "https://github.com/BrowserWorks/waterfox/releases/tag/6.7.11" },
+];
+---
+<NewsArticle slug="waterfox-6-7-11" titles={["Waterfox 6.7.11: custom shortcuts and 11 DNS providers", "Waterfox 6.7.11: custom shortcuts"]} sources={sources}>
+  <p class="lede">Waterfox 6.7.11 came out on December 28, 2026. It is a real feature release rather than a version bump: you can now change every keyboard shortcut, choose how much history to import, and pick from 11 encrypted DNS providers. It also connects to sites faster and fixes a DNS leak with SOCKS proxies.</p>
+
+  <section aria-labelledby="new">
+    <h2 id="new">What's new</h2>
+    <ul class="prose">
+      <li><b>Custom keyboard shortcuts:</b> reassign or remove them in Settings → General → Browsing, or at <code>about:keyboard</code>.</li>
+      <li><b>History import range:</b> bring over the last 7, 30, 90, 180 or 365 days, or everything. The 2,000-URL limit for imports from Chromium browsers is gone.</li>
+      <li><b>DNS over HTTPS:</b> custom protection now offers 11 built-in providers, including Quad9, Mullvad DNS, Wikimedia DNS, AdGuard DNS and DNS4EU Protective.</li>
+      <li><b>Optional stories:</b> Recommended stories can come back on the New Tab page. They stay off by default, with no sponsored content and no personalisation.</li>
+      <li><b>Content blocker:</b> <code>$popup</code> rules to stop sites opening unwanted tabs and windows, better uBlock Origin filter compatibility, and a post-quantum signature check on scriptlet updates. Subscribed filter lists can no longer use privileged scriptlets.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="fixes">
+    <h2 id="fixes">Under the hood</h2>
+    <ul class="prose">
+      <li><b>Happy Eyeballs v3:</b> fewer long waits while Waterfox tries to connect, and it reuses DNS lookups.</li>
+      <li><b>SOCKS fix:</b> Waterfox could look up a hostname locally even when the SOCKS proxy was meant to handle DNS. That leak is fixed.</li>
+      <li><b>Other fixes:</b> the dav1d 1.6.0 AV1 decoder uses less memory, third-party themes load again at startup, and the cookie-clearing setting now shows the right state.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">No score changes for <a href="/browsers/waterfox">Waterfox</a>, which already has customisation 5 and privacy 4. It remains one of the easiest Firefox forks to switch to if you dislike Firefox's <a href="/news/firefox-162-arc-import">locked Nova redesign</a>. Compare it with others in <a href="/best/firefox-based-browsers">Firefox-based browsers</a>.</p>
+  </section>
+</NewsArticle>

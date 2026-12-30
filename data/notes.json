@@ -18,5 +18,8 @@
   "yalqen": "Open source under MIT. The site lists macOS; the repository also mentions an experimental Linux preview.",
   "aster": "Free, about 15 MB, built by a solo developer; the source is on GitHub without a standard open-source licence.",
   "mcafee-sentry": "Launched December 16, 2026 for Windows and macOS in the US. No McAfee account is required. McAfee has not published a Sentry-specific privacy notice; its general notice says products may collect device IDs, telemetry and domains visited for threat detection.",
-  "helium": "Helium 0.23.1 (December 9, 2026) added opt-in Widevine DRM, so Netflix, Spotify and similar sites can play if you allow the component."
+  "helium": "Helium 0.23.1 (December 9, 2026) added opt-in Widevine DRM, so Netflix, Spotify and similar sites can play if you allow the component.",
+  "sanderling": "First preview December 26, 2026, with new builds almost daily. The project says not to use it for banking or passwords yet. No DRM: Netflix and Disney+ links can open in an Edge or Chrome window instead.",
+  "elaris": "Public beta since December 22, 2026, for Apple Silicon Macs and Linux only. GPL-3.0, written in Rust, and the project says it will never add built-in AI. Imports Arc's sidebar as bookmarks; passwords and sessions don't transfer.",
+  "zen-browser": "Zen 1.28b (December 23, 2026) fixed DRM playback, so Netflix, Spotify and other protected streams work."
 }

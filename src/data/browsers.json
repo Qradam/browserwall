@@ -950,6 +950,44 @@
     }
   },
   {
+    "id": "elaris",
+    "name": "Elaris",
+    "engine": "ladybird",
+    "basedOn": "Ladybird",
+    "os": [
+      "macos",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Arc-style public-beta browser on the Ladybird engine: Spaces, vertical tabs, Peek, Split View, containers and early Firefox add-ons.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "vertical-tabs",
+      "workspaces",
+      "split-view",
+      "ad-blocking"
+    ],
+    "website": "https://www.elarisbrowser.com/",
+    "repo": "https://github.com/obliqueco/elaris",
+    "logo": null,
+    "sources": [
+      "https://www.elarisbrowser.com/",
+      "https://github.com/obliqueco/elaris",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.1.0",
+      "https://github.com/obliqueco/elaris/releases/tag/v0.4.0"
+    ],
+    "scores": {
+      "privacy": 3,
+      "experience": 2,
+      "customisation": 3,
+      "lightness": 3,
+      "minimalism": 3,
+      "lowConfidence": true
+    }
+  },
+  {
     "id": "elinks",
     "name": "ELinks",
     "engine": "text",
@@ -1714,13 +1752,14 @@
     "engine": "ladybird",
     "basedOn": null,
     "os": [
+      "windows",
       "linux",
       "macos",
       "bsd"
     ],
     "status": "active",
     "openSource": true,
-    "description": "Independent browser with its own LibWeb engine. Alpha since November 2026; extensions from .xpi and .zip files arrived in December.",
+    "description": "Independent browser with its own LibWeb engine. Alpha since November 2026, on Windows since December 30, with extensions from files.",
     "tags": [
       "independent-engine",
       "experimental",
@@ -1734,8 +1773,10 @@
     "sources": [
       "https://ladybird.org/",
       "https://ladybird.org/posts/alpha/",
+      "https://ladybird.org/posts/windows-alpha/",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+      "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.0",
       "https://github.com/LadybirdBrowser/ladybird/blob/master/Documentation/FAQ.md"
     ],
     "scores": {
@@ -2670,6 +2711,43 @@
       "customisation": 3,
       "lightness": 4,
       "minimalism": 4
+    }
+  },
+  {
+    "id": "sanderling",
+    "name": "Sanderling",
+    "engine": "servo",
+    "basedOn": "Servo",
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "status": "active",
+    "openSource": true,
+    "description": "Early-preview Rust browser on Servo with its own JavaScript engine and WebGL, built-in ad blocking and Chromium extensions loaded from files.",
+    "tags": [
+      "independent-engine",
+      "experimental",
+      "ad-blocking",
+      "vertical-tabs"
+    ],
+    "website": "https://sanderlingbrowser.com/",
+    "repo": "https://github.com/sanderlingbrowser/sanderling",
+    "logo": null,
+    "sources": [
+      "https://sanderlingbrowser.com/",
+      "https://github.com/sanderlingbrowser/sanderling",
+      "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.1",
+      "https://github.com/sanderlingbrowser/sanderling/releases"
+    ],
+    "scores": {
+      "privacy": 3,
+      "experience": 1,
+      "customisation": 2,
+      "lightness": 3,
+      "minimalism": 4,
+      "lowConfidence": true
     }
   },
   {

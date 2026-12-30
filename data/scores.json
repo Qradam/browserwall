@@ -95,5 +95,7 @@
   "cra": {"s":[4,3,4,2,3],"low":true},
   "yalqen": {"s":[3,3,4,2,3],"low":true},
   "aster": {"s":[3,2,4,4,5],"low":true},
-  "mcafee-sentry": {"s":[2,3,3,3,3],"low":true}
+  "mcafee-sentry": {"s":[2,3,3,3,3],"low":true},
+  "sanderling": {"s":[3,1,2,3,4],"low":true},
+  "elaris": {"s":[3,2,3,3,3],"low":true}
 }

@@ -39,6 +39,11 @@
     "source": "https://f-droid.org/repo/net.slions.fulguris.full.fdroid/en-US/icon_nTuj_79FXyGONUTqzF7wlZzLyKHJ7Qky6RJty9lpq_g=.png",
     "kind": "manual"
   },
+  "hinagi": {
+    "file": "/logos/hinagi.svg",
+    "source": "https://raw.githubusercontent.com/hakanviolet/Hinagi/HEAD/docs/site/icon.svg",
+    "kind": "manual"
+  },
   "huawei-browser": {
     "file": "/logos/huawei-browser.png",
     "source": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/huawei-logo.png",
@@ -67,6 +72,11 @@
   "lemur": {
     "file": "/logos/lemur.jpg",
     "source": "https://play-lh.googleusercontent.com/Mfk-PRbMViXSvER0Ma-4yMSPo9CqDILU30xGvhk-S1SYhNy6U27rTYmWSFBdpMnezpISkwED_owQLjmzaFn1McA=s0-br30",
+    "kind": "website"
+  },
+  "limes": {
+    "file": "/logos/limes.png",
+    "source": "https://tenlux.tech/limes/favicon-256.png",
     "kind": "website"
   },
   "mi-browser": {
@@ -142,6 +152,11 @@
   "uc-browser": {
     "file": "/logos/uc-browser.png",
     "source": "https://play-lh.googleusercontent.com/afU1NqJY2fhNFsFs5PWZ6BdJ0Z0j6UWGLIDiXBu5fHQDySUWwMrvKP-oPXXlFFUUPOBCQsLBKaXy0dO0DE6INA=s0-br30",
+    "kind": "website"
+  },
+  "vedalia": {
+    "file": "/logos/vedalia.png",
+    "source": "https://raw.githubusercontent.com/kleops9/ladybird-android/android/UI/Android/fastlane/metadata/android/en-US/images/icon.png",
     "kind": "website"
   },
   "via": {

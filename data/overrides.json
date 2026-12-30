@@ -163,12 +163,20 @@
     ]
   },
   "ladybird": {
-    "description": "Independent browser with its own LibWeb engine. Alpha since November 2026; extensions from .xpi and .zip files arrived in December.",
+    "description": "Independent browser with its own LibWeb engine. Alpha since November 2026, on Windows since December 30, with extensions from files.",
+    "os": [
+      "windows",
+      "linux",
+      "macos",
+      "bsd"
+    ],
     "sources": [
       "https://ladybird.org/",
       "https://ladybird.org/posts/alpha/",
+      "https://ladybird.org/posts/windows-alpha/",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0",
       "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+      "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.53.0",
       "https://github.com/LadybirdBrowser/ladybird/blob/master/Documentation/FAQ.md"
     ],
     "tags": [

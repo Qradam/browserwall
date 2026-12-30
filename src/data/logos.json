@@ -129,6 +129,11 @@
     "source": "https://www.ecosia.org/apple-touch-icon.png",
     "kind": "manual"
   },
+  "elaris": {
+    "file": "/logos/elaris.svg",
+    "source": "https://www.elarisbrowser.com/favicon.svg",
+    "kind": "website"
+  },
   "epic-privacy-browser": {
     "file": "/logos/epic-privacy-browser.png",
     "source": "https://upload.wikimedia.org/wikipedia/en/9/90/Epic_icon.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
@@ -363,6 +368,11 @@
     "file": "/logos/safari-technology-preview.png",
     "source": "https://developer.apple.com/assets/elements/icons/safari-technology-preview/safari-technology-preview-128x128_2x.png",
     "kind": "manual"
+  },
+  "sanderling": {
+    "file": "/logos/sanderling.png",
+    "source": "https://github.com/sanderlingbrowser.png?size=256",
+    "kind": "github-avatar"
   },
   "servo": {
     "file": "/logos/servo.png",

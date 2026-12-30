@@ -1,0 +1,39 @@
+---
+// News: browsers built for AI agents – Cloudflare Kitesurf (viral December 29) and Blood Browser (December 25, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Introducing Kitesurf – Cloudflare blog", href: "https://blog.cloudflare.com/kitesurf/" },
+  { name: "Kitesurf is now open source – Cloudflare blog", href: "https://blog.cloudflare.com/kitesurf-open-source/" },
+  { name: "Kitesurf", href: "https://kitesurf.dev/" },
+  { name: "Cloudflare Kitesurf: the browser built for AI agents – CellCog", href: "https://cellcog.ai/blog/cloudflare-kitesurf-browser-ai-agents/" },
+  { name: "Blood Browser – GitHub", href: "https://github.com/context-dot-dev/blood-browser" },
+  { name: "Blood Browser v0.1.1 – GitHub", href: "https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.1" },
+];
+---
+<NewsArticle slug="agent-browsers-kitesurf-blood" titles={["Kitesurf and Blood Browser: new browsers with no Chromium, built for AI agents", "Browsers for AI agents: Kitesurf and Blood"]} sources={sources}>
+  <p class="lede">Two browsers without any Chromium inside got a lot of attention this week, and neither is meant for you to browse with. Blood Browser launched on December 25, 2026 as a 26 MB headless browser for scraping and automation. Cloudflare's Kitesurf, a browser engine for AI agents that runs on Cloudflare Workers, went viral on December 29, although it first launched in August.</p>
+
+  <section aria-labelledby="blood">
+    <h2 id="blood">Blood Browser</h2>
+    <ul class="prose">
+      <li><b>What it is:</b> a headless browser from Context.dev, written from scratch in the new Blood programming language and released under MIT. It runs a page's JavaScript and returns HTML, Markdown, links, screenshots, PDFs or JSON.</li>
+      <li><b>How you use it:</b> from the command line, from existing Playwright, Puppeteer or Selenium scripts, or through its built-in MCP server for coding agents. Builds are for Linux and Apple Silicon Macs, with an experimental Windows CLI.</li>
+      <li><b>The claims:</b> its own benchmarks show a 933-page crawl in 29 MB of memory against about 1 GB for headless Chromium. The project notes that heavy sites narrow the gap and Chrome wins some. It gained more than 5,000 GitHub stars in its first five days.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="kitesurf">
+    <h2 id="kitesurf">Cloudflare Kitesurf</h2>
+    <ul class="prose">
+      <li><b>What it is:</b> a stateless browser engine that fetches a page, runs its JavaScript, lays it out and paints it inside Cloudflare Workers. It speaks the Chrome DevTools Protocol and supports WebMCP, the draft standard <a href="/news/opera-webmcp">Opera shipped</a> this month. It has been open source under Apache 2.0 since November.</li>
+      <li><b>The trade-off:</b> in Cloudflare's own tests it uses about a twelfth of the memory of its Chrome-based service but takes roughly twice as long per page. It forgets cookies after each visit, can't pass strict bot checks and doesn't do video or 3D.</li>
+      <li><b>Price:</b> free while in beta, with limits per account.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">Neither goes on the wall: browserwall lists browsers people browse with, and these have no window, tabs or profile for a person. They show where the money is moving, though: agents now need their own browser too. If you want an AI agent inside the browser you use every day, see <a href="/best/agentic-ai-browsers">AI agent browsers</a> and <a href="/guides/ai-browsers">our guide to AI browsers</a>.</p>
+  </section>
+</NewsArticle>

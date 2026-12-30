@@ -39,6 +39,9 @@ const OVERRIDES = {
   "thorium-android": [],
   "mi-browser": ["https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg"],
   bromite: ["https://www.bromite.org/logo.svg"],
+  hinagi: ["https://raw.githubusercontent.com/hakanviolet/Hinagi/HEAD/docs/site/icon.svg"],
+  vedalia: ["https://raw.githubusercontent.com/kleops9/ladybird-android/android/UI/Android/fastlane/metadata/android/en-US/images/icon.png"],
+  limes: ["https://tenlux.tech/limes/favicon-256.png"],
 };
 
 const EXT = { "image/svg+xml": "svg", "image/png": "png", "image/webp": "webp", "image/jpeg": "jpg", "image/gif": "gif", "image/avif": "avif" };

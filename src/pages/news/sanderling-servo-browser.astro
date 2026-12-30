@@ -1,0 +1,34 @@
+---
+// News: Sanderling, a Rust browser on Servo (first preview December 26, 2026).
+import NewsArticle from "../../components/NewsArticle.astro";
+
+const sources = [
+  { name: "Sanderling website", href: "https://sanderlingbrowser.com/" },
+  { name: "Sanderling 0.1.0-preview.1 release notes – GitHub", href: "https://github.com/sanderlingbrowser/sanderling/releases/tag/v0.1.0-preview.1" },
+  { name: "Sanderling releases – GitHub", href: "https://github.com/sanderlingbrowser/sanderling/releases" },
+  { name: "Sanderling seeks testers for a Rust browser built without Chromium – Runtime Wire", href: "https://runtimewire.com/article/sanderling-rust-browser-preview-testers" },
+];
+---
+<NewsArticle slug="sanderling-servo-browser" titles={["Sanderling: a Rust browser that runs Chromium extensions without Chromium", "Sanderling: a Rust browser on Servo"]} sources={sources}>
+  <p class="lede">Sanderling released its first downloadable preview on December 26, 2026, for Windows, Apple Silicon Macs and x64 Linux. It lays out pages with Servo, runs JavaScript on its own engine grown from the j8 project, and draws WebGL with its own Rust code. It also runs many Chromium extensions, including the original uBlock Origin. By December 30 it had reached preview.23.</p>
+
+  <section aria-labelledby="what">
+    <h2 id="what">What's in it</h2>
+    <ul class="prose">
+      <li><b>All Rust:</b> since preview.9, no C or C++ is compiled into the browser. It still uses system libraries such as graphics drivers and video decoders.</li>
+      <li><b>Chromium extensions, unmodified:</b> the project reports Dark Reader, uBlock Origin Lite and full uBlock Origin working, and Privacy Badger, Vimium, Stylus and Violentmonkey in smaller tests. You load a <code>.crx</code> or <code>.zip</code> file or move extensions over from Chrome or Brave. The Web Store button doesn't work, extensions don't update themselves, and many don't work yet.</li>
+      <li><b>Built-in blocking:</b> EasyList and EasyPrivacy on by default, pop-up blocking, and sites kept away from your router and other home devices.</li>
+      <li><b>Everyday features:</b> tabs on top or at the side, pinned and coloured tabs, tabs that sleep after ten minutes, bookmark and history import from Chrome or Brave, private windows, and an MCP server so local AI agents can drive an empty profile.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="catch">
+    <h2 id="catch">The catch</h2>
+    <p class="prose">The project's own warning is to not use it for banking, passwords or anything private: nobody outside the project has reviewed its security. Preview.2, preview.4, preview.5 and preview.7 were all security updates, and the sandbox reached macOS and Linux only in preview.5. It cannot play protected video, so Netflix and Disney+ links can open in a separate Edge or Chrome window. Sites like YouTube Studio, Notion and CNN were fixed one preview at a time.</p>
+  </section>
+
+  <section aria-labelledby="bw">
+    <h2 id="bw">On browserwall</h2>
+    <p class="prose">We added <a href="/browsers/sanderling">Sanderling</a> as an experimental independent-engine browser. Its scores are low-confidence estimates: privacy 3, experience 1, customisation 2, lightness 3 and minimalism 4. It's the first Servo browser on the wall built for daily use rather than as a demo. For background on new engines, see <a href="/guides/browser-engines">our browser engines guide</a> and <a href="/news/ladybird-windows-alpha">Ladybird's Windows alpha</a>, released the same week.</p>
+  </section>
+</NewsArticle>
